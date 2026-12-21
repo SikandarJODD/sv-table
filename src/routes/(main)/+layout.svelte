@@ -2,6 +2,7 @@
 	import { goto } from "$app/navigation";
 	import { page } from "$app/state";
 	import { untrack } from "svelte";
+	import MobileToc from "#lib/components/docs/base/toc/mobile-toc.svelte";
 	import Toc from "#lib/components/docs/base/toc/toc.svelte";
 	import DocsNavigation from "#lib/components/docs/layout/navigation/docs-navigation.svelte";
 	import { UseToc } from "#lib/hooks/use-toc.svelte.ts";
@@ -66,21 +67,17 @@
 >
 	<AppSidebar />
 	<div
-		class="mx-auto flex min-w-0 max-w-7xl flex-1 items-start gap-4 px-4 py-6 md:px-6 lg:gap-10 lg:px-10 xl:gap-12 xl:px-12"
+		class="mx-auto flex max-w-7xl min-w-0 flex-1 items-start gap-4 px-4 pb-6 md:px-6 lg:gap-10 lg:px-10 xl:gap-12 xl:px-12"
 	>
-		<main class="min-w-0 max-w-4xl flex-1">
-			{#if toc.current.length > 0}
-				<details
-					class="mb-6 rounded-lg border border-border px-4 py-3 lg:hidden"
-				>
-					<summary class="cursor-pointer text-sm font-medium">
-						On this page
-					</summary>
-					<Toc toc={toc.current} />
-				</details>
+		<main class="max-w-4xl min-w-0 flex-1">
+			{#if toc.ref && toc.current.length > 0}
+				{#key page.url.pathname}
+					<MobileToc toc={toc.current} article={toc.ref} />
+				{/key}
 			{/if}
 
 			<div
+				class="max-lg:[&_[data-toc-index]]:scroll-mt-28"
 				{@attach (element) => {
 					untrack(() => {
 						toc.ref = element;
