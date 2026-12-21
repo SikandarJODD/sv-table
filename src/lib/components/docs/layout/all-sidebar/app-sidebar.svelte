@@ -71,6 +71,7 @@
 	import SupportWork from "../../base/main/support-work.svelte";
 	import { cn } from "#lib/utils.ts";
 	import SidebarCount from "./sidebar-count.svelte";
+	import BhideSvelteCard from "../../base/main/bhide-svelte-card.svelte";
 
 	let {
 		ref = $bindable(null),
@@ -202,5 +203,6 @@
 	</Sidebar.Content>
 	<Sidebar.Footer>
 		<SupportWork />
+		<BhideSvelteCard />
 	</Sidebar.Footer>
 </Sidebar.Root>
