@@ -98,7 +98,7 @@ const exportColumns: CsvExportColumn<Project>[] = [
                 └── index.ts`;
 
 	const propsTable: PropsTable = {
-		name: "Data table export props",
+		name: "data-table-export.svelte",
 		props: [
 			{
 				name: "rows",
@@ -172,7 +172,8 @@ const exportColumns: CsvExportColumn<Project>[] = [
 	};
 
 	const columnTable: PropsTable = {
-		name: "CsvExportColumn<T>",
+		name: "data-table-export.svelte",
+		desc: "CsvExportColumn<T>",
 		props: [
 			{
 				name: "id",
@@ -310,7 +311,7 @@ const exportColumns: CsvExportColumn<Project>[] = [
 	</section>
 
 	<section>
-		<H2 id="api-reference">API reference</H2>
+		<H2 id="api-reference">Props</H2>
 		<div class="mt-3 space-y-6">
 			<ApiTable data={propsTable} />
 			<ApiTable data={columnTable} />

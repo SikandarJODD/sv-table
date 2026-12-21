@@ -131,7 +131,7 @@ const selectedCount = $derived(selectedIds.length);`,
                 └── index.ts`;
 
 	const propsTable: PropsTable = {
-		name: "Bulk actions bar props",
+		name: "bulk-actions-bar.svelte",
 		props: [
 			{
 				name: "selectedCount",

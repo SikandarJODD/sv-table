@@ -61,19 +61,10 @@ Shift-clicking the title supports multi-column sorting when multi-sort is enable
 
 ## Props
 
-### `column`
+### `data-table-column-header.svelte`
 
-- Type: TanStack column
-- Required: yes
-- Available actions are inferred from the features configured on the column's table.
-
-### `title`
-
-- Type: `string`
-- Required: yes
-- Visible label used by the header and its accessible control names.
-
-### `class`
-
-- Type: `string`
-- Optional classes for the root header controls.
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `column` | `TanStack column` | required | A TanStack column. Menu actions appear for the sorting, visibility, pinning, and ordering features configured on its table. |
+| `title` | `string` | required | The visible and accessible column label. |
+| `class` | `string` | `undefined` | Optional classes for the root header controls. |

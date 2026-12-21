@@ -59,7 +59,7 @@ ${"</" + "script>"}
                 └── index.ts`;
 
 	const propsTable: PropsTable = {
-		name: "Debounce input props",
+		name: "debounce-input.svelte",
 		props: [
 			{
 				name: "value",

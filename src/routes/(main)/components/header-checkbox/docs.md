@@ -46,8 +46,13 @@ Render each header with `<FlexRender {header} />`. For page-only selection, use 
 
 ## Props
 
-- `checked: boolean` — whether all target rows are selected.
-- `indeterminate?: boolean` — whether some, but not all, target rows are selected.
-- `onCheckedChange: (checked: boolean) => void` — updates select-all state.
-- `aria-label?: string` — defaults to `"Select all rows"`.
-- All remaining `ui/checkbox` props, including `class` and `disabled`, are forwarded.
+### `header-checkbox.svelte`
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | required | Whether all target rows are selected. |
+| `indeterminate` | `boolean` | `false` | Shows that some, but not all, target rows are selected. |
+| `onCheckedChange` | `(checked: boolean) => void` | required | Called when the user toggles select all. |
+| `aria-label` | `string` | `"Select all rows"` | Accessible label for the checkbox. |
+| `class` | `string` | `undefined` | Classes forwarded to the underlying checkbox. |
+| `...restProps` | `Checkbox props` | `undefined` | Forwards supported checkbox props such as disabled, name, and value. |

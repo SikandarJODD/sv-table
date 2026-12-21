@@ -64,25 +64,13 @@ The table must be a TanStack Table v9 instance configured with `rowPaginationFea
 
 ## Props
 
-### `pageSize`
+### `page-size-selector.svelte`
 
-- Type: `number`
-- Required: yes
-- The currently selected number of rows per page.
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `pageSize` | `number` | required | The currently selected number of rows per page. |
+| `options` | `number[]` | `[5, 10, 25, 50]` | Page sizes displayed in the select menu. |
+| `setPageSize` | `(pageSize: number) => void` | required | Called with the selected page size. Update your table or other pagination state here. |
+| `class` | `string` | `""` | Optional classes for the root wrapper. |
 
-### `options`
-
-- Type: `number[]`
-- Default: `[5, 10, 25, 50]`
-- Controls the page sizes displayed in the select menu.
-
-### `setPageSize`
-
-- Type: `(pageSize: number) => void`
-- Required: yes
-- Called with the selected page size. Use it to update the parent pagination state or call `table.setPageSize()`.
-
-### `class`
-
-- Type: `string`
-- Optional classes for the root wrapper.
+Call `table.setPageSize()` from `setPageSize` when using TanStack Table.

@@ -118,7 +118,7 @@ ${"</" + "script>"}
                 └── index.ts`;
 
 	const propsTable: PropsTable = {
-		name: "Number range filter props",
+		name: "number-range-filter.svelte",
 		props: [
 			{
 				name: "value",
@@ -181,16 +181,28 @@ ${"</" + "script>"}
 				description: "Default number format locale."
 			},
 			{
-				name: "minimumText / maximumText",
+				name: "minimumText",
 				type: "string",
-				default: '"Minimum" / "Maximum"',
-				description: "Input labels."
+				default: '"Minimum"',
+				description: "Label for the lower-bound input."
 			},
 			{
-				name: "clearText / applyText",
+				name: "maximumText",
 				type: "string",
-				default: '"Clear" / "Apply"',
-				description: "Action labels."
+				default: '"Maximum"',
+				description: "Label for the upper-bound input."
+			},
+			{
+				name: "clearText",
+				type: "string",
+				default: '"Clear"',
+				description: "Label for the Clear button."
+			},
+			{
+				name: "applyText",
+				type: "string",
+				default: '"Apply"',
+				description: "Label for the Apply button."
 			},
 			{
 				name: "disabled",
@@ -205,16 +217,23 @@ ${"</" + "script>"}
 				description: "Bindable popover state."
 			},
 			{
-				name: "class / contentClass",
+				name: "class",
 				type: "string",
 				default: "undefined",
-				description: "Trigger and popover classes."
+				description: "CSS classes for the trigger."
+			},
+			{
+				name: "contentClass",
+				type: "string",
+				default: "undefined",
+				description: "CSS classes for the popover content."
 			}
 		]
 	};
 
 	const valueTable: PropsTable = {
-		name: "NumberRangeFilterValue",
+		name: "number-range-filter.svelte",
+		desc: "NumberRangeFilterValue",
 		props: [
 			{
 				name: "min",
@@ -360,7 +379,7 @@ ${"</" + "script>"}
 
 	<section>
 		<H2 id="props">Props</H2>
-		<div class="mt-3 space-y-6">
+		<div class="mt-3 space-y-4">
 			<ApiTable data={propsTable} />
 			<ApiTable data={valueTable} />
 		</div>

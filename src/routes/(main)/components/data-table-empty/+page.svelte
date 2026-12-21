@@ -95,7 +95,7 @@ ${"</" + "script>"}
                 └── index.ts`;
 
 	const propsTable: PropsTable = {
-		name: "Data table empty props",
+		name: "data-table-empty.svelte",
 		props: [
 			{
 				name: "colspan",

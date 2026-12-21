@@ -145,7 +145,7 @@ ${"</" + "script>"}
                 └── index.ts`;
 
 	const propsTable: PropsTable = {
-		name: "Data table faceted filter props",
+		name: "data-table-faceted-filter.svelte",
 		props: [
 			{
 				name: "column",
@@ -231,7 +231,8 @@ ${"</" + "script>"}
 	};
 
 	const optionTable: PropsTable = {
-		name: "DataTableFacetedFilterOption",
+		name: "data-table-faceted-filter.svelte",
+		desc: "DataTableFacetedFilterOption",
 		props: [
 			{
 				name: "label",

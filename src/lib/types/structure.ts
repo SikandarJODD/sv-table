@@ -22,6 +22,7 @@ export type PropDef = {
 };
 
 export type PropsTable = {
+	/** Source filename displayed above the API table. */
 	name?: string;
 	desc?: string;
 	props: PropDef[];

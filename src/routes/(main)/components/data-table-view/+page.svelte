@@ -70,7 +70,7 @@ ${"</" + "script>"}
                 └── index.ts`;
 
 	const propsTable: PropsTable = {
-		name: "Data table view props",
+		name: "data-table-view.svelte",
 		props: [
 			{
 				name: "table",

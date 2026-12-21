@@ -4,6 +4,7 @@
 
 	type ComponentProps = {
 		class?: string;
+		wrapperClass?: string;
 		children?: Snippet;
 		[prop: string]: unknown;
 	};
@@ -11,12 +12,16 @@
 	const {
 		children,
 		class: className = "",
+		wrapperClass,
 		...restProps
 	}: ComponentProps = $props();
 </script>
 
 <div
-	class="relative mt-4 mb-10 w-full overflow-x-auto rounded-xl border border-border bg-muted/30"
+	class={cn(
+		"relative mt-4 mb-10 w-full overflow-x-auto rounded-xl border border-border bg-muted/30",
+		wrapperClass
+	)}
 >
 	<table
 		{...restProps}

@@ -165,7 +165,7 @@ ${"</" + "script>"}
                 └── index.ts`;
 
 	const propsTable: PropsTable = {
-		name: "Date range filter props",
+		name: "date-range-filter.svelte",
 		props: [
 			{
 				name: "value",
@@ -270,7 +270,8 @@ ${"</" + "script>"}
 	};
 
 	const valueTable: PropsTable = {
-		name: "DateRangeFilterValue",
+		name: "date-range-filter.svelte",
+		desc: "DateRangeFilterValue",
 		props: [
 			{
 				name: "start",
@@ -290,7 +291,8 @@ ${"</" + "script>"}
 	};
 
 	const presetTable: PropsTable = {
-		name: "DateRangeFilterPreset",
+		name: "date-range-filter.svelte",
+		desc: "DateRangeFilterPreset",
 		props: [
 			{
 				name: "label",

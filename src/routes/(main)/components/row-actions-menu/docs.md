@@ -72,24 +72,33 @@ The `shortcut` field is a visual hint only; register the actual keyboard shortcu
 
 ## Props
 
-- `row` — current row value passed to action callbacks and state functions.
-- `actions` — array of `RowAction<T>` definitions.
-- `label` — trigger label; defaults to `"Open row actions"`.
-- `menuLabel` — optional heading above the actions.
-- `disabled` — disables the trigger.
-- `align` — menu alignment: `"start"`, `"center"`, or `"end"`.
-- `sideOffset` — distance from the trigger in pixels; defaults to `4`.
-- `class` — classes for the trigger button.
-- `contentClass` — classes for the dropdown content.
-- `open` — bindable open state.
+### `row-actions-menu.svelte`
 
-## RowAction fields
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `row` | `T` | required | Current row value passed to action callbacks and state functions. |
+| `actions` | `RowAction<T>[]` | required | Actions rendered in the dropdown menu. |
+| `label` | `string` | `"Open row actions"` | Accessible label and tooltip for the ellipsis trigger. |
+| `menuLabel` | `string` | `undefined` | Optional heading displayed above the actions. |
+| `disabled` | `boolean` | `false` | Disables the trigger. It is also disabled when no visible actions remain. |
+| `align` | `"start" \| "center" \| "end"` | `"end"` | Alignment of the dropdown relative to its trigger. |
+| `sideOffset` | `number` | `4` | Distance between the trigger and menu in pixels. |
+| `open` | `boolean` | `false` | Bindable open state for controlled usage. |
+| `class` | `string` | `undefined` | Classes applied to the trigger button. |
+| `contentClass` | `string` | `undefined` | Classes applied to the dropdown content. |
 
-- `id` — stable key for the action.
-- `label` — visible action text.
-- `onSelect` — callback receiving the current row.
-- `icon` — optional Svelte icon component.
-- `shortcut` — optional visual shortcut hint.
-- `variant` — `"default"` or `"destructive"`.
-- `disabled` / `hidden` — boolean or function receiving the row.
-- `separatorBefore` — adds a divider before the action.
+### `RowAction<T>`
+
+Defined in `row-actions-menu.svelte`.
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | required | Stable key for the action. |
+| `label` | `string` | required | Visible menu item text. |
+| `onSelect` | `(row: T) => void` | required | Runs with the current row when selected. |
+| `icon` | `Component` | `undefined` | Optional Svelte icon component. |
+| `shortcut` | `string` | `undefined` | Visual shortcut hint; keyboard behavior remains application-owned. |
+| `variant` | `"default" \| "destructive"` | `"default"` | Visual treatment for the menu item. |
+| `disabled` | `boolean \| ((row: T) => boolean)` | `false` | Disables the action globally or for the current row. |
+| `hidden` | `boolean \| ((row: T) => boolean)` | `false` | Hides the action globally or for the current row. |
+| `separatorBefore` | `boolean` | `false` | Adds a separator before this action. |

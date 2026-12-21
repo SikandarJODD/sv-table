@@ -62,7 +62,7 @@ ${"</" + "script>"}
                 └── index.ts`;
 
 	const propsTable: PropsTable = {
-		name: "Data table loading props",
+		name: "data-table-loading.svelte",
 		props: [
 			{
 				name: "columnCount",

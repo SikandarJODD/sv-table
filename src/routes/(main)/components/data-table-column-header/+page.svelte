@@ -85,7 +85,7 @@ ${"</" + "script>"}
                 └── index.ts`;
 
 	const propsTable: PropsTable = {
-		name: "Data table column header props",
+		name: "data-table-column-header.svelte",
 		props: [
 			{
 				name: "column",

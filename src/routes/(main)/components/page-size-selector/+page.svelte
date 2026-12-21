@@ -87,7 +87,7 @@ ${"</" + "script>"}
 	].join("\n");
 
 	const propsTable: PropsTable = {
-		name: "Page size selector props",
+		name: "page-size-selector.svelte",
 		props: [
 			{
 				name: "pageSize",

@@ -113,7 +113,7 @@ ${"</" + "script>"}
                 └── index.ts`;
 
 	const propsTable: PropsTable = {
-		name: "Row actions menu props",
+		name: "row-actions-menu.svelte",
 		props: [
 			{
 				name: "row",
@@ -185,7 +185,8 @@ ${"</" + "script>"}
 	};
 
 	const actionTable: PropsTable = {
-		name: "RowAction<T>",
+		name: "row-actions-menu.svelte",
+		desc: "RowAction<T>",
 		props: [
 			{
 				name: "id",

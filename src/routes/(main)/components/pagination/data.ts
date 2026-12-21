@@ -222,7 +222,7 @@ export const variants: PaginationVariant[] = [
 			code: numberUsageCode
 		},
 		propsTable: {
-			name: "Number pagination props",
+			name: "pagination.svelte",
 			props: [...sharedProps]
 		}
 	},
@@ -265,7 +265,7 @@ export const variants: PaginationVariant[] = [
 			code: arrowUsageCode
 		},
 		propsTable: {
-			name: "Arrow pagination props",
+			name: "pagination-arrow.svelte",
 			props: [
 				...sharedProps,
 				{

@@ -93,7 +93,7 @@ ${"</" + "script>"}
                 └── index.ts`;
 
 	const propsTable: PropsTable = {
-		name: "Header checkbox props",
+		name: "header-checkbox.svelte",
 		props: [
 			{
 				name: "checked",
