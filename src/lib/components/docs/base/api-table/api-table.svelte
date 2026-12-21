@@ -11,7 +11,6 @@
 	import { cn } from "#lib/utils.ts";
 	import { page } from "$app/state";
 	import { watch } from "runed";
-	import InfoPopover from "./info-popover.svelte";
 
 	type PropDef = {
 		name?: string;
