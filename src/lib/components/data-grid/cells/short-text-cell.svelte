@@ -1,7 +1,7 @@
 <script lang="ts" generics="TData extends Record<string, any>">
 	import { watch } from "runed";
 
-	import type { DataGridController } from "$lib/hooks/use-data-grid.svelte";
+	import type { DataGridController } from "#lib/hooks/use-data-grid.svelte.ts";
 	import DataGridCellWrapper from "../data-grid-cell-wrapper.svelte";
 	import type { DataGridCell } from "../types";
 

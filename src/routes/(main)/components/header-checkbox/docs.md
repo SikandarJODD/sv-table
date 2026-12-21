@@ -20,7 +20,7 @@ import {
   tableFeatures,
   type ColumnDef
 } from "@tanstack/svelte-table";
-import HeaderCheckbox from "$lib/components/table/header-checkbox";
+import HeaderCheckbox from "#lib/components/table/header-checkbox/index.ts";
 
 type Project = { id: string; name: string };
 const features = tableFeatures({ rowSelectionFeature });

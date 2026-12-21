@@ -21,7 +21,7 @@ Configure `columnVisibilityFeature`, then pass the table instance to the compone
     createTable,
     tableFeatures
   } from "@tanstack/svelte-table";
-  import DataTableView from "$lib/components/table/data-table-view";
+  import DataTableView from "#lib/components/table/data-table-view/index.ts";
 
   const features = tableFeatures({ columnVisibilityFeature });
 

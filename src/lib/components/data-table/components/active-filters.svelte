@@ -1,8 +1,8 @@
 <script lang="ts">
 	import XIcon from "@lucide/svelte/icons/x";
 
-	import { Button } from "$lib/components/ui/button";
-	import { Separator } from "$lib/components/ui/separator";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Separator } from "#lib/components/ui/separator/index.ts";
 
 	import { getColumn } from "../utils/helphers";
 	import type {

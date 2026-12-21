@@ -1,6 +1,6 @@
 <script lang="ts">
 	import DataTableEmpty from "$table/data-table-empty";
-	import * as Table from "$lib/components/ui/table";
+	import * as Table from "#lib/components/ui/table/index.ts";
 </script>
 
 <div class="w-full overflow-hidden rounded-lg border">

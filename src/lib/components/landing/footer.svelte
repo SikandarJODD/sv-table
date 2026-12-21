@@ -29,8 +29,10 @@
 				imageClass="size-4.5 rounded-full dark:border-amber-600 object-cover"
 				alt="Bhide Svelte avatar"
 				rel="noreferrer"
-				target="_blank">Bhide Svelte</FaviconLink
+				target="_blank"
 			>
+				Bhide Svelte
+			</FaviconLink>
 		</p>
 	</div>
 </footer>

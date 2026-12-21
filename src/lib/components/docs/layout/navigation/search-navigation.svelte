@@ -1,13 +1,13 @@
 <script lang="ts">
 	import SearchIcon from "@lucide/svelte/icons/search";
-	import { blocks } from "$lib/components/blocks/blocks";
-	import BlocksIcon from "$lib/components/icons/blocks-icon.svelte";
-	import Badge from "$lib/components/ui/spell/badge/badge.svelte";
-	import Button from "$lib/components/ui/button/button.svelte";
-	import * as Command from "$lib/components/ui/command/index.js";
-	import * as Kbd from "$lib/components/ui/kbd/index.js";
-	import { components, docsPages } from "$lib/registry/components";
-	import { type Component } from "$lib/registry/components";
+	import { blocks } from "#lib/components/blocks/blocks.ts";
+	import BlocksIcon from "#lib/components/icons/blocks-icon.svelte";
+	import Badge from "#lib/components/ui/spell/badge/badge.svelte";
+	import Button from "#lib/components/ui/button/button.svelte";
+	import * as Command from "#lib/components/ui/command/index.js";
+	import * as Kbd from "#lib/components/ui/kbd/index.js";
+	import { components, docsPages } from "#lib/registry/components.ts";
+	import { type Component } from "#lib/registry/components.ts";
 
 	let {
 		iconOnly = false,
@@ -98,8 +98,8 @@
 							stroke-linejoin="round"
 						></path>
 					</svg>
-					{doc.name}</Command.LinkItem
-				>
+					{doc.name}
+				</Command.LinkItem>
 			{/each}
 		</Command.Group>
 		<Command.Group heading="Components">

@@ -1,7 +1,7 @@
 <script lang="ts" generics="TData extends Record<string, any>">
-	import { Button } from "$lib/components/ui/button";
-	import * as Dialog from "$lib/components/ui/dialog";
-	import type { DataGridController } from "$lib/hooks/use-data-grid.svelte";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as Dialog from "#lib/components/ui/dialog/index.ts";
+	import type { DataGridController } from "#lib/hooks/use-data-grid.svelte.ts";
 
 	let { grid }: { grid: DataGridController<TData> } = $props();
 	let expand = $state(true);
@@ -15,9 +15,9 @@
 		<Dialog.Header>
 			<Dialog.Title>Add more rows?</Dialog.Title>
 			<Dialog.Description>
-				The clipboard needs <strong
-					>{grid.pasteDialog.rowsNeeded}</strong
-				>
+				The clipboard needs <strong>
+					{grid.pasteDialog.rowsNeeded}
+				</strong>
 				additional row{grid.pasteDialog.rowsNeeded === 1 ? "" : "s"}.
 			</Dialog.Description>
 		</Dialog.Header>
@@ -31,12 +31,13 @@
 					value={true}
 					bind:group={expand}
 				/>
-				<span
-					><strong>Add rows</strong><br /><span
+				<span>
+					<strong>Add rows</strong><br /><span
 						class="text-sm text-muted-foreground"
-						>Paste all clipboard values.</span
-					></span
-				>
+					>
+						Paste all clipboard values.
+					</span>
+				</span>
 			</label>
 			<label
 				class="flex cursor-pointer items-start gap-3 rounded-md border p-3"
@@ -47,21 +48,22 @@
 					value={false}
 					bind:group={expand}
 				/>
-				<span
-					><strong>Keep current rows</strong><br /><span
+				<span>
+					<strong>Keep current rows</strong><br /><span
 						class="text-sm text-muted-foreground"
-						>Paste only values that fit.</span
-					></span
-				>
+					>
+						Paste only values that fit.
+					</span>
+				</span>
 			</label>
 		</div>
 		<Dialog.Footer>
-			<Button variant="outline" onclick={grid.closePasteDialog}
-				>Cancel</Button
-			>
-			<Button onclick={() => void grid.continuePaste(expand)}
-				>Continue</Button
-			>
+			<Button variant="outline" onclick={grid.closePasteDialog}>
+				Cancel
+			</Button>
+			<Button onclick={() => void grid.continuePaste(expand)}>
+				Continue
+			</Button>
 		</Dialog.Footer>
 	</Dialog.Content>
 </Dialog.Root>

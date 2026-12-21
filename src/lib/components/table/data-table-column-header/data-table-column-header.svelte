@@ -12,9 +12,9 @@
 	import PinOffIcon from "@lucide/svelte/icons/pin-off";
 	import XIcon from "@lucide/svelte/icons/x";
 
-	import { Button } from "$lib/components/ui/button";
-	import * as DropdownMenu from "$lib/components/ui/dropdown-menu";
-	import { cn } from "$lib/utils.js";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.ts";
+	import { cn } from "#lib/utils.js";
 
 	type SortDirection = "asc" | "desc";
 	type PinPosition = false | "start" | "end";

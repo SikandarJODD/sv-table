@@ -3,20 +3,20 @@
 	import type { Component } from "svelte";
 	import { PressedKeys } from "runed";
 
-	import FaviconLink from "$lib/components/docs/markdown/favicon-link.svelte";
-	import BlocksIcon from "$lib/components/icons/blocks-icon.svelte";
-	import BasicDataTable from "$lib/components/blocks/examples/basic-data-table.svelte";
-	import ComplexExample from "$lib/components/blocks/examples/complex-example/complex-example.svelte";
-	import CustomFiltersExample from "$lib/components/blocks/examples/custom-filters-example.svelte";
-	import DataTableFiltersExample from "$lib/components/blocks/examples/data-table-filters-example.svelte";
-	import DraggableExample from "$lib/components/blocks/examples/draggable-example/draggable-example.svelte";
-	import ExpandedSubRows from "$lib/components/blocks/examples/expanded-sub-rows/expanded-sub-rows.svelte";
-	import NumericPaginationExample from "$lib/components/blocks/examples/numeric-pagination-example.svelte";
-	import PaginatedExample from "$lib/components/blocks/examples/paginated-example.svelte";
-	import PinnableColumn from "$lib/components/blocks/examples/pinnable-column.svelte";
-	import ResizableSortExample from "$lib/components/blocks/examples/resizable-sort-example.svelte";
-	import RowSelection from "$lib/components/blocks/examples/row-selection.svelte";
-	import { Button } from "$lib/components/ui/button";
+	import FaviconLink from "#lib/components/docs/markdown/favicon-link.svelte";
+	import BlocksIcon from "#lib/components/icons/blocks-icon.svelte";
+	import BasicDataTable from "#lib/components/blocks/examples/basic-data-table.svelte";
+	import ComplexExample from "#lib/components/blocks/examples/complex-example/complex-example.svelte";
+	import CustomFiltersExample from "#lib/components/blocks/examples/custom-filters-example.svelte";
+	import DataTableFiltersExample from "#lib/components/blocks/examples/data-table-filters-example.svelte";
+	import DraggableExample from "#lib/components/blocks/examples/draggable-example/draggable-example.svelte";
+	import ExpandedSubRows from "#lib/components/blocks/examples/expanded-sub-rows/expanded-sub-rows.svelte";
+	import NumericPaginationExample from "#lib/components/blocks/examples/numeric-pagination-example.svelte";
+	import PaginatedExample from "#lib/components/blocks/examples/paginated-example.svelte";
+	import PinnableColumn from "#lib/components/blocks/examples/pinnable-column.svelte";
+	import ResizableSortExample from "#lib/components/blocks/examples/resizable-sort-example.svelte";
+	import RowSelection from "#lib/components/blocks/examples/row-selection.svelte";
+	import { Button } from "#lib/components/ui/button/index.ts";
 
 	type Example = {
 		name: string;
@@ -82,8 +82,9 @@
 				<Button
 					variant="outline"
 					class="rounded-none border-dashed border-ink/50 bg-blue-50/60 text-ink"
-					>11 Blocks</Button
 				>
+					11 Blocks
+				</Button>
 			</div>
 		</div>
 		<div class="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-2">

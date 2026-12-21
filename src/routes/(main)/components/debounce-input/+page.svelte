@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import ApiTable from "$lib/components/docs/base/api-table/api-table.svelte";
-	import CopyPageDropdown from "$lib/components/docs/base/main/copy-page-dropdown.svelte";
-	import InstallComponent from "$lib/components/docs/base/main/install-component.svelte";
-	import Seo from "$lib/components/docs/base/main/seo.svelte";
-	import { SingleFile } from "$lib/components/ui/code";
-	import { PreviewComponent } from "$lib/components/ui/preview-component";
-	import DebounceInputCode from "$lib/components/table/debounce-input/debounce-input.svelte?raw";
-	import DebounceInputIndexCode from "$lib/components/table/debounce-input/index.ts?raw";
-	import type { CodeBlock } from "$lib/types/code";
-	import type { PropsTable } from "$lib/types/structure";
+	import ApiTable from "#lib/components/docs/base/api-table/api-table.svelte";
+	import CopyPageDropdown from "#lib/components/docs/base/main/copy-page-dropdown.svelte";
+	import InstallComponent from "#lib/components/docs/base/main/install-component.svelte";
+	import Seo from "#lib/components/docs/base/main/seo.svelte";
+	import { SingleFile } from "#lib/components/ui/code/index.ts";
+	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
+	import DebounceInputCode from "#lib/components/table/debounce-input/debounce-input.svelte?raw";
+	import DebounceInputIndexCode from "#lib/components/table/debounce-input/index.ts?raw";
+	import type { CodeBlock } from "#lib/types/code.ts";
+	import type { PropsTable } from "#lib/types/structure.ts";
 	import { CodeSpan, H1, H2, Paragraph } from "$markdown";
 	import DebounceInputPreview from "./examples/debounce-input-preview.svelte";
 	import DebounceInputPreviewCode from "./examples/debounce-input-preview.svelte?raw";
@@ -28,7 +28,7 @@
 		name: "usage.svelte",
 		lang: "svelte",
 		code: `<script lang="ts">
-  import DebounceInput from "$lib/components/table/debounce-input";
+  import DebounceInput from "#lib/components/table/debounce-input/index.ts";
 
   let value = $state("");
 ${"</" + "script>"}

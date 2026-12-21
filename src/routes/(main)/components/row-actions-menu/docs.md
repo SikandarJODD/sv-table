@@ -20,7 +20,7 @@ Define actions once and pass the current row from a TanStack Table cell.
   import Trash2Icon from "@lucide/svelte/icons/trash-2";
   import RowActionsMenu, {
     type RowAction
-  } from "$lib/components/table/row-actions-menu";
+  } from "#lib/components/table/row-actions-menu/index.ts";
 
   type Project = { id: string; name: string; archived: boolean };
 

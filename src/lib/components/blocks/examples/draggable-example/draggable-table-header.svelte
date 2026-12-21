@@ -5,7 +5,7 @@
 	import { FlexRender, type Header } from "@tanstack/svelte-table";
 	import { dragHandle } from "svelte-dnd-action";
 
-	import * as Table from "$lib/components/ui/table";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	import type { DraggableTableFeatures } from "./table-features";
 	import type { Item } from "./types";

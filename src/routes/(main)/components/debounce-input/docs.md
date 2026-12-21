@@ -14,7 +14,7 @@ pnpm: pnpm dlx shadcn-svelte@latest add https://sv-table.vercel.app/r/debounce-i
 
 ```svelte
 <script lang="ts">
-  import DebounceInput from "$lib/components/table/debounce-input";
+  import DebounceInput from "#lib/components/table/debounce-input/index.ts";
 
   let value = $state("");
 </script>

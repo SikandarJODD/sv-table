@@ -5,8 +5,8 @@
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 
-	import { Button } from "$lib/components/ui/button";
-	import { cn } from "$lib/utils.js";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { cn } from "#lib/utils.js";
 
 	type Props = Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
 		selectedCount: number;

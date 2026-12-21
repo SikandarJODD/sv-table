@@ -1,9 +1,14 @@
 <script lang="ts">
-	import { TypeScript } from "$lib/components/icons";
-	import { Svelte, Terminal, CSS, Markdown } from "$lib/components/icons";
-	import * as Code from "$lib/components/ui/code";
-	import * as Frame from "$lib/components/ui/frame";
-	import type { CodeBlock } from "$lib/types/code";
+	import { TypeScript } from "#lib/components/icons/index.ts";
+	import {
+		Svelte,
+		Terminal,
+		CSS,
+		Markdown
+	} from "#lib/components/icons/index.ts";
+	import * as Code from "#lib/components/ui/code/index.ts";
+	import * as Frame from "#lib/components/ui/frame/index.ts";
+	import type { CodeBlock } from "#lib/types/code.ts";
 	import CopyButton from "../copy-button/copy-button.svelte";
 	import Button from "../button/button.svelte";
 	import ScrollFadeEffect from "../scroll-area/scroll-fade-effect.svelte";

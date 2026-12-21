@@ -9,8 +9,8 @@
 	} from "@tanstack/svelte-table";
 
 	import HeaderCheckbox from "$table/header-checkbox";
-	import { Checkbox } from "$lib/components/ui/checkbox";
-	import * as Table from "$lib/components/ui/table";
+	import { Checkbox } from "#lib/components/ui/checkbox/index.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	type Project = {
 		id: string;

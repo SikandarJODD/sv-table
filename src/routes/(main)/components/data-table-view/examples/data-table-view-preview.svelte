@@ -7,7 +7,7 @@
 	} from "@tanstack/svelte-table";
 
 	import DataTableView from "$table/data-table-view";
-	import * as Table from "$lib/components/ui/table";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	type Project = {
 		name: string;

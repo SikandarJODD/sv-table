@@ -2,8 +2,8 @@
 	import { FlexRender, type Row } from "@tanstack/svelte-table";
 	import type { VirtualItem } from "@tanstack/svelte-virtual";
 
-	import { cn } from "$lib/utils";
-	import type { DataGridController } from "$lib/hooks/use-data-grid.svelte";
+	import { cn } from "#lib/utils.ts";
+	import type { DataGridController } from "#lib/hooks/use-data-grid.svelte.ts";
 
 	import DataGridCell from "./data-grid-cell.svelte";
 	import type { DataGridFeatures } from "./data-grid-features";

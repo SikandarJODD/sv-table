@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import CopyPageDropdown from "$lib/components/docs/base/main/copy-page-dropdown.svelte";
-	import Seo from "$lib/components/docs/base/main/seo.svelte";
+	import CopyPageDropdown from "#lib/components/docs/base/main/copy-page-dropdown.svelte";
+	import Seo from "#lib/components/docs/base/main/seo.svelte";
 	import { H1, Paragraph } from "$markdown";
 	import GuidesSection from "./guides-section.svelte";
 	import InstallationSection from "./installation-section.svelte";
@@ -51,9 +51,9 @@
 		<div class="mt-3 max-w-2xl">
 			<Paragraph>
 				A powerful data table filter component. Library-agnostic.
-				Supports client and server-side filtering. Inspired from <span
-					>Bazza UI</span
-				>
+				Supports client and server-side filtering. Inspired from <span>
+					Bazza UI
+				</span>
 			</Paragraph>
 		</div>
 		<div>

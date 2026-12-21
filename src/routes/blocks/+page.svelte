@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Seo from "$lib/components/docs/base/main/seo.svelte";
-	import BlockPreview from "$lib/components/docs/tree/BlockPreview.svelte";
+	import Seo from "#lib/components/docs/base/main/seo.svelte";
+	import BlockPreview from "#lib/components/docs/tree/BlockPreview.svelte";
 	import type { PageData } from "./$types";
 
 	let { data }: { data: PageData } = $props();

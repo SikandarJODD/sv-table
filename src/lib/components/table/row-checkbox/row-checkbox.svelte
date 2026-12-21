@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Checkbox } from "$lib/components/ui/checkbox";
+	import { Checkbox } from "#lib/components/ui/checkbox/index.ts";
 	import type { ComponentProps } from "svelte";
 
 	type Props = Omit<

@@ -4,10 +4,10 @@
 	import XIcon from "@lucide/svelte/icons/x";
 	import { watch } from "runed";
 
-	import { Button } from "$lib/components/ui/button";
-	import { Input } from "$lib/components/ui/input";
-	import type { DataGridController } from "$lib/hooks/use-data-grid.svelte";
-	import { useDebounceCallback } from "$lib/hooks/use-debounce-callback";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Input } from "#lib/components/ui/input/index.ts";
+	import type { DataGridController } from "#lib/hooks/use-data-grid.svelte.ts";
+	import { useDebounceCallback } from "#lib/hooks/use-debounce-callback.ts";
 
 	let { grid }: { grid: DataGridController<TData> } = $props();
 	let inputRef = $state<HTMLInputElement | null>(null);

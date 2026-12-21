@@ -8,8 +8,8 @@
 	import { format } from "date-fns";
 	import { watch } from "runed";
 
-	import { Button } from "$lib/components/ui/button";
-	import { Checkbox } from "$lib/components/ui/checkbox";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Checkbox } from "#lib/components/ui/checkbox/index.ts";
 	import {
 		Command,
 		CommandEmpty,
@@ -17,16 +17,16 @@
 		CommandInput,
 		CommandItem,
 		CommandList
-	} from "$lib/components/ui/command";
-	import DebouncedInput from "$lib/components/ui/debounced-input";
+	} from "#lib/components/ui/command/index.ts";
+	import DebouncedInput from "#lib/components/ui/debounced-input/index.ts";
 	import {
 		Popover,
 		PopoverContent,
 		PopoverTrigger
-	} from "$lib/components/ui/popover";
-	import { RangeCalendar } from "$lib/components/ui/range-calendar";
-	import { Slider } from "$lib/components/ui/slider";
-	import { cn } from "$lib/utils";
+	} from "#lib/components/ui/popover/index.ts";
+	import { RangeCalendar } from "#lib/components/ui/range-calendar/index.ts";
+	import { Slider } from "#lib/components/ui/slider/index.ts";
+	import { cn } from "#lib/utils.ts";
 
 	import { numberFilterOperators } from "../core/operator";
 	import type {
@@ -395,12 +395,9 @@
 		{:else if values.length === 1}
 			<span>{format(values[0] as Date, "MMM d, yyyy")}</span>
 		{:else}
-			<span
-				>{formatDateRangeLabel(
-					values[0] as Date,
-					values[1] as Date
-				)}</span
-			>
+			<span>
+				{formatDateRangeLabel(values[0] as Date, values[1] as Date)}
+			</span>
 		{/if}
 	{:else if column.type === "text"}
 		{#if values.length === 0 || !String(values[0] ?? "").trim()}
@@ -538,9 +535,9 @@
 				{/if}
 
 				<div class="grid gap-1.5">
-					<span class="text-xs font-medium text-muted-foreground"
-						>{t("min", locale)}</span
-					>
+					<span class="text-xs font-medium text-muted-foreground">
+						{t("min", locale)}
+					</span>
 					<DebouncedInput
 						type="number"
 						value={numberMin}
@@ -550,9 +547,9 @@
 				</div>
 
 				<div class="grid gap-1.5">
-					<span class="text-xs font-medium text-muted-foreground"
-						>{t("max", locale)}</span
-					>
+					<span class="text-xs font-medium text-muted-foreground">
+						{t("max", locale)}
+					</span>
 					<DebouncedInput
 						type="number"
 						value={numberMax}
@@ -578,9 +575,9 @@
 					/>
 				{/if}
 
-				<span class="text-xs font-medium text-muted-foreground"
-					>{t("value", locale)}</span
-				>
+				<span class="text-xs font-medium text-muted-foreground">
+					{t("value", locale)}
+				</span>
 				<DebouncedInput
 					type="number"
 					value={numberSingle}

@@ -14,8 +14,8 @@ pnpm: pnpm dlx shadcn-svelte@latest add https://sv-table.vercel.app/r/bulk-actio
 
 ```svelte
 <script lang="ts">
-  import BulkActionsBar from "$lib/components/table/bulk-actions-bar";
-  import { Button } from "$lib/components/ui/button";
+  import BulkActionsBar from "#lib/components/table/bulk-actions-bar/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
 
   const selectedIds = $derived.by(() =>
     Object.entries(table.atoms.rowSelection.get())

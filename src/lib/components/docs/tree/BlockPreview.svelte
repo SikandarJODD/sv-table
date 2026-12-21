@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { flattenBlockCodeFiles, type BlockShowcaseItem } from "./types";
-	import type { CodeBlock } from "$lib/types/code";
+	import type { CodeBlock } from "#lib/types/code.ts";
 	import CodeEditor from "./CodeEditor.svelte";
-	import { Button } from "$lib/components/ui/button/index.js";
-	import { SingleFile } from "$lib/components/ui/code";
+	import { Button } from "#lib/components/ui/button/index.js";
+	import { SingleFile } from "#lib/components/ui/code/index.ts";
 	import {
 		CodeIcon,
 		PreviewIcon
-	} from "$lib/components/icons/block-preview/index.js";
-	import Badge from "$lib/components/spell/badge/badge.svelte";
+	} from "#lib/components/icons/block-preview/index.js";
+	import Badge from "#lib/components/spell/badge/badge.svelte";
 
 	const MIN_PREVIEW_HEIGHT = 400;
 

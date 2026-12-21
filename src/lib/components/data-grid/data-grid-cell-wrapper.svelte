@@ -3,8 +3,8 @@
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 
-	import { cn } from "$lib/utils";
-	import type { DataGridController } from "$lib/hooks/use-data-grid.svelte";
+	import { cn } from "#lib/utils.ts";
+	import type { DataGridController } from "#lib/hooks/use-data-grid.svelte.ts";
 
 	import type { DataGridCell } from "./types";
 

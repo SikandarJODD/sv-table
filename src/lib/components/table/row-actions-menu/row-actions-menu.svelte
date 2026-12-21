@@ -21,9 +21,9 @@
 
 	import { mergeProps } from "bits-ui";
 
-	import { Button } from "$lib/components/ui/button";
-	import * as DropdownMenu from "$lib/components/ui/dropdown-menu";
-	import { cn } from "$lib/utils.js";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.ts";
+	import { cn } from "#lib/utils.js";
 
 	type Props = {
 		row: T;

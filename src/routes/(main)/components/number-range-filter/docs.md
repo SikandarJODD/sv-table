@@ -16,7 +16,7 @@ pnpm: pnpm dlx shadcn-svelte@latest add https://sv-table.vercel.app/r/number-ran
 <script lang="ts">
   import NumberRangeFilter, {
     type NumberRangeFilterValue
-  } from "$lib/components/table/number-range-filter";
+  } from "#lib/components/table/number-range-filter/index.ts";
 
   let range = $state<NumberRangeFilterValue | undefined>();
 </script>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Highlight } from "$lib/components/ui/highlight";
+	import { Highlight } from "#lib/components/ui/highlight/index.ts";
 </script>
 
 <article aria-labelledby="changelog-2026-05-02">

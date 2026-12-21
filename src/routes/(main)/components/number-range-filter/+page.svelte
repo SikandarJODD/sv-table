@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import ApiTable from "$lib/components/docs/base/api-table/api-table.svelte";
-	import CopyPageDropdown from "$lib/components/docs/base/main/copy-page-dropdown.svelte";
-	import InstallComponent from "$lib/components/docs/base/main/install-component.svelte";
-	import Seo from "$lib/components/docs/base/main/seo.svelte";
-	import { SingleFile } from "$lib/components/ui/code";
-	import { PreviewComponent } from "$lib/components/ui/preview-component";
-	import type { CodeBlock } from "$lib/types/code";
-	import type { PropsTable } from "$lib/types/structure";
+	import ApiTable from "#lib/components/docs/base/api-table/api-table.svelte";
+	import CopyPageDropdown from "#lib/components/docs/base/main/copy-page-dropdown.svelte";
+	import InstallComponent from "#lib/components/docs/base/main/install-component.svelte";
+	import Seo from "#lib/components/docs/base/main/seo.svelte";
+	import { SingleFile } from "#lib/components/ui/code/index.ts";
+	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
+	import type { CodeBlock } from "#lib/types/code.ts";
+	import type { PropsTable } from "#lib/types/structure.ts";
 	import { CodeSpan, H1, H2, Paragraph, Step, Steps } from "$markdown";
 	import NumberRangeFilterCode from "$table/number-range-filter/number-range-filter.svelte?raw";
 	import NumberRangeFilterIndexCode from "$table/number-range-filter/index.ts?raw";
@@ -38,7 +38,7 @@
 		code: `<script lang="ts">
   import NumberRangeFilter, {
     type NumberRangeFilterValue
-  } from "$lib/components/table/number-range-filter";
+  } from "#lib/components/table/number-range-filter/index.ts";
 
   let range = $state<NumberRangeFilterValue | undefined>();
 ${"</" + "script>"}`
@@ -302,9 +302,9 @@ ${"</" + "script>"}
 		<H2 id="guide">Step-by-step guide</H2>
 		<Steps class="mt-6 mb-0">
 			<Step title="Create the range state">
-				<Paragraph
-					>Import the value type and create optional state.</Paragraph
-				>
+				<Paragraph>
+					Import the value type and create optional state.
+				</Paragraph>
 				<div class="mt-3"><SingleFile code={stateCode} /></div>
 			</Step>
 
@@ -325,9 +325,9 @@ ${"</" + "script>"}
 			</Step>
 
 			<Step title="Connect the column" class="pb-0">
-				<Paragraph
-					>Send the applied range to the column as a tuple.</Paragraph
-				>
+				<Paragraph>
+					Send the applied range to the column as a tuple.
+				</Paragraph>
 				<div class="mt-3"><SingleFile code={connectCode} /></div>
 			</Step>
 		</Steps>

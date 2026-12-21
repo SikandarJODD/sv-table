@@ -16,7 +16,7 @@ pnpm: pnpm dlx shadcn-svelte@latest add https://sv-table.vercel.app/r/date-range
 <script lang="ts">
   import DateRangeFilter, {
     type DateRangeFilterValue
-  } from "$lib/components/table/date-range-filter";
+  } from "#lib/components/table/date-range-filter/index.ts";
 
   let range = $state<DateRangeFilterValue | undefined>();
 </script>
@@ -36,7 +36,7 @@ Register `filterFn_inDateRange`, then store `[start, end]` in the column filter:
 <script lang="ts">
   import DateRangeFilter, {
     type DateRangeFilterValue
-  } from "$lib/components/table/date-range-filter";
+  } from "#lib/components/table/date-range-filter/index.ts";
 
   const dateColumn = table.getColumn("createdAt")!;
   let range = $state<DateRangeFilterValue | undefined>();
@@ -54,7 +54,7 @@ Register `filterFn_inDateRange`, then store `[start, end]` in the column filter:
 
 ```svelte
 <script lang="ts">
-  import type { DateRangeFilterPreset } from "$lib/components/table/date-range-filter";
+  import type { DateRangeFilterPreset } from "#lib/components/table/date-range-filter/index.ts";
 
   const presets: DateRangeFilterPreset[] = [
     {

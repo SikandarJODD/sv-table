@@ -12,7 +12,7 @@
 	import { cubicOut } from "svelte/easing";
 	import { dragHandleZone, type DndEvent } from "svelte-dnd-action";
 
-	import * as Table from "$lib/components/ui/table";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	import DraggableTableHeader from "./draggable-table-header.svelte";
 	import {

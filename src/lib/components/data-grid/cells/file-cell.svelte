@@ -11,11 +11,11 @@
 	import { toast } from "svelte-sonner";
 	import { watch } from "runed";
 
-	import { Badge } from "$lib/components/ui/badge";
-	import { Button } from "$lib/components/ui/button";
-	import * as Popover from "$lib/components/ui/popover";
-	import { Skeleton } from "$lib/components/ui/skeleton";
-	import type { DataGridController } from "$lib/hooks/use-data-grid.svelte";
+	import { Badge } from "#lib/components/ui/badge/index.ts";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as Popover from "#lib/components/ui/popover/index.ts";
+	import { Skeleton } from "#lib/components/ui/skeleton/index.ts";
+	import type { DataGridController } from "#lib/hooks/use-data-grid.svelte.ts";
 
 	import DataGridCellWrapper from "../data-grid-cell-wrapper.svelte";
 	import type { DataGridCell, FileCellData } from "../types";
@@ -214,8 +214,10 @@
 					{/each}
 					{#if files.length > 2}<Badge
 							variant="outline"
-							class="px-1.5 py-px">+{files.length - 2}</Badge
-						>{/if}
+							class="px-1.5 py-px"
+						>
+							+{files.length - 2}
+						</Badge>{/if}
 				</div>
 			</DataGridCellWrapper>
 		{/snippet}
@@ -281,8 +283,10 @@
 							variant="ghost"
 							disabled={pending.size > 0}
 							onclick={() => void remove(file)}
-							aria-label={`Remove ${file.name}`}><XIcon /></Button
+							aria-label={`Remove ${file.name}`}
 						>
+							<XIcon />
+						</Button>
 					</div>
 				{/each}
 			</div>

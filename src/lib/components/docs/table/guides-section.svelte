@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { SingleFile } from "$lib/components/ui/code";
-	import { PreviewComponent } from "$lib/components/ui/preview-component";
+	import { SingleFile } from "#lib/components/ui/code/index.ts";
+	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
 	import { CodeSpan, H2, H3, Paragraph } from "$markdown";
 	import FiltersPreview from "./filters-preview.svelte";
 	import {
@@ -82,10 +82,10 @@
 			</h4>
 			<p class="text-sm leading-6 text-muted-foreground">
 				The safest order is:
-				<CodeSpan
-					>type -&gt; id -&gt; accessor -&gt; displayName -&gt; icon
-					-&gt; build()</CodeSpan
-				>.
+				<CodeSpan>
+					type -&gt; id -&gt; accessor -&gt; displayName -&gt; icon
+					-&gt; build()
+				</CodeSpan>.
 			</p>
 			<SingleFile code={textColumnCode} />
 		</div>
@@ -109,9 +109,9 @@
 			</h4>
 			<p class="text-sm leading-6 text-muted-foreground">
 				If your accessor returns objects instead of string IDs,
-				transform each distinct value into a <CodeSpan
-					>ColumnOption</CodeSpan
-				>.
+				transform each distinct value into a <CodeSpan>
+					ColumnOption
+				</CodeSpan>.
 			</p>
 			<SingleFile code={inferredOptionsCode} />
 		</div>

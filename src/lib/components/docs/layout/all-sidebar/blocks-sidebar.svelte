@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { blocks } from "$lib/components/blocks/blocks";
-	import BlocksIcon from "$lib/components/icons/blocks-icon.svelte";
-	import SupportWork from "$lib/components/docs/base/main/support-work.svelte";
-	import * as Sidebar from "$lib/components/ui/sidebar/index.js";
+	import { blocks } from "#lib/components/blocks/blocks.ts";
+	import BlocksIcon from "#lib/components/icons/blocks-icon.svelte";
+	import SupportWork from "#lib/components/docs/base/main/support-work.svelte";
+	import * as Sidebar from "#lib/components/ui/sidebar/index.js";
 	import type { ComponentProps } from "svelte";
 	import SidebarCount from "./sidebar-count.svelte";
-	import { toKebabCaseWithPrefix } from "$lib/utils";
+	import { toKebabCaseWithPrefix } from "#lib/utils.ts";
 
 	let {
 		ref = $bindable(null),

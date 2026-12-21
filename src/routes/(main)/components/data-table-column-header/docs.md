@@ -24,7 +24,7 @@ The menu detects the features configured on the table. Add only the actions your
     rowSortingFeature,
     tableFeatures
   } from "@tanstack/svelte-table";
-  import DataTableColumnHeader from "$lib/components/table/data-table-column-header";
+  import DataTableColumnHeader from "#lib/components/table/data-table-column-header/index.ts";
 
   const features = tableFeatures({
     columnOrderingFeature,

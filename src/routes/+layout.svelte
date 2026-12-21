@@ -1,10 +1,10 @@
 <script lang="ts">
 	import "./layout.css";
 	import { page } from "$app/state";
-	import favicon from "$lib/assets/favicon.svg";
+	import favicon from "#lib/assets/favicon.svg";
 	import { activeElement, PressedKeys } from "runed";
 	import { ModeWatcher, toggleMode } from "mode-watcher";
-	import { Header } from "$lib/components/landing/header";
+	import { Header } from "#lib/components/landing/header/index.ts";
 	import { MetaTags, deepMerge } from "svelte-meta-tags";
 	import type { LayoutProps } from "./$types";
 

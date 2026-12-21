@@ -3,8 +3,8 @@
 	import ChevronRightIcon from "@lucide/svelte/icons/chevron-right";
 	import { watch } from "runed";
 
-	import { Button } from "$lib/components/ui/button";
-	import { Checkbox } from "$lib/components/ui/checkbox";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Checkbox } from "#lib/components/ui/checkbox/index.ts";
 	import {
 		Command,
 		CommandEmpty,
@@ -13,13 +13,13 @@
 		CommandItem,
 		CommandList,
 		CommandSeparator
-	} from "$lib/components/ui/command";
+	} from "#lib/components/ui/command/index.ts";
 	import {
 		Popover,
 		PopoverContent,
 		PopoverTrigger
-	} from "$lib/components/ui/popover";
-	import { cn } from "$lib/utils";
+	} from "#lib/components/ui/popover/index.ts";
+	import { cn } from "#lib/utils.ts";
 
 	import type {
 		Column,
@@ -262,9 +262,9 @@
 										<span
 											class="inline-flex items-center gap-1 text-sm"
 										>
-											<span class="text-muted-foreground"
-												>{column.displayName}</span
-											>
+											<span class="text-muted-foreground">
+												{column.displayName}
+											</span>
 											<ChevronRightIcon
 												class="size-3.5 text-muted-foreground/75"
 											/>

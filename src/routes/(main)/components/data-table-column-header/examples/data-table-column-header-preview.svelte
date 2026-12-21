@@ -13,9 +13,9 @@
 	} from "@tanstack/svelte-table";
 
 	import DataTableColumnHeader from "$table/data-table-column-header";
-	import { Button } from "$lib/components/ui/button";
-	import { Badge } from "$lib/components/ui/spell/badge";
-	import * as Table from "$lib/components/ui/table";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Badge } from "#lib/components/ui/spell/badge/index.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	type Project = {
 		title: string;
@@ -256,9 +256,9 @@
 										{row.original.owner}
 									</span>
 								{:else}
-									<span class="font-medium"
-										>{row.original.title}</span
-									>
+									<span class="font-medium">
+										{row.original.title}
+									</span>
 								{/if}
 							</Table.Cell>
 						{/each}

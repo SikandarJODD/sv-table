@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { Skeleton } from "$lib/components/ui/skeleton";
-	import * as Table from "$lib/components/ui/table";
-	import { cn } from "$lib/utils.js";
+	import { Skeleton } from "#lib/components/ui/skeleton/index.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
+	import { cn } from "#lib/utils.js";
 
 	type Props = {
 		columnCount: number;

@@ -18,7 +18,7 @@ Define the exported headers and values separately from your rendered cells.
 <script lang="ts">
   import DataTableExport, {
     type CsvExportColumn
-  } from "$lib/components/table/data-table-export";
+  } from "#lib/components/table/data-table-export/index.ts";
 
   type Project = {
     name: string;

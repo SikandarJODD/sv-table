@@ -57,11 +57,11 @@
 	import XIcon from "@lucide/svelte/icons/x";
 	import { MediaQuery } from "svelte/reactivity";
 
-	import { Button } from "$lib/components/ui/button";
-	import * as Popover from "$lib/components/ui/popover";
-	import { RangeCalendar } from "$lib/components/ui/range-calendar";
-	import { Separator } from "$lib/components/ui/separator";
-	import { cn } from "$lib/utils.js";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as Popover from "#lib/components/ui/popover/index.ts";
+	import { RangeCalendar } from "#lib/components/ui/range-calendar/index.ts";
+	import { Separator } from "#lib/components/ui/separator/index.ts";
+	import { cn } from "#lib/utils.js";
 
 	type CalendarRange = {
 		start: DateValue | undefined;

@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import ApiTable from "$lib/components/docs/base/api-table/api-table.svelte";
-	import CopyPageDropdown from "$lib/components/docs/base/main/copy-page-dropdown.svelte";
-	import InstallComponent from "$lib/components/docs/base/main/install-component.svelte";
-	import Seo from "$lib/components/docs/base/main/seo.svelte";
-	import { SingleFile } from "$lib/components/ui/code";
-	import { PreviewComponent } from "$lib/components/ui/preview-component";
-	import type { CodeBlock } from "$lib/types/code";
-	import type { PropsTable } from "$lib/types/structure";
+	import ApiTable from "#lib/components/docs/base/api-table/api-table.svelte";
+	import CopyPageDropdown from "#lib/components/docs/base/main/copy-page-dropdown.svelte";
+	import InstallComponent from "#lib/components/docs/base/main/install-component.svelte";
+	import Seo from "#lib/components/docs/base/main/seo.svelte";
+	import { SingleFile } from "#lib/components/ui/code/index.ts";
+	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
+	import type { CodeBlock } from "#lib/types/code.ts";
+	import type { PropsTable } from "#lib/types/structure.ts";
 	import { CodeSpan, H1, H2, Paragraph } from "$markdown";
 	import RowActionsMenuCode from "$table/row-actions-menu/row-actions-menu.svelte?raw";
 	import RowActionsMenuIndexCode from "$table/row-actions-menu/index.ts?raw";
@@ -37,7 +37,7 @@ import Trash2Icon from "@lucide/svelte/icons/trash-2";
 import { renderComponent, type ColumnDef } from "@tanstack/svelte-table";
 import RowActionsMenu, {
   type RowAction
-} from "$lib/components/table/row-actions-menu";
+} from "#lib/components/table/row-actions-menu/index.ts";
 
 type Project = { id: string; name: string; archived: boolean };
 
@@ -82,7 +82,7 @@ export const columns: ColumnDef<typeof features, Project>[] = [
 		name: "project-row.svelte",
 		lang: "svelte",
 		code: `<script lang="ts">
-  import RowActionsMenu from "$lib/components/table/row-actions-menu";
+  import RowActionsMenu from "#lib/components/table/row-actions-menu/index.ts";
 ${"</" + "script>"}
 
 <RowActionsMenu

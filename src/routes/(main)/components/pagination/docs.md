@@ -18,7 +18,7 @@ pnpm: pnpm dlx shadcn-svelte@latest add https://sv-table.vercel.app/r/pagination
 
 ```svelte
 <script lang="ts">
-  import Pagination from "$lib/components/table/pagination";
+  import Pagination from "#lib/components/table/pagination/index.ts";
 
   let currentPage = $state(3);
   const pageCount = 12;
@@ -73,7 +73,7 @@ packages: @lucide/svelte
 
 ```svelte
 <script lang="ts">
-  import PaginationArrow from "$lib/components/table/pagination-arrow";
+  import PaginationArrow from "#lib/components/table/pagination-arrow/index.ts";
 
   let currentPage = $state(2);
   const pageCount = 8;

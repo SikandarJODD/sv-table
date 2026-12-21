@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
-	import { Badge } from "$lib/components/ui/spell/badge";
-	import { cn } from "$lib/utils";
+	import { Badge } from "#lib/components/ui/spell/badge/index.ts";
+	import { cn } from "#lib/utils.ts";
 
 	interface Props {
 		title: string;

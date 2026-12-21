@@ -2,8 +2,8 @@
 	import { CalendarDate, type DateValue } from "@internationalized/date";
 	import { watch } from "runed";
 
-	import * as Popover from "$lib/components/ui/popover";
-	import type { DataGridController } from "$lib/hooks/use-data-grid.svelte";
+	import * as Popover from "#lib/components/ui/popover/index.ts";
+	import type { DataGridController } from "#lib/hooks/use-data-grid.svelte.ts";
 
 	import DataGridCalendar from "../data-grid-calendar.svelte";
 	import DataGridCellWrapper from "../data-grid-cell-wrapper.svelte";
@@ -74,9 +74,9 @@
 				{rowIndex}
 				onkeydown={keydown}
 			>
-				<span data-slot="grid-cell-content"
-					>{formatDateForDisplay(value)}</span
-				>
+				<span data-slot="grid-cell-content">
+					{formatDateForDisplay(value)}
+				</span>
 			</DataGridCellWrapper>
 		{/snippet}
 	</Popover.Trigger>

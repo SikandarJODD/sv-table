@@ -56,7 +56,7 @@ const table = createTable({
 
 ```svelte
 <script lang="ts">
-  import DataTableFacetedFilter from "$lib/components/table/data-table-faceted-filter";
+  import DataTableFacetedFilter from "#lib/components/table/data-table-faceted-filter/index.ts";
 
   const options = [
     { label: "Active", value: "active" },

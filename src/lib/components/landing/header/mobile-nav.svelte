@@ -2,14 +2,14 @@
 	import ArrowUpRightIcon from "@lucide/svelte/icons/arrow-up-right";
 	import MenuIcon from "@lucide/svelte/icons/menu";
 	import XIcon from "@lucide/svelte/icons/x";
-	import { blocks } from "$lib/components/blocks/blocks";
-	import FaviconLink from "$lib/components/docs/markdown/favicon-link.svelte";
-	import { Button } from "$lib/components/ui/button";
-	import Github from "$lib/components/icons/github.svelte";
-	import SearchNavigation from "$lib/components/docs/layout/navigation/search-navigation.svelte";
-	import { LightSwitch } from "$lib/components/ui/light-switch";
-	import { Badge } from "$lib/components/ui/spell/badge";
-	import { components } from "$lib/registry/components";
+	import { blocks } from "#lib/components/blocks/blocks.ts";
+	import FaviconLink from "#lib/components/docs/markdown/favicon-link.svelte";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import Github from "#lib/components/icons/github.svelte";
+	import SearchNavigation from "#lib/components/docs/layout/navigation/search-navigation.svelte";
+	import { LightSwitch } from "#lib/components/ui/light-switch/index.ts";
+	import { Badge } from "#lib/components/ui/spell/badge/index.ts";
+	import { components } from "#lib/registry/components.ts";
 
 	const otherProjects = [
 		{
@@ -152,9 +152,9 @@
 						class="flex items-center justify-between gap-3 px-3 py-2"
 					>
 						<p class="text-sm font-semibold">Other Projects</p>
-						<Badge variant="emerald" class="rounded-full"
-							>Open Source</Badge
-						>
+						<Badge variant="emerald" class="rounded-full">
+							Open Source
+						</Badge>
 					</div>
 					<ul class="space-y-0.5 px-1">
 						{#each otherProjects as project (project.href)}
@@ -187,8 +187,10 @@
 					imageClass="size-4.5 rounded-full object-cover dark:border-amber-600"
 					alt="Bhide Svelte avatar"
 					rel="noreferrer"
-					target="_blank">Bhide Svelte</FaviconLink
+					target="_blank"
 				>
+					Bhide Svelte
+				</FaviconLink>
 			</div>
 		</div>
 	{/if}

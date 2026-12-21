@@ -1,10 +1,10 @@
 <!-- Main File -->
 <script lang="ts" module>
 	import type { Component } from "svelte";
-	import type { CodeBlock } from "$lib/types/code";
-	import type { SEO } from "$lib/types/seo";
-	import type { Example } from "$lib/types/example";
-	import type { PropsTable } from "$lib/types/structure";
+	import type { CodeBlock } from "#lib/types/code.ts";
+	import type { SEO } from "#lib/types/seo.ts";
+	import type { Example } from "#lib/types/example.ts";
+	import type { PropsTable } from "#lib/types/structure.ts";
 
 	export type ComponentDocPageProps = {
 		id: string;
@@ -32,7 +32,7 @@
 	import InstallComponent from "./install-component.svelte";
 	import ApiTable from "../api-table/api-table.svelte";
 	import Seo from "./seo.svelte";
-	import { PreviewComponent } from "$lib/components/ui/preview-component";
+	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
 	import CopyPageDropdown from "./copy-page-dropdown.svelte";
 
 	let {

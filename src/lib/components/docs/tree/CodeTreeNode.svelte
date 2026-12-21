@@ -1,12 +1,17 @@
 <script lang="ts">
 	import type { BlockCodeNode } from "./types";
-	import { cn } from "$lib/utils";
+	import { cn } from "#lib/utils.ts";
 	import ChevronRight from "@lucide/svelte/icons/chevron-right";
 	import ExternalLink from "@lucide/svelte/icons/external-link";
 	import Folder from "@lucide/svelte/icons/folder";
 	import FolderOpen from "@lucide/svelte/icons/folder-open";
-	import { CSS, Markdown, Svelte, TypeScript } from "$lib/components/icons";
-	import FileIcon from "$lib/components/icons/block-preview/file.svelte";
+	import {
+		CSS,
+		Markdown,
+		Svelte,
+		TypeScript
+	} from "#lib/components/icons/index.ts";
+	import FileIcon from "#lib/components/icons/block-preview/file.svelte";
 	import CodeTreeNode from "./CodeTreeNode.svelte";
 	import { slide } from "svelte/transition";
 

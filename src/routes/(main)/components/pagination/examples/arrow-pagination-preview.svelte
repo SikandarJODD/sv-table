@@ -1,5 +1,5 @@
 <script lang="ts">
-	import PaginationArrow from "$lib/components/table/pagination-arrow";
+	import PaginationArrow from "#lib/components/table/pagination-arrow/index.ts";
 
 	let currentPage = $state(3);
 	const pageCount = 8;

@@ -9,7 +9,7 @@
 	} from "@tanstack/svelte-table";
 
 	import RowCheckbox from "$table/row-checkbox";
-	import * as Table from "$lib/components/ui/table";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	type Project = {
 		id: string;

@@ -8,13 +8,13 @@
 	} from "@tanstack/svelte-table";
 	import type { ColumnDef } from "@tanstack/svelte-table";
 	import DataTableEmpty from "$table/data-table-empty";
-	import * as Table from "$lib/components/ui/table";
+	import * as Table from "#lib/components/ui/table/index.ts";
 	import PageSizeSelector from "$table/page-size-selector";
 	import Pagination from "$table/pagination";
 	import PaginationArrow from "$table/pagination-arrow";
-	import { Button } from "$lib/components/ui/button";
-	import { Input } from "$lib/components/ui/input";
-	import { makePeople, type Person } from "$lib/seed/seed";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Input } from "#lib/components/ui/input/index.ts";
+	import { makePeople, type Person } from "#lib/seed/seed.ts";
 
 	const data: Person[] = makePeople(300);
 	let query = $state("");
@@ -123,8 +123,10 @@
 							<Button
 								variant="outline"
 								size="sm"
-								onclick={clearSearch}>Clear search</Button
+								onclick={clearSearch}
 							>
+								Clear search
+							</Button>
 						{/snippet}
 					</DataTableEmpty>
 				{/each}

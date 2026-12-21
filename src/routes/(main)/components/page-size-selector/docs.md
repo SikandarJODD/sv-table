@@ -23,7 +23,7 @@ The table must be a TanStack Table v9 instance configured with `rowPaginationFea
     tableFeatures
   } from "@tanstack/svelte-table";
   import type { ColumnDef } from "@tanstack/svelte-table";
-  import PageSizeSelector from "$lib/components/table/page-size-selector";
+  import PageSizeSelector from "#lib/components/table/page-size-selector/index.ts";
 
   type Row = { id: number };
   const data: Row[] = [{ id: 1 }];

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { Button } from "$lib/components/ui/button/index.js";
-	import * as Card from "$lib/components/ui/card/index.js";
-	import { github_repo } from "$lib/config/repo";
+	import { Button } from "#lib/components/ui/button/index.js";
+	import * as Card from "#lib/components/ui/card/index.js";
+	import { github_repo } from "#lib/config/repo.ts";
 </script>
 
 <Card.Root class="gap-2 py-4">

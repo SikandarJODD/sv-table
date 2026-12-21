@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ArrowRight } from "@lucide/svelte";
-	import { Button } from "$lib/components/ui/button";
+	import { Button } from "#lib/components/ui/button/index.ts";
 	import { Blocks } from "../icons";
 </script>
 

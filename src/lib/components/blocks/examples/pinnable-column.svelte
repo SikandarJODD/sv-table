@@ -21,9 +21,9 @@
 	} from "@tanstack/svelte-table";
 	import { onMount } from "svelte";
 
-	import { Button } from "$lib/components/ui/button";
-	import * as DropdownMenu from "$lib/components/ui/dropdown-menu";
-	import * as Table from "$lib/components/ui/table";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	type Item = {
 		id: number;

@@ -18,13 +18,13 @@
 	import CirclePlusIcon from "@lucide/svelte/icons/circle-plus";
 	import XIcon from "@lucide/svelte/icons/x";
 
-	import { Badge } from "$lib/components/ui/badge";
-	import { Button } from "$lib/components/ui/button";
-	import { Checkbox } from "$lib/components/ui/checkbox";
-	import * as Command from "$lib/components/ui/command";
-	import * as Popover from "$lib/components/ui/popover";
-	import { Separator } from "$lib/components/ui/separator";
-	import { cn } from "$lib/utils.js";
+	import { Badge } from "#lib/components/ui/badge/index.ts";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Checkbox } from "#lib/components/ui/checkbox/index.ts";
+	import * as Command from "#lib/components/ui/command/index.ts";
+	import * as Popover from "#lib/components/ui/popover/index.ts";
+	import { Separator } from "#lib/components/ui/separator/index.ts";
+	import { cn } from "#lib/utils.js";
 
 	type Props = {
 		column: DataTableFacetedFilterColumn;

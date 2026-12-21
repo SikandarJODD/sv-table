@@ -29,16 +29,14 @@
 			>
 				<CalendarPrimitive.PrevButton
 					class="inline-flex size-8 items-center justify-center rounded-md hover:bg-accent"
-					><ChevronLeftIcon
-						class="size-4"
-					/></CalendarPrimitive.PrevButton
 				>
+					<ChevronLeftIcon class="size-4" />
+				</CalendarPrimitive.PrevButton>
 				<CalendarPrimitive.NextButton
 					class="inline-flex size-8 items-center justify-center rounded-md hover:bg-accent"
-					><ChevronRightIcon
-						class="size-4"
-					/></CalendarPrimitive.NextButton
 				>
+					<ChevronRightIcon class="size-4" />
+				</CalendarPrimitive.NextButton>
 			</div>
 			{#each months as month (month.value.toString())}
 				<CalendarPrimitive.Header
@@ -51,11 +49,9 @@
 						<CalendarPrimitive.GridRow class="flex">
 							{#each weekdays as weekday}<CalendarPrimitive.HeadCell
 									class="w-8 text-center text-xs font-normal text-muted-foreground"
-									>{weekday.slice(
-										0,
-										2
-									)}</CalendarPrimitive.HeadCell
-								>{/each}
+								>
+									{weekday.slice(0, 2)}
+								</CalendarPrimitive.HeadCell>{/each}
 						</CalendarPrimitive.GridRow>
 					</CalendarPrimitive.GridHead>
 					<CalendarPrimitive.GridBody>

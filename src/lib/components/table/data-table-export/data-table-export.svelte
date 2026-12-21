@@ -17,8 +17,8 @@
 <script lang="ts" generics="T">
 	import DownloadIcon from "@lucide/svelte/icons/download";
 
-	import { Button } from "$lib/components/ui/button";
-	import { cn } from "$lib/utils.js";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { cn } from "#lib/utils.js";
 
 	type Props = {
 		rows: T[];

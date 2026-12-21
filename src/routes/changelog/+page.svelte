@@ -1,5 +1,5 @@
 <script>
-	import { changelog } from "$lib/changelog/changelog";
+	import { changelog } from "#lib/changelog/changelog.ts";
 </script>
 
 <section class="font-figtree min-h-[calc(100vh-4rem)] px-4 py-12 sm:py-16">

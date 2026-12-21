@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import CopyPageDropdown from "$lib/components/docs/base/main/copy-page-dropdown.svelte";
-	import Seo from "$lib/components/docs/base/main/seo.svelte";
+	import CopyPageDropdown from "#lib/components/docs/base/main/copy-page-dropdown.svelte";
+	import Seo from "#lib/components/docs/base/main/seo.svelte";
 	import { H1, Paragraph, CodeSpan } from "$markdown";
 	import { seo, variants } from "../data";
 	import ExamplesPlaceholder from "./examples-placeholder.svelte";

@@ -26,9 +26,12 @@
 	import PageSizeSelector from "$table/page-size-selector";
 	import Pagination from "$table/pagination";
 	import RowCheckbox from "$table/row-checkbox";
-	import { Badge, type BadgeVariant } from "$lib/components/ui/spell/badge";
-	import * as Table from "$lib/components/ui/table";
-	import { cn } from "$lib/utils";
+	import {
+		Badge,
+		type BadgeVariant
+	} from "#lib/components/ui/spell/badge/index.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
+	import { cn } from "#lib/utils.ts";
 	import PaginationArrow from "$table/pagination-arrow";
 
 	type Item = {
@@ -215,9 +218,9 @@
 											)}
 											onclick={header.column.getToggleSortingHandler()}
 										>
-											<span class="truncate"
-												><FlexRender {header} /></span
-											>
+											<span class="truncate">
+												<FlexRender {header} />
+											</span>
 											{#if header.column.getIsSorted() === "asc"}
 												<ChevronUpIcon
 													aria-hidden="true"

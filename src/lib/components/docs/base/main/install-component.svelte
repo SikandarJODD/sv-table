@@ -15,12 +15,12 @@
 </script>
 
 <script lang="ts">
-	import { cn } from "$lib/utils";
-	import * as Tabs from "$lib/components/ui/tabs";
-	import type { CodeBlock } from "$lib/types/code";
+	import { cn } from "#lib/utils.ts";
+	import * as Tabs from "#lib/components/ui/tabs/index.ts";
+	import type { CodeBlock } from "#lib/types/code.ts";
 	import { Steps, Step } from "$markdown";
-	import { SingleFile } from "$lib/components/ui/code";
-	import { PMCommand } from "$lib/components/ui/pm-command";
+	import { SingleFile } from "#lib/components/ui/code/index.ts";
+	import { PMCommand } from "#lib/components/ui/pm-command/index.ts";
 	import { PersistedState } from "runed";
 	import type { Agent } from "package-manager-detector";
 	import {
@@ -29,7 +29,7 @@
 		STOP_UPDATE,
 		MotionConfig
 	} from "motion-sv";
-	import { jsrepo } from "$lib/config/repo";
+	import { jsrepo } from "#lib/config/repo.ts";
 	import { page } from "$app/state";
 
 	let {
@@ -177,8 +177,9 @@
 						<p class="mb-4">
 							Add the following to your <code
 								class="rounded bg-muted px-1.5 py-0.5 text-sm"
-								>routes/layout.css</code
-							> file:
+							>
+								routes/layout.css
+							</code> file:
 						</p>
 						<SingleFile code={tailwindConfig.code} />
 					</Step>

@@ -5,9 +5,9 @@
 		DataGrid,
 		type DataGridColumnDef,
 		type FileCellData
-	} from "$lib/components/data-grid";
-	import { Toaster } from "$lib/components/ui/sonner";
-	import { useDataGrid } from "$lib/hooks/use-data-grid.svelte";
+	} from "#lib/components/data-grid/index.ts";
+	import { Toaster } from "#lib/components/ui/sonner/index.ts";
+	import { useDataGrid } from "#lib/hooks/use-data-grid.svelte.ts";
 
 	type ApiItem = {
 		id: number;

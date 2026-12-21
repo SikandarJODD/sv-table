@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { SingleFile } from "$lib/components/ui/code";
+	import { SingleFile } from "#lib/components/ui/code/index.ts";
 	import { CodeSpan, H2, H3 } from "$markdown";
 	import {
 		columnOptionCode,
@@ -14,13 +14,13 @@
 
 	<div class="space-y-4">
 		<div class="space-y-2">
-			<H3 id="strategy" class="text-base font-semibold tracking-tight"
-				>Strategy</H3
-			>
+			<H3 id="strategy" class="text-base font-semibold tracking-tight">
+				Strategy
+			</H3>
 			<p class="text-sm leading-6 text-muted-foreground">
-				Use <CodeSpan>client</CodeSpan> for local rows or <CodeSpan
-					>server</CodeSpan
-				> when the backend owns filtering.
+				Use <CodeSpan>client</CodeSpan> for local rows or <CodeSpan>
+					server
+				</CodeSpan> when the backend owns filtering.
 			</p>
 		</div>
 
@@ -35,9 +35,9 @@
 		</div>
 
 		<div class="space-y-3">
-			<H3 id="filters" class="text-base font-semibold tracking-tight"
-				>Filters</H3
-			>
+			<H3 id="filters" class="text-base font-semibold tracking-tight">
+				Filters
+			</H3>
 			<p class="text-sm leading-6 text-muted-foreground">
 				Applied filters live inside <CodeSpan>FiltersState</CodeSpan>.
 			</p>
@@ -69,18 +69,18 @@
 		</div>
 
 		<div class="space-y-2">
-			<H3 id="instance" class="text-base font-semibold tracking-tight"
-				>Instance</H3
-			>
+			<H3 id="instance" class="text-base font-semibold tracking-tight">
+				Instance
+			</H3>
 			<p class="text-sm leading-6 text-muted-foreground">
 				<CodeSpan>createFilters()</CodeSpan> creates the filter controller.
 			</p>
 		</div>
 
 		<div class="space-y-2">
-			<H3 id="component" class="text-base font-semibold tracking-tight"
-				>Component</H3
-			>
+			<H3 id="component" class="text-base font-semibold tracking-tight">
+				Component
+			</H3>
 			<p class="text-sm leading-6 text-muted-foreground">
 				<CodeSpan>DataTableFilter</CodeSpan> renders the visual filter UI.
 			</p>

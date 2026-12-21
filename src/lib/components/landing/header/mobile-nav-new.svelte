@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { Button } from "$lib/components/ui/button";
-	import { Badge } from "$lib/components/ui/spell/badge";
-	import { ScrollFadeEffect } from "$lib/components/ui/scroll-area";
-	import { LightSwitch } from "$lib/components/ui/light-switch";
-	import { Portal, PortalBackdrop } from "$lib/components/ui/portal";
-	import { blocks } from "$lib/components/blocks/blocks";
-	import { github_repo } from "$lib/config/repo";
-	import { components } from "$lib/registry/components";
-	import Github from "$lib/svg/github.svelte";
-	import X from "$lib/svg/x.svelte";
-	import { cn } from "$lib/utils";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Badge } from "#lib/components/ui/spell/badge/index.ts";
+	import { ScrollFadeEffect } from "#lib/components/ui/scroll-area/index.ts";
+	import { LightSwitch } from "#lib/components/ui/light-switch/index.ts";
+	import { Portal, PortalBackdrop } from "#lib/components/ui/portal/index.ts";
+	import { blocks } from "#lib/components/blocks/blocks.ts";
+	import { github_repo } from "#lib/config/repo.ts";
+	import { components } from "#lib/registry/components.ts";
+	import Github from "#lib/svg/github.svelte";
+	import X from "#lib/svg/x.svelte";
+	import { cn } from "#lib/utils.ts";
 	import ArrowUpRightIcon from "@lucide/svelte/icons/arrow-up-right";
 	import MenuIcon from "@lucide/svelte/icons/menu";
 	import XIcon from "@lucide/svelte/icons/x";
@@ -151,10 +151,18 @@
 							</div>
 						</div>
 
-						<div class="mt-2 flex flex-col gap-1 border-t border-dashed pt-2">
-							<div class="flex items-center justify-between gap-3 px-3 py-2">
-								<p class="text-sm font-semibold">Other Projects</p>
-								<Badge variant="emerald" class="rounded-full">Open Source</Badge>
+						<div
+							class="mt-2 flex flex-col gap-1 border-t border-dashed pt-2"
+						>
+							<div
+								class="flex items-center justify-between gap-3 px-3 py-2"
+							>
+								<p class="text-sm font-semibold">
+									Other Projects
+								</p>
+								<Badge variant="emerald" class="rounded-full">
+									Open Source
+								</Badge>
 							</div>
 
 							<div class="flex flex-col pl-4">
@@ -167,7 +175,9 @@
 										onclick={() => (open = false)}
 									>
 										<span>{project.name}</span>
-										<ArrowUpRightIcon class="size-3.5 shrink-0" />
+										<ArrowUpRightIcon
+											class="size-3.5 shrink-0"
+										/>
 									</a>
 								{/each}
 							</div>

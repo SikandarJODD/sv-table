@@ -12,19 +12,19 @@
 	} from "@tanstack/svelte-table";
 	import { onMount } from "svelte";
 
-	import { DataTableFilter } from "$lib/components/data-table/components";
-	import { createColumnConfigHelper } from "$lib/components/data-table/core/filters";
+	import { DataTableFilter } from "#lib/components/data-table/components/index.ts";
+	import { createColumnConfigHelper } from "#lib/components/data-table/core/filters.ts";
 	import type {
 		Column,
 		FilterModel
-	} from "$lib/components/data-table/core/types";
+	} from "#lib/components/data-table/core/types.ts";
 	import {
 		numberFilterFn,
 		optionFilterFn,
 		textFilterFn
-	} from "$lib/components/data-table/utils/filter-fns";
-	import { createFilters } from "$lib/hooks";
-	import * as Table from "$lib/components/ui/table";
+	} from "#lib/components/data-table/utils/filter-fns.ts";
+	import { createFilters } from "#lib/hooks/index.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	type ItemStatus = "Active" | "Inactive" | "Pending";
 

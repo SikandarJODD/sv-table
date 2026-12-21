@@ -37,7 +37,8 @@
 	viewBox="0 0 24 24"
 	fill="none"
 	{...props}
-	><path
+>
+	<path
 		d="M5 10H7C9 10 10 9 10 7V5C10 3 9 2 7 2H5C3 2 2 3 2 5V7C2 9 3 10 5 10Z"
 		stroke="currentColor"
 		stroke-width="1.5"
@@ -65,5 +66,5 @@
 		stroke-miterlimit="10"
 		stroke-linecap="round"
 		stroke-linejoin="round"
-	></path></svg
->
+	></path>
+</svg>

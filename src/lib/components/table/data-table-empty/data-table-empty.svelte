@@ -2,9 +2,9 @@
 	import SearchXIcon from "@lucide/svelte/icons/search-x";
 	import type { Snippet } from "svelte";
 
-	import * as Empty from "$lib/components/ui/empty";
-	import * as Table from "$lib/components/ui/table";
-	import { cn } from "$lib/utils.js";
+	import * as Empty from "#lib/components/ui/empty/index.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
+	import { cn } from "#lib/utils.js";
 
 	type Props = {
 		colspan: number;

@@ -9,11 +9,11 @@ import { get, type Readable } from "svelte/store";
 import { onMount, tick } from "svelte";
 import { watch } from "runed";
 
-import { copyText } from "$lib/hooks/use-clipboard.svelte";
+import { copyText } from "#lib/hooks/use-clipboard.svelte.ts";
 import {
 	dataGridFeatures,
 	type DataGridFeatures
-} from "$lib/components/data-grid/data-grid-features";
+} from "#lib/components/data-grid/data-grid-features.ts";
 import type {
 	CellPosition,
 	CellUpdate,
@@ -24,7 +24,7 @@ import type {
 	RowHeightValue,
 	SearchState,
 	UseDataGridProps
-} from "$lib/components/data-grid/types";
+} from "#lib/components/data-grid/types.ts";
 import {
 	coercePastedValue,
 	getEmptyCellValue,
@@ -33,7 +33,7 @@ import {
 	getScrollDirection,
 	parseTsv,
 	rangesToTsv
-} from "$lib/components/data-grid/utils";
+} from "#lib/components/data-grid/utils.ts";
 
 const DEFAULT_ROW_HEIGHT: RowHeightValue = "short";
 const MIN_COLUMN_SIZE = 60;

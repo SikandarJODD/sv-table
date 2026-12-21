@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { H1, Paragraph } from "$markdown";
-	import { PreviewComponent } from "$lib/components/ui/preview-component";
-	import type { CodeBlock } from "$lib/types/code";
+	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
+	import type { CodeBlock } from "#lib/types/code.ts";
 	import Basic from "./basic.svelte";
 	import basicCode from "./basic.svelte?raw";
 

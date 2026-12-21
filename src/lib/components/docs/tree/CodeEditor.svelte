@@ -8,19 +8,19 @@
 	import Check from "@lucide/svelte/icons/check";
 	import Copy from "@lucide/svelte/icons/copy";
 	import ExternalLink from "@lucide/svelte/icons/external-link";
-	import { UseClipboard } from "$lib/hooks/use-clipboard.svelte";
+	import { UseClipboard } from "#lib/hooks/use-clipboard.svelte.ts";
 	import { scale } from "svelte/transition";
 	import CodeTreeNode from "./CodeTreeNode.svelte";
-	import { Button } from "$lib/components/ui/button";
-	import * as Code from "$lib/components/ui/code";
-	import ScrollFadeEffect from "$lib/components/ui/scroll-area/scroll-fade-effect.svelte";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as Code from "#lib/components/ui/code/index.ts";
+	import ScrollFadeEffect from "#lib/components/ui/scroll-area/scroll-fade-effect.svelte";
 
 	import {
 		ReiconFileIcon,
 		ReiconFolderIcon
-	} from "$lib/components/icons/block-preview";
-	import ScrollArea from "$lib/components/ui/scroll-area/scroll-area.svelte";
-	import { ScrollAreaFadeEffect } from "$lib/components/ui/scroll-area";
+	} from "#lib/components/icons/block-preview/index.ts";
+	import ScrollArea from "#lib/components/ui/scroll-area/scroll-area.svelte";
+	import { ScrollAreaFadeEffect } from "#lib/components/ui/scroll-area/index.ts";
 
 	let { codeTree }: { codeTree: BlockCodeTree } = $props();
 

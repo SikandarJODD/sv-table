@@ -3,11 +3,11 @@
 	import XIcon from "@lucide/svelte/icons/x";
 	import { watch } from "runed";
 
-	import { Badge } from "$lib/components/ui/badge";
-	import { Input } from "$lib/components/ui/input";
-	import * as Popover from "$lib/components/ui/popover";
-	import type { DataGridController } from "$lib/hooks/use-data-grid.svelte";
-	import { useBadgeOverflow } from "$lib/hooks/use-badge-overflow.svelte";
+	import { Badge } from "#lib/components/ui/badge/index.ts";
+	import { Input } from "#lib/components/ui/input/index.ts";
+	import * as Popover from "#lib/components/ui/popover/index.ts";
+	import type { DataGridController } from "#lib/hooks/use-data-grid.svelte.ts";
+	import { useBadgeOverflow } from "#lib/hooks/use-badge-overflow.svelte.ts";
 
 	import DataGridCellWrapper from "../data-grid-cell-wrapper.svelte";
 	import type { DataGridCell } from "../types";
@@ -124,14 +124,16 @@
 					class="flex size-full flex-wrap items-center gap-1 overflow-hidden"
 				>
 					{#each overflow.visibleItems as label, index (`${selected[index]}-${index}`)}
-						<Badge variant="secondary" class="px-1.5 py-px"
-							>{label}</Badge
-						>
+						<Badge variant="secondary" class="px-1.5 py-px">
+							{label}
+						</Badge>
 					{/each}
 					{#if overflow.hiddenCount > 0}<Badge
 							variant="outline"
-							class="px-1.5 py-px">+{overflow.hiddenCount}</Badge
-						>{/if}
+							class="px-1.5 py-px"
+						>
+							+{overflow.hiddenCount}
+						</Badge>{/if}
 				</div>
 			</DataGridCellWrapper>
 		{/snippet}
@@ -150,8 +152,9 @@
 									selected.filter((item) => item !== value)
 								)}
 							aria-label={`Remove ${value}`}
-							><XIcon class="size-3" /></button
 						>
+							<XIcon class="size-3" />
+						</button>
 					</Badge>
 				{/each}
 				<Input
@@ -176,18 +179,21 @@
 					>
 						<span
 							class="flex size-4 items-center justify-center rounded-sm border"
-							>{#if selected.includes(option.value)}<CheckIcon
-									class="size-3"
-								/>{/if}</span
 						>
+							{#if selected.includes(option.value)}<CheckIcon
+									class="size-3"
+								/>{/if}
+						</span>
 						{option.label}
 					</button>
 				{/each}
 				{#if selected.length}<button
 						type="button"
 						class="mt-1 w-full border-t px-2 py-2 text-sm text-muted-foreground"
-						onclick={() => commit([])}>Clear all</button
-					>{/if}
+						onclick={() => commit([])}
+					>
+						Clear all
+					</button>{/if}
 			</div>
 		</Popover.Content>
 	{/if}

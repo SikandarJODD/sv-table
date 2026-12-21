@@ -2,8 +2,8 @@
 	import PlusIcon from "@lucide/svelte/icons/plus";
 	import { FlexRender } from "@tanstack/svelte-table";
 
-	import { cn } from "$lib/utils";
-	import type { DataGridController } from "$lib/hooks/use-data-grid.svelte";
+	import { cn } from "#lib/utils.ts";
+	import type { DataGridController } from "#lib/hooks/use-data-grid.svelte.ts";
 
 	import DataGridColumnHeader from "./data-grid-column-header.svelte";
 	import DataGridContextMenu from "./data-grid-context-menu.svelte";

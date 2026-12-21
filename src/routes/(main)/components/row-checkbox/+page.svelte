@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import ApiTable from "$lib/components/docs/base/api-table/api-table.svelte";
-	import CopyPageDropdown from "$lib/components/docs/base/main/copy-page-dropdown.svelte";
-	import InstallComponent from "$lib/components/docs/base/main/install-component.svelte";
-	import Seo from "$lib/components/docs/base/main/seo.svelte";
-	import { SingleFile } from "$lib/components/ui/code";
-	import { PreviewComponent } from "$lib/components/ui/preview-component";
-	import type { CodeBlock } from "$lib/types/code";
-	import type { PropsTable } from "$lib/types/structure";
+	import ApiTable from "#lib/components/docs/base/api-table/api-table.svelte";
+	import CopyPageDropdown from "#lib/components/docs/base/main/copy-page-dropdown.svelte";
+	import InstallComponent from "#lib/components/docs/base/main/install-component.svelte";
+	import Seo from "#lib/components/docs/base/main/seo.svelte";
+	import { SingleFile } from "#lib/components/ui/code/index.ts";
+	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
+	import type { CodeBlock } from "#lib/types/code.ts";
+	import type { PropsTable } from "#lib/types/structure.ts";
 	import { CodeSpan, H1, H2, Paragraph } from "$markdown";
 	import RowCheckboxCode from "$table/row-checkbox/row-checkbox.svelte?raw";
 	import RowCheckboxIndexCode from "$table/row-checkbox/index.ts?raw";
@@ -34,7 +34,7 @@
   tableFeatures,
   type ColumnDef
 } from "@tanstack/svelte-table";
-import RowCheckbox from "$lib/components/table/row-checkbox";
+import RowCheckbox from "#lib/components/table/row-checkbox/index.ts";
 
 type Project = { id: string; name: string };
 

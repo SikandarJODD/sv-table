@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Props } from "..";
-	import { cn } from "$lib/utils";
+	import { cn } from "#lib/utils.ts";
 
 	interface FolderIconProps extends Props {
 		open?: boolean;
