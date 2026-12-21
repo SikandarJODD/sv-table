@@ -59,8 +59,8 @@
 			<!-- <ComponentView> -->
 			<div
 				class={cn(
-					"relative flex min-h-64 w-full overflow-hidden rounded-lg border border-border p-6",
-					isCentered ? "items-center justify-center" : "",
+					"relative flex min-h-64 w-full overflow-x-auto overflow-y-hidden rounded-lg border border-border p-6",
+					isCentered ? "items-center justify-center-safe" : "",
 					className
 				)}
 			>

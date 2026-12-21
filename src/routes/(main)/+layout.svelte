@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from "$app/navigation";
 	import { page } from "$app/state";
+	import { untrack } from "svelte";
 	import Toc from "#lib/components/docs/base/toc/toc.svelte";
 	import DocsNavigation from "#lib/components/docs/layout/navigation/docs-navigation.svelte";
 	import { UseToc } from "#lib/hooks/use-toc.svelte.ts";
@@ -59,31 +60,54 @@
 
 <svelte:window onkeydown={handleArrowNavigation} />
 
-<Sidebar.Provider>
+<Sidebar.Provider
+	class="[--docs-sidebar-width:12rem] xl:[--docs-sidebar-width:16rem]"
+	style="--sidebar-width: var(--docs-sidebar-width);"
+>
 	<AppSidebar />
 	<div
-		class="mx-auto flex w-full max-w-7xl items-start gap-x-8 px-4 py-6 sm:px-6 lg:gap-x-16 lg:pr-4 lg:pl-10"
+		class="mx-auto flex min-w-0 max-w-7xl flex-1 items-start gap-4 px-4 py-6 md:px-6 lg:gap-10 lg:px-10 xl:gap-12 xl:px-12"
 	>
-		<main class="w-full sm:max-w-4xl" bind:this={toc.ref}>
-			<!-- Main area -->
-			{@render children()}
+		<main class="min-w-0 max-w-4xl flex-1">
+			{#if toc.current.length > 0}
+				<details
+					class="mb-6 rounded-lg border border-border px-4 py-3 lg:hidden"
+				>
+					<summary class="cursor-pointer text-sm font-medium">
+						On this page
+					</summary>
+					<Toc toc={toc.current} />
+				</details>
+			{/if}
+
+			<div
+				{@attach (element) => {
+					untrack(() => {
+						toc.ref = element;
+					});
+					return () => {
+						toc.ref = undefined;
+					};
+				}}
+			>
+				{@render children()}
+			</div>
 
 			<!-- Prev/Next Navigation -->
 			<DocsNavigation
 				previous={navigation.previous}
 				next={navigation.next}
 			/>
+			<ContributeCard class="lg:hidden" />
 		</main>
 
-		<aside class="sticky top-21 hidden w-56 shrink-0 xl:block">
-			<div class="flex max-h-[calc(100vh-7rem)] min-h-0 flex-col">
-				<div>
+		<aside class="sticky top-20 hidden w-40 shrink-0 lg:block xl:w-56">
+			<div class="max-h-[calc(100dvh-6rem)] overflow-y-auto pr-2">
+				{#if toc.current.length > 0}
 					<h2 class="mb-2 text-sm font-medium">On this page</h2>
-				</div>
-				<div class="min-h-0 flex-1 overflow-y-auto pr-2">
-					<Toc toc={toc.current}></Toc>
-				</div>
-				<ContributeCard class="mt-auto" />
+					<Toc toc={toc.current} />
+				{/if}
+				<ContributeCard />
 			</div>
 		</aside>
 	</div>

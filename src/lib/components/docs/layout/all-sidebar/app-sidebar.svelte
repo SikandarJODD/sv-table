@@ -97,7 +97,7 @@
 </script>
 
 <Sidebar.Root
-	class="mt-14 max-h-[calc(100vh-3.5rem)] bg-background"
+	class="bg-background md:top-14 md:bottom-0 md:h-auto"
 	{...restProps}
 	bind:ref
 >
@@ -119,7 +119,7 @@
 								<Sidebar.MenuButton
 									isActive={page.url.pathname === item.url}
 									class={cn(
-										"flex w-full scroll-mt-10 scroll-mb-40 justify-between",
+									"flex w-full scroll-mt-10 scroll-mb-40 justify-between md:max-xl:h-auto md:max-xl:min-h-8",
 										(item.url === "/components/filters" ||
 											item.url ===
 												"/components/debounce-input") &&
