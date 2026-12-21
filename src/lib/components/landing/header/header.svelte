@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { Button } from "#lib/components/ui/button/index.ts";
-	import { createScroll } from "#lib/hooks/use-scroll.svelte.ts";
 	import Logo from "#lib/svg/logo.svelte";
 	import { cn } from "#lib/utils.ts";
 	import DesktopNav from "./desktop-nav.svelte";
@@ -16,7 +15,6 @@
 	import { page } from "$app/state";
 	import SearchNavigation from "#lib/components/docs/layout/navigation/search-navigation.svelte";
 
-	let scroll = createScroll(50);
 	let isComponentorDocsPage = $derived.by(() => {
 		let path = page.url.pathname;
 		return (
@@ -35,8 +33,6 @@
 <header
 	class={cn(
 		"sticky top-0 z-50 w-full border-b border-transparent",
-		scroll.scrolled &&
-			"border-border bg-background/60 backdrop-blur-sm supports-backdrop-filter:bg-background/50",
 		isComponentorDocsPage &&
 			"border-border bg-background/60 backdrop-blur-sm supports-backdrop-filter:bg-background/50"
 	)}

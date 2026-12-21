@@ -1,10 +1,4 @@
 <script lang="ts">
-	import BotIcon from "@lucide/svelte/icons/bot";
-	import Grid2x2Icon from "@lucide/svelte/icons/grid-2x2";
-	import LayoutTemplateIcon from "@lucide/svelte/icons/layout-template";
-	import LoaderCircleIcon from "@lucide/svelte/icons/loader-circle";
-	import SparklesIcon from "@lucide/svelte/icons/sparkles";
-	import SwatchBookIcon from "@lucide/svelte/icons/swatch-book";
 	import * as NavigationMenu from "#lib/components/ui/navigation-menu/index.ts";
 	import LinkItem from "./link-item.svelte";
 	import { navs } from "./nav-links";

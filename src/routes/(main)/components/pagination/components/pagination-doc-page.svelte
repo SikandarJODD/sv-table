@@ -28,7 +28,7 @@
 		<div
 			class="flex flex-col justify-between gap-3 md:flex-row md:items-center md:gap-4"
 		>
-			<H1 id="pagination">Pagination</H1>
+			<H1 id="pagination" class="font-allo allo-round">Pagination</H1>
 			<CopyPageDropdown componentName="Pagination" {llmsTxtUrl} />
 		</div>
 

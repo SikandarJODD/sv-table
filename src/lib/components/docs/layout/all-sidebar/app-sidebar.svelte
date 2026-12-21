@@ -64,11 +64,6 @@
 
 <script lang="ts">
 	import * as Sidebar from "#lib/components/ui/sidebar/index.js";
-	import { Button } from "#lib/components/ui/button/index.ts";
-	import {
-		ScrollArea,
-		ScrollFadeEffect
-	} from "#lib/components/ui/scroll-area/index.js";
 	import Badge from "#lib/components/ui/spell/badge/badge.svelte";
 	import { page } from "$app/state";
 	import type { ComponentProps } from "svelte";
@@ -100,8 +95,12 @@
 	);
 </script>
 
-<Sidebar.Root class="bg-background pt-14" {...restProps} bind:ref>
-	<Sidebar.Content bind:ref={contentRef}>
+<Sidebar.Root
+	class="mt-14 max-h-[calc(100vh-3.5rem)] bg-background"
+	{...restProps}
+	bind:ref
+>
+	<Sidebar.Content bind:ref={contentRef} class="scroll-fade">
 		<!-- <ScrollFadeEffect class="max-h-[calc(100vh-6rem)] py-4 pr-1"> -->
 		<!-- We create a Sidebar.Group for each parent. -->
 		{#each data.navMain as group (group.title)}
