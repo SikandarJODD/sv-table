@@ -67,6 +67,13 @@ let components: Component[] = [
     desc: "A checkbox dropdown for toggling table column visibility.",
   },
   {
+    id: "frame-table",
+    name: "Frame Table",
+    href: "/components/frame-table",
+    badge: "New",
+    desc: "A native table with a rounded panel around the body rows.",
+  },
+  {
     id: "header-checkbox",
     name: "Header Checkbox",
     href: "/components/header-checkbox",
@@ -119,12 +126,6 @@ let components: Component[] = [
     name: "Number Range Filter",
     href: "/components/number-range-filter",
     desc: "A number range picker with exact inputs, an optional slider, and explicit apply behavior.",
-  },
-  {
-    id: "frame-table",
-    name: "Frame Table",
-    href: "/components/frame-table",
-    desc: "A native table with a rounded panel around the body rows.",
   },
 ];
 

@@ -64,7 +64,7 @@
 
 <script lang="ts">
 	import * as Sidebar from "#lib/components/ui/sidebar/index.js";
-	import Badge from "#lib/components/ui/spell/badge/badge.svelte";
+	import { Badge } from "#lib/components/spell/badge/index.ts";
 	import { page } from "$app/state";
 	import type { ComponentProps } from "svelte";
 	import { watch } from "runed";
@@ -128,7 +128,15 @@
 									{#snippet child({ props })}
 										<a href={item.url} {...props}>
 											{item.title}
-											{#if (item.url === "/components/row-actions-menu" || item.url === "/components/data-table-export" || item.url === "/components/data-table-empty" || item.url === "/components/data-table-loading" || item.url === "/components/data-table-faceted-filter" || item.url === "/components/number-range-filter") && item.badge}
+											{#if item.url === "/components/frame-table" && item.badge}
+												<Badge
+													size="sm"
+													variant="emerald"
+													class="px-1.5 py-0.5"
+												>
+													{item.badge}
+												</Badge>
+											{:else if (item.url === "/components/row-actions-menu" || item.url === "/components/data-table-export" || item.url === "/components/data-table-empty" || item.url === "/components/data-table-loading" || item.url === "/components/data-table-faceted-filter" || item.url === "/components/number-range-filter") && item.badge}
 												<Badge
 													size="sm"
 													variant="amber"
