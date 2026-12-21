@@ -3,7 +3,8 @@
 	import LinkItem from "./link-item.svelte";
 	import { navs } from "./nav-links";
 	import { ArrowUpRightIcon, PackageIcon } from "@lucide/svelte";
-	import { cn, toKebabCaseWithPrefix } from "#lib/utils.ts";
+	import { cn } from "#lib/utils.ts";
+	import { toKebabCaseWithPrefix } from "#lib/utils/typecase-conversion.ts";
 
 	type ProjectItem = {
 		title: string;

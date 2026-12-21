@@ -1,1 +1,2 @@
-export type CaptionLayout = "dropdown" | "dropdown-months" | "dropdown-years" | "label";
+export type CaptionLayout =
+	"dropdown" | "dropdown-months" | "dropdown-years" | "label";

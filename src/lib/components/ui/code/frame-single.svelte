@@ -74,8 +74,7 @@
 					code={code.code}
 					highlight={code.highlight}
 					hideLines={code.hideLines ?? false}
-				>
-				</CodeRoot>
+				></CodeRoot>
 			</CodeOverflow>
 		{:else}
 			<ScrollFadeEffect class="max-h-[600px]">

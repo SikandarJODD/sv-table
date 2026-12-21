@@ -4,6 +4,7 @@
 @import "@fontsource-variable/figtree";
 @import "@fontsource-variable/jetbrains-mono";
 @import "../lib/styles/neat-annotation.css";
+@import "@fontsource-variable/inter";
 
 @font-face {
 	font-family: "Allo";
@@ -105,7 +106,7 @@
 }
 
 @theme inline {
-	--font-sans: "Figtree Variable", sans-serif;
+	--font-sans: "Inter Variable", sans-serif;
 	--font-mono: "JetBrains Mono Variable", monospace;
 	--font-allo: "Allo", sans-serif;
 	--color-sidebar-ring: var(--sidebar-ring);

@@ -109,15 +109,39 @@
 	:global(pre .line.line--highlighted) {
 		border-left: 1px var(--tw-border-style, solid);
 		border-color: var(--color-amber-400, oklch(82.8% 0.189 84.429));
-		background-color: color-mix(in srgb, oklch(96.2% 0.059 95.617) 60%, transparent);
-		background-color: color-mix(in oklab, var(--color-amber-100, oklch(96.2% 0.059 95.617)) 60%, transparent);
+		background-color: color-mix(
+			in srgb,
+			oklch(96.2% 0.059 95.617) 60%,
+			transparent
+		);
+		background-color: color-mix(
+			in oklab,
+			var(--color-amber-100, oklch(96.2% 0.059 95.617)) 60%,
+			transparent
+		);
 	}
 
 	:global(pre .line.line--highlighted:is(.dark *)) {
-		border-left-color: color-mix(in srgb, oklch(55.6% 0 none) 50%, transparent);
-		border-left-color: color-mix(in oklab, var(--color-neutral-500, oklch(55.6% 0 none)) 50%, transparent);
-		background-color: color-mix(in srgb, oklch(26.9% 0 none) 50%, transparent);
-		background-color: color-mix(in oklab, var(--color-neutral-800, oklch(26.9% 0 none)) 50%, transparent);
+		border-left-color: color-mix(
+			in srgb,
+			oklch(55.6% 0 none) 50%,
+			transparent
+		);
+		border-left-color: color-mix(
+			in oklab,
+			var(--color-neutral-500, oklch(55.6% 0 none)) 50%,
+			transparent
+		);
+		background-color: color-mix(
+			in srgb,
+			oklch(26.9% 0 none) 50%,
+			transparent
+		);
+		background-color: color-mix(
+			in oklab,
+			var(--color-neutral-800, oklch(26.9% 0 none)) 50%,
+			transparent
+		);
 	}
 
 	:global(pre .line.line--highlighted span) {

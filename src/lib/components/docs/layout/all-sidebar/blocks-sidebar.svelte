@@ -5,7 +5,7 @@
 	import * as Sidebar from "#lib/components/ui/sidebar/index.js";
 	import type { ComponentProps } from "svelte";
 	import SidebarCount from "./sidebar-count.svelte";
-	import { toKebabCaseWithPrefix } from "#lib/utils.ts";
+	import { toKebabCaseWithPrefix } from "#lib/utils/typecase-conversion.ts";
 
 	let {
 		ref = $bindable(null),
