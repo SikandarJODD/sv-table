@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { flattenBlockCodeFiles, type BlockShowcaseItem } from "./types";
 	import type { CodeBlock } from "#lib/types/code.ts";
-	import CodeEditor from "./CodeEditor.svelte";
+	import CodeEditor from "./code-editor.svelte";
 	import { Button } from "#lib/components/ui/button/index.js";
 	import { SingleFile } from "#lib/components/ui/code/index.ts";
 	import {

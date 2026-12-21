@@ -10,7 +10,7 @@
 	import ExternalLink from "@lucide/svelte/icons/external-link";
 	import { UseClipboard } from "#lib/hooks/use-clipboard.svelte.ts";
 	import { scale } from "svelte/transition";
-	import CodeTreeNode from "./CodeTreeNode.svelte";
+	import CodeTreeNode from "./code-tree-node.svelte";
 	import { Button } from "#lib/components/ui/button/index.ts";
 	import * as CodeBlock from "#lib/components/ui/code-block/index.js";
 

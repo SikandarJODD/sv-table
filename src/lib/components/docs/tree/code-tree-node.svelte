@@ -12,7 +12,7 @@
 		TypeScript
 	} from "#lib/components/icons/index.ts";
 	import FileIcon from "#lib/components/icons/block-preview/file.svelte";
-	import CodeTreeNode from "./CodeTreeNode.svelte";
+	import CodeTreeNode from "./code-tree-node.svelte";
 	import { slide } from "svelte/transition";
 
 	interface CodeTreeNodeProps {
