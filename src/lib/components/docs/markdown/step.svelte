@@ -1,18 +1,21 @@
 <script lang="ts">
 	import { cn } from "#lib/utils.ts";
 	import type { Snippet } from "svelte";
+	import type { ClassValue } from "svelte/elements";
+
+	type StepProps = {
+		class?: ClassValue;
+		children?: Snippet;
+		title?: string;
+		titleBaseClass?: string;
+	};
 
 	let {
 		class: className,
 		children,
 		title,
 		titleBaseClass
-	} = $props<{
-		class?: string;
-		children?: Snippet;
-		title?: string;
-		titleBaseClass?: string;
-	}>();
+	}: StepProps = $props();
 </script>
 
 <div class={cn("relative pb-10 pl-8", className)}>
