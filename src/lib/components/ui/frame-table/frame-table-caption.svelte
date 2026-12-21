@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { HTMLAttributes } from "svelte/elements";
+	import type { SvelteHTMLElements } from "svelte/elements";
 	import { cn, type WithElementRef } from "#lib/utils.js";
 
 	let {
@@ -8,7 +8,7 @@
 		children,
 		...restProps
 	}: WithElementRef<
-		HTMLAttributes<HTMLTableCaptionElement>,
+		SvelteHTMLElements["caption"],
 		HTMLTableCaptionElement
 	> = $props();
 </script>

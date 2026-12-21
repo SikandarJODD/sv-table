@@ -41,7 +41,7 @@
 			"target": "ui/frame-table/frame-table-cell.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\timport { cn, type WithElementRef } from \"#lib/utils.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<\n\t\tHTMLAttributes<HTMLTableCaptionElement>,\n\t\tHTMLTableCaptionElement\n\t> = $props();\n</script>\n\n<caption\n\t{@attach (element: HTMLTableCaptionElement) => {\n\t\tref = element;\n\t\treturn () => {\n\t\t\tref = null;\n\t\t};\n\t}}\n\tdata-slot=\"frame-table-caption\"\n\tclass={cn(\n\t\t\"px-3 pt-4 pb-2 text-start text-xs text-muted-foreground\",\n\t\tclassName\n\t)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</caption>\n",
+			"content": "<script lang=\"ts\">\n\timport type { SvelteHTMLElements } from \"svelte/elements\";\n\timport { cn, type WithElementRef } from \"#lib/utils.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<\n\t\tSvelteHTMLElements[\"caption\"],\n\t\tHTMLTableCaptionElement\n\t> = $props();\n</script>\n\n<caption\n\t{@attach (element: HTMLTableCaptionElement) => {\n\t\tref = element;\n\t\treturn () => {\n\t\t\tref = null;\n\t\t};\n\t}}\n\tdata-slot=\"frame-table-caption\"\n\tclass={cn(\n\t\t\"px-3 pt-4 pb-2 text-start text-xs text-muted-foreground\",\n\t\tclassName\n\t)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</caption>\n",
 			"type": "registry:component",
 			"target": "ui/frame-table/frame-table-caption.svelte"
 		},
