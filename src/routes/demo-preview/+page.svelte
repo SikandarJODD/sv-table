@@ -9,7 +9,6 @@
 	import ComplexExample from "$lib/components/blocks/examples/complex-example/complex-example.svelte";
 	import CustomFiltersExample from "$lib/components/blocks/examples/custom-filters-example.svelte";
 	import DataTableFiltersExample from "$lib/components/blocks/examples/data-table-filters-example.svelte";
-	import DndKitExample from "$lib/components/blocks/examples/dnd-kit-example/dnd-kit-example.svelte";
 	import DraggableExample from "$lib/components/blocks/examples/draggable-example/draggable-example.svelte";
 	import ExpandedSubRows from "$lib/components/blocks/examples/expanded-sub-rows/expanded-sub-rows.svelte";
 	import NumericPaginationExample from "$lib/components/blocks/examples/numeric-pagination-example.svelte";
@@ -38,7 +37,6 @@
 		},
 		{ name: "Pinnable Columns", component: PinnableColumn },
 		{ name: "Draggable Columns", component: DraggableExample },
-		// { name: "Draggable Columns — DnD Kit", component: DndKitExample },
 		{ name: "Expandable Sub Rows", component: ExpandedSubRows },
 		{ name: "Paginated Table", component: PaginatedExample },
 		{ name: "Numeric Pagination", component: NumericPaginationExample },
@@ -89,7 +87,7 @@
 			</div>
 		</div>
 		<div class="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-2">
-			{#each examples as item}
+			{#each examples as item (item.name)}
 				<div
 					class="flex items-center justify-between rounded-sm border border-dashed bg-mauve-50/50 p-2"
 				>
