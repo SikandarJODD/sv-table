@@ -2,8 +2,8 @@
 	import PlusIcon from "@lucide/svelte/icons/plus";
 	import { FlexRender } from "@tanstack/svelte-table";
 
-	import { cn } from "$lib/utils";
-	import type { DataGridController } from "$lib/hooks/use-data-grid.svelte";
+	import { cn } from "#lib/utils.ts";
+	import type { DataGridController } from "#lib/hooks/use-data-grid.svelte.ts";
 
 	import DataGridColumnHeader from "./data-grid-column-header.svelte";
 	import DataGridContextMenu from "./data-grid-context-menu.svelte";
@@ -71,11 +71,14 @@
 					class="flex w-full"
 				>
 					{#each headerGroup.headers as header, columnIndex (header.id)}
-						{@const nextHeader =
-							headerGroup.headers[columnIndex + 1]}
-						{@const borders = getColumnBorderVisibility(
-							header.column,
-							nextHeader?.column
+						{const nextHeader = $derived(
+							headerGroup.headers[columnIndex + 1]
+						)}
+						{const borders = $derived(
+							getColumnBorderVisibility(
+								header.column,
+								nextHeader?.column
+							)
 						)}
 						<div
 							role="columnheader"
@@ -123,7 +126,7 @@
 			style={`height:${$rowVirtualizer.getTotalSize()}px;contain:strict;`}
 		>
 			{#each $rowVirtualizer.getVirtualItems() as virtualItem (virtualItem.key)}
-				{@const row = rows[virtualItem.index]}
+				{const row = $derived(rows[virtualItem.index])}
 				{#if row}
 					<DataGridRow {row} {virtualItem} {grid} {stretchColumns} />
 				{/if}

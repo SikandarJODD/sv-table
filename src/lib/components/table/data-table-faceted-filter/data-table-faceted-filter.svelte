@@ -18,13 +18,13 @@
 	import CirclePlusIcon from "@lucide/svelte/icons/circle-plus";
 	import XIcon from "@lucide/svelte/icons/x";
 
-	import { Badge } from "$lib/components/ui/badge";
-	import { Button } from "$lib/components/ui/button";
-	import { Checkbox } from "$lib/components/ui/checkbox";
-	import * as Command from "$lib/components/ui/command";
-	import * as Popover from "$lib/components/ui/popover";
-	import { Separator } from "$lib/components/ui/separator";
-	import { cn } from "$lib/utils.js";
+	import { Badge } from "#lib/components/ui/badge/index.ts";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Checkbox } from "#lib/components/ui/checkbox/index.ts";
+	import * as Command from "#lib/components/ui/command/index.ts";
+	import * as Popover from "#lib/components/ui/popover/index.ts";
+	import { Separator } from "#lib/components/ui/separator/index.ts";
+	import { cn } from "#lib/utils.js";
 
 	type Props = {
 		column: DataTableFacetedFilterColumn;
@@ -196,7 +196,9 @@
 			<Command.List class="max-h-72">
 				<Command.Group>
 					{#each options as option (option.value)}
-						{@const checked = selectedValues.has(option.value)}
+						{const checked = $derived(
+							selectedValues.has(option.value)
+						)}
 						<Command.Item
 							value={option.value}
 							keywords={[option.label, option.value]}
@@ -211,7 +213,7 @@
 							/>
 
 							{#if option.icon}
-								{@const Icon = option.icon}
+								{const Icon = $derived(option.icon)}
 								<Icon class="size-4 text-muted-foreground" />
 							{/if}
 

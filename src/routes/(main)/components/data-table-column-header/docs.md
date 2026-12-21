@@ -12,39 +12,11 @@ pnpm: pnpm dlx shadcn-svelte@latest add https://sv-table.vercel.app/r/data-table
 
 ## Usage
 
+Create a TanStack Table v9 instance with your columns and data. Each `header` comes from the table’s start, center, or end leaf headers. Pass `header.column` to the component and render the visible cells in the same order.
+
 The menu detects the features configured on the table. Add only the actions your table needs.
 
-```svelte
-<script lang="ts">
-  import {
-    columnOrderingFeature,
-    columnPinningFeature,
-    columnVisibilityFeature,
-    createSortedRowModel,
-    rowSortingFeature,
-    tableFeatures
-  } from "@tanstack/svelte-table";
-  import DataTableColumnHeader from "$lib/components/table/data-table-column-header";
-
-  const features = tableFeatures({
-    columnOrderingFeature,
-    columnPinningFeature,
-    columnVisibilityFeature,
-    rowSortingFeature,
-    sortedRowModel: createSortedRowModel()
-  });
-</script>
-
-<Table.Head
-  aria-sort={header.column.getIsSorted() === "asc"
-    ? "ascending"
-    : header.column.getIsSorted() === "desc"
-      ? "descending"
-      : "none"}
->
-  <DataTableColumnHeader column={header.column} title="Project" />
-</Table.Head>
-```
+<!-- usage-example -->
 
 Click the title to cycle from ascending to descending to unsorted. The action menu provides:
 
@@ -61,19 +33,10 @@ Shift-clicking the title supports multi-column sorting when multi-sort is enable
 
 ## Props
 
-### `column`
+### `data-table-column-header.svelte`
 
-- Type: TanStack column
-- Required: yes
-- Available actions are inferred from the features configured on the column's table.
-
-### `title`
-
-- Type: `string`
-- Required: yes
-- Visible label used by the header and its accessible control names.
-
-### `class`
-
-- Type: `string`
-- Optional classes for the root header controls.
+| Name     | Type              | Default     | Description                                                                                                                 |
+| -------- | ----------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `column` | `TanStack column` | required    | A TanStack column. Menu actions appear for the sorting, visibility, pinning, and ordering features configured on its table. |
+| `title`  | `string`          | required    | The visible and accessible column label.                                                                                    |
+| `class`  | `string`          | `undefined` | Optional classes for the root header controls.                                                                              |

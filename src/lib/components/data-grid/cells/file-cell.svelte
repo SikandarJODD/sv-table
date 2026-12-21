@@ -11,11 +11,11 @@
 	import { toast } from "svelte-sonner";
 	import { watch } from "runed";
 
-	import { Badge } from "$lib/components/ui/badge";
-	import { Button } from "$lib/components/ui/button";
-	import * as Popover from "$lib/components/ui/popover";
-	import { Skeleton } from "$lib/components/ui/skeleton";
-	import type { DataGridController } from "$lib/hooks/use-data-grid.svelte";
+	import { Badge } from "#lib/components/ui/badge/index.ts";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as Popover from "#lib/components/ui/popover/index.ts";
+	import { Skeleton } from "#lib/components/ui/skeleton/index.ts";
+	import type { DataGridController } from "#lib/hooks/use-data-grid.svelte.ts";
 
 	import DataGridCellWrapper from "../data-grid-cell-wrapper.svelte";
 	import type { DataGridCell, FileCellData } from "../types";
@@ -207,15 +207,17 @@
 							variant="secondary"
 							class="max-w-36 gap-1 px-1.5 py-px"
 						>
-							{@const Icon = iconFor(file.type)}<Icon
+							{const Icon = $derived(iconFor(file.type))}<Icon
 								class="size-3 shrink-0"
 							/><span class="truncate">{file.name}</span>
 						</Badge>
 					{/each}
 					{#if files.length > 2}<Badge
 							variant="outline"
-							class="px-1.5 py-px">+{files.length - 2}</Badge
-						>{/if}
+							class="px-1.5 py-px"
+						>
+							+{files.length - 2}
+						</Badge>{/if}
 				</div>
 			</DataGridCellWrapper>
 		{/snippet}
@@ -223,9 +225,13 @@
 	{#if editing}
 		<Popover.Content data-grid-cell-editor align="start" class="w-96 p-3">
 			<div
-				class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed p-5 text-center hover:bg-accent/30"
-				class:border-primary={dragging}
-				class:border-destructive={Boolean(error)}
+				class={[
+					"flex cursor-pointer flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed p-5 text-center hover:bg-accent/30",
+					{
+						"border-primary": dragging,
+						"border-destructive": Boolean(error)
+					}
+				]}
 				role="button"
 				tabindex="0"
 				ondragenter={(event) => {
@@ -266,7 +272,7 @@
 						{#if pending.has(file.id)}
 							<Skeleton class="size-8 rounded" />
 						{:else}
-							{@const Icon = iconFor(file.type)}<Icon
+							{const Icon = $derived(iconFor(file.type))}<Icon
 								class="size-5 text-muted-foreground"
 							/>
 						{/if}
@@ -281,8 +287,10 @@
 							variant="ghost"
 							disabled={pending.size > 0}
 							onclick={() => void remove(file)}
-							aria-label={`Remove ${file.name}`}><XIcon /></Button
+							aria-label={`Remove ${file.name}`}
 						>
+							<XIcon />
+						</Button>
 					</div>
 				{/each}
 			</div>

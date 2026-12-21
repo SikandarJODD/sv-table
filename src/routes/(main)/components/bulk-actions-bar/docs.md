@@ -14,8 +14,8 @@ pnpm: pnpm dlx shadcn-svelte@latest add https://sv-table.vercel.app/r/bulk-actio
 
 ```svelte
 <script lang="ts">
-  import BulkActionsBar from "$lib/components/table/bulk-actions-bar";
-  import { Button } from "$lib/components/ui/button";
+  import BulkActionsBar from "#lib/components/table/bulk-actions-bar/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
 
   const selectedIds = $derived.by(() =>
     Object.entries(table.atoms.rowSelection.get())
@@ -86,38 +86,14 @@ For manual/server pagination, use selected IDs from row-selection state for bulk
 
 ## Props
 
-### `selectedCount`
+### `bulk-actions-bar.svelte`
 
-- Type: `number`
-- Required: yes
-- Controls visibility and the default selected-items summary.
-
-### `onClear`
-
-- Type: `() => void`
-- Required: yes
-- Called from the built-in clear-selection button.
-
-### `children`
-
-- Type: `Snippet`
-- Required: yes
-- Custom action controls rendered inside the bar.
-
-### `summary`
-
-- Type: `Snippet<[number]>`
-- Optional custom summary content for localization or richer markup.
-
-### `clearLabel`
-
-- Type: `string`
-- Default: `"Clear selection"`
-- Accessible label and tooltip for the clear button.
-
-### `class`
-
-- Type: `string`
-- Optional classes for the visible bar surface.
-
-All remaining `HTMLAttributes<HTMLDivElement>` props are forwarded to the action bar region.
+| Name            | Type                             | Default                    | Description                                                                        |
+| --------------- | -------------------------------- | -------------------------- | ---------------------------------------------------------------------------------- |
+| `selectedCount` | `number`                         | required                   | Number of selected items. The bar is rendered only when this is greater than zero. |
+| `onClear`       | `() => void`                     | required                   | Called when the built-in clear-selection button is pressed.                        |
+| `children`      | `Snippet`                        | required                   | Custom action buttons, menus, dialogs, or other controls.                          |
+| `summary`       | `Snippet<[number]>`              | `"{count} items selected"` | Optional custom selected-count content for localization or richer markup.          |
+| `clearLabel`    | `string`                         | `"Clear selection"`        | Accessible label and tooltip for the clear button.                                 |
+| `class`         | `string`                         | `""`                       | Optional classes for the visible action bar surface.                               |
+| `...restProps`  | `HTMLAttributes<HTMLDivElement>` | `—`                        | Additional HTML attributes forwarded to the action bar region.                     |

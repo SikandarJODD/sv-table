@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import ApiTable from "$lib/components/docs/base/api-table/api-table.svelte";
-	import CopyPageDropdown from "$lib/components/docs/base/main/copy-page-dropdown.svelte";
-	import InstallComponent from "$lib/components/docs/base/main/install-component.svelte";
-	import Seo from "$lib/components/docs/base/main/seo.svelte";
-	import { SingleFile } from "$lib/components/ui/code";
-	import { PreviewComponent } from "$lib/components/ui/preview-component";
-	import type { CodeBlock } from "$lib/types/code";
-	import type { PropsTable } from "$lib/types/structure";
+	import ApiTable from "#lib/components/docs/base/api-table/api-table.svelte";
+	import CopyPageDropdown from "#lib/components/docs/base/main/copy-page-dropdown.svelte";
+	import InstallComponent from "#lib/components/docs/base/main/install-component.svelte";
+	import Seo from "#lib/components/docs/base/main/seo.svelte";
+	import FramedCodeFile from "#lib/components/ui/code/framed-code-file.svelte";
+	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
+	import type { CodeBlock } from "#lib/types/code.ts";
+	import type { PropsTable } from "#lib/types/structure.ts";
 	import { CodeSpan, H1, H2, Paragraph } from "$markdown";
 	import HeaderCheckboxCode from "$table/header-checkbox/header-checkbox.svelte?raw";
 	import HeaderCheckboxIndexCode from "$table/header-checkbox/index.ts?raw";
@@ -34,7 +34,7 @@
   tableFeatures,
   type ColumnDef
 } from "@tanstack/svelte-table";
-import HeaderCheckbox from "$lib/components/table/header-checkbox";
+import HeaderCheckbox from "#lib/components/table/header-checkbox/index.ts";
 
 type Project = { id: string; name: string };
 
@@ -93,7 +93,7 @@ ${"</" + "script>"}
                 └── index.ts`;
 
 	const propsTable: PropsTable = {
-		name: "Header checkbox props",
+		name: "header-checkbox.svelte",
 		props: [
 			{
 				name: "checked",
@@ -212,7 +212,7 @@ ${"</" + "script>"}
 			<CodeSpan>getIsAllPageRowsSelected</CodeSpan> and
 			<CodeSpan>toggleAllPageRowsSelected</CodeSpan> instead.
 		</Paragraph>
-		<SingleFile code={usageCode} />
+		<FramedCodeFile code={usageCode} />
 	</section>
 
 	<section class="space-y-3">
@@ -221,7 +221,7 @@ ${"</" + "script>"}
 			TanStack Table v9 renders the component configuration with
 			<CodeSpan>FlexRender</CodeSpan>.
 		</Paragraph>
-		<SingleFile code={renderCode} />
+		<FramedCodeFile code={renderCode} />
 	</section>
 
 	<section>

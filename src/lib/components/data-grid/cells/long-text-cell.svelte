@@ -1,10 +1,10 @@
 <script lang="ts" generics="TData extends Record<string, any>">
 	import { watch } from "runed";
 
-	import * as Popover from "$lib/components/ui/popover";
-	import { Textarea } from "$lib/components/ui/textarea";
-	import type { DataGridController } from "$lib/hooks/use-data-grid.svelte";
-	import { useDebounceCallback } from "$lib/hooks/use-debounce-callback";
+	import * as Popover from "#lib/components/ui/popover/index.ts";
+	import { Textarea } from "#lib/components/ui/textarea/index.ts";
+	import type { DataGridController } from "#lib/hooks/use-data-grid.svelte.ts";
+	import { useDebounceCallback } from "#lib/hooks/use-debounce-callback.ts";
 
 	import DataGridCellWrapper from "../data-grid-cell-wrapper.svelte";
 	import type { DataGridCell } from "../types";
@@ -81,9 +81,9 @@
 	<Popover.Trigger>
 		{#snippet child({ props })}
 			<DataGridCellWrapper {...props} {cell} {grid} {rowIndex}>
-				<span data-slot="grid-cell-content" class="whitespace-pre-wrap"
-					>{value}</span
-				>
+				<span data-slot="grid-cell-content" class="whitespace-pre-wrap">
+					{value}
+				</span>
 			</DataGridCellWrapper>
 		{/snippet}
 	</Popover.Trigger>

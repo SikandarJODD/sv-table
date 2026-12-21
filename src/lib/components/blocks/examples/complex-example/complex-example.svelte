@@ -8,7 +8,7 @@
 	import DebounceInput from "$table/debounce-input";
 	import PageSizeSelector from "$table/page-size-selector";
 	import PaginationArrow from "$table/pagination-arrow";
-	import { Button } from "$lib/components/ui/button";
+	import { Button } from "#lib/components/ui/button/index.ts";
 
 	import { fetchData, type Person } from "./fetch-data";
 	import Table from "./table.svelte";

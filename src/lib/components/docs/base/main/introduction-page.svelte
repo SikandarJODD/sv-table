@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import { components, quickExamples } from "$lib/registry/components";
+	import { components, quickExamples } from "#lib/registry/components.ts";
 	import {
 		FaviconLink,
 		H1,
@@ -45,14 +45,14 @@
 				and practical examples for building data tables.
 			</Paragraph>
 			<Paragraph>
-				It currently includes <span class="text-primary"
-					>{components.length} components</span
-				>
+				It currently includes <span class="text-primary">
+					{components.length} components
+				</span>
 				and
-				<span class="text-primary"
-					>{quickExamples.length}
-					quick examples</span
-				>, built for Svelte 5.
+				<span class="text-primary">
+					{quickExamples.length}
+					quick examples
+				</span>, built for Svelte 5.
 			</Paragraph>
 		</div>
 	</section>
@@ -85,8 +85,8 @@
 				href="https://tanstack.com/table/v9/docs/overview"
 				class="mr-0 rounded-sm bg-amber-100/80 px-1 text-amber-500 hover:text-amber-600 dark:bg-amber-900/30"
 			>
-				TanStack Table V9 for Svelte</FaviconLink
-			>
+				TanStack Table V9 for Svelte
+			</FaviconLink>
 		</Paragraph>
 		<Paragraph>
 			TanStack Table manages table state and behavior, such as sorting,
@@ -106,9 +106,9 @@
 	<section class="max-w-2xl">
 		<H2 id="inspiration">Inspiration</H2>
 		<Paragraph>
-			SV Table is inspired by <FaviconLink href="https://ui.bazza.dev/"
-				>Bazza UI</FaviconLink
-			>
+			SV Table is inspired by <FaviconLink href="https://ui.bazza.dev/">
+				Bazza UI
+			</FaviconLink>
 			and <FaviconLink href="https://coss.com/ui/">COSS UI</FaviconLink>.
 		</Paragraph>
 	</section>

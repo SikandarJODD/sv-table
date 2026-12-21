@@ -3,10 +3,10 @@
 	import { onMount } from "svelte";
 	import { watch } from "runed";
 
-	import { Button } from "$lib/components/ui/button";
-	import * as Dialog from "$lib/components/ui/dialog";
-	import { Input } from "$lib/components/ui/input";
-	import { Kbd, KbdGroup } from "$lib/components/ui/kbd";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as Dialog from "#lib/components/ui/dialog/index.ts";
+	import { Input } from "#lib/components/ui/input/index.ts";
+	import { Kbd, KbdGroup } from "#lib/components/ui/kbd/index.ts";
 
 	let { enableSearch = false }: { enableSearch?: boolean } = $props();
 	let open = $state(false);
@@ -79,17 +79,17 @@
 <Dialog.Root bind:open>
 	<Dialog.Trigger>
 		{#snippet child({ props })}
-			<Button {...props} variant="outline" size="sm"
-				>Keyboard shortcuts <Kbd>/</Kbd></Button
-			>
+			<Button {...props} variant="outline" size="sm">
+				Keyboard shortcuts <Kbd>/</Kbd>
+			</Button>
 		{/snippet}
 	</Dialog.Trigger>
 	<Dialog.Content class="max-w-2xl" data-grid-popover>
 		<Dialog.Header>
 			<Dialog.Title>Keyboard shortcuts</Dialog.Title>
-			<Dialog.Description
-				>Navigate and edit the data grid without leaving the keyboard.</Dialog.Description
-			>
+			<Dialog.Description>
+				Navigate and edit the data grid without leaving the keyboard.
+			</Dialog.Description>
 		</Dialog.Header>
 		<div class="relative">
 			<SearchIcon
@@ -113,12 +113,13 @@
 							<div
 								class="flex items-center justify-between gap-3 text-sm"
 							>
-								<span class="text-muted-foreground"
-									>{item[1]}</span
-								>
+								<span class="text-muted-foreground">
+									{item[1]}
+								</span>
 								<KbdGroup>
-									{#each item[0] as key (key)}<Kbd>{key}</Kbd
-										>{/each}
+									{#each item[0] as key (key)}<Kbd>
+											{key}
+										</Kbd>{/each}
 								</KbdGroup>
 							</div>
 						{/each}

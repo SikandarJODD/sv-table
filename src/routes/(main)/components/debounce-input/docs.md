@@ -14,7 +14,7 @@ pnpm: pnpm dlx shadcn-svelte@latest add https://sv-table.vercel.app/r/debounce-i
 
 ```svelte
 <script lang="ts">
-  import DebounceInput from "$lib/components/table/debounce-input";
+  import DebounceInput from "#lib/components/table/debounce-input/index.ts";
 
   let value = $state("");
 </script>
@@ -36,30 +36,12 @@ pnpm: pnpm dlx shadcn-svelte@latest add https://sv-table.vercel.app/r/debounce-i
 
 ## Props
 
-### `value`
+### `debounce-input.svelte`
 
-- Type: `string`
-- Default: `""`
-- The controlled value, updated after the debounce delay.
-
-### `onChange`
-
-- Type: `(value: string) => void`
-- Called with the value after the debounce delay.
-
-### `class`
-
-- Type: `string`
-- Optional classes for the root input group.
-
-### `placeholder`
-
-- Type: `string`
-- Default: `"Search..."`
-- Placeholder text for the input.
-
-### `debounce`
-
-- Type: `number`
-- Default: `0`
-- Delay in milliseconds before updating `value` and calling `onChange`. Use a positive value to debounce updates.
+| Name          | Type                      | Default       | Description                                                                                                 |
+| ------------- | ------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------- |
+| `value`       | `string`                  | `""`          | The controlled value, updated after the debounce delay.                                                     |
+| `onChange`    | `(value: string) => void` | `undefined`   | Called with the value after the debounce delay.                                                             |
+| `class`       | `string`                  | `undefined`   | Optional classes for the root input group.                                                                  |
+| `placeholder` | `string`                  | `"Search..."` | Placeholder text for the input.                                                                             |
+| `debounce`    | `number`                  | `0`           | Delay in milliseconds before updating value and calling onChange. Use a positive value to debounce updates. |

@@ -24,14 +24,14 @@
 </script>
 
 <script lang="ts">
-	import { cn } from "$lib/utils.js";
+	import { cn } from "#lib/utils.js";
 	import type { Command, Agent } from "package-manager-detector";
 	import { resolveCommand } from "package-manager-detector/commands";
 	import CopyButton from "../copy-button/copy-button.svelte";
 	import ClipboardIcon from "@lucide/svelte/icons/clipboard";
 	import TerminalIcon from "@lucide/svelte/icons/terminal";
-	import * as Tooltip from "$lib/components/ui/tooltip";
-	import * as Tabs from "$lib/components/ui/tabs";
+	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
+	import * as Tabs from "#lib/components/ui/tabs/index.ts";
 
 	let {
 		variant = "secondary",
@@ -62,7 +62,7 @@
 					{#each agents as pm (pm)}
 						<Tabs.Trigger
 							value={pm}
-							class="h-7 border-none font-mono text-sm font-light shadow-none! outline-none data-active:bg-neutral-200/50"
+							class="h-7 cursor-pointer border-none font-mono text-sm font-light subpixel-antialiased shadow-none! outline-none data-active:bg-neutral-200/50"
 						>
 							{pm}
 						</Tabs.Trigger>
@@ -91,7 +91,7 @@
 	</div>
 	<div class="no-scrollbar overflow-x-auto p-3">
 		<span
-			class="command-text font-mono text-sm leading-none font-light text-nowrap text-primary"
+			class="command-text font-mono text-sm leading-none font-light text-nowrap text-primary subpixel-antialiased"
 		>
 			{commandText}
 		</span>

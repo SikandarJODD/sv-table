@@ -337,7 +337,7 @@ async function resolveComponentExport({
 }
 
 function getImportStatement(sourceRelativePath, exportName, localName) {
-	const importPath = `$lib/components/${sourceRelativePath}`;
+	const importPath = `#lib/components/${sourceRelativePath}`;
 
 	if (exportName === localName) {
 		return `import { ${localName} } from "${importPath}";`;
@@ -437,24 +437,11 @@ function buildFolderStructure(sourceRelativePath, sourceFiles) {
 
 function renderPageSvelte() {
 	return `<script lang="ts">
-\timport ComponentDocPage from "$lib/components/docs/base/main/component-doc-page.svelte";
+\timport ComponentDocPage from "#lib/components/docs/base/main/component-doc-page.svelte";
 \timport { data } from "./data";
 </script>
 
-<ComponentDocPage
-\tid={data.id}
-\ttitle={data.title}
-\tdescription={data.description}
-\tseo={data.seo}
-\tpreview={data.preview}
-\tpreviewCode={data.preview_code}
-\tinstallCodeBlocks={data.install_block?.install_code}
-\tinstallPackages={data.install_block?.packages}
-\tinstallFolderStructure={data.install_block?.folder_structure}
-\tinstallTailwindCode={data.install_block?.tailwind}
-\texamples={data.examples}
-\tpropsTables={data.props}
-/>
+<ComponentDocPage {data} />
 `;
 }
 
@@ -594,9 +581,9 @@ import type {
 \tComponentDoc,
 \tComponentMeta,
 \tInstallComponentDocs,
-} from "$lib/types/structure";
-import type { Example } from "$lib/types/example";
-import type { SEO } from "$lib/types/seo";
+} from "#lib/types/structure.ts";
+import type { Example } from "#lib/types/example.ts";
+import type { SEO } from "#lib/types/seo.ts";
 import Preview from "./examples/preview.svelte";
 import PreviewCode from "./examples/preview.svelte?raw";
 import DemoExample from "./examples/demo-example.svelte";
@@ -635,12 +622,14 @@ const install_block: InstallComponentDocs = {
 
 export const data: ComponentDoc = {
 \t...meta,
-\tpreview: Preview,
-\tpreview_code: {
-\t\tname: "preview.svelte",
-\t\tcode: PreviewCode,
-\t\tlang: "svelte",
-\t\thideLines: true,
+\tpreview_config: {
+\t\tcomponent: Preview,
+\t\tcode: {
+\t\t\tname: "preview.svelte",
+\t\t\tcode: PreviewCode,
+\t\t\tlang: "svelte",
+\t\t\thideLines: true,
+\t\t},
 \t},
 \tinstall_block,
 \texamples,
@@ -821,7 +810,7 @@ function buildRegistryEntries(existingEntries, routePlans) {
 function buildInstallCodeImports(sourceRelativePath, sourceFiles) {
 	return sourceFiles.map((filePath) => {
 		const variableName = toRawImportVariable(filePath);
-		return `import ${variableName} from "$lib/components/${sourceRelativePath}/${filePath}?raw";`;
+		return `import ${variableName} from "#lib/components/${sourceRelativePath}/${filePath}?raw";`;
 	});
 }
 

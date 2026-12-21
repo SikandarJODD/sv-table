@@ -1,9 +1,9 @@
 <script lang="ts" generics="TData extends Record<string, any>">
 	import { watch } from "runed";
 
-	import { Badge } from "$lib/components/ui/badge";
-	import * as Select from "$lib/components/ui/select";
-	import type { DataGridController } from "$lib/hooks/use-data-grid.svelte";
+	import { Badge } from "#lib/components/ui/badge/index.ts";
+	import * as Select from "#lib/components/ui/select/index.ts";
+	import type { DataGridController } from "#lib/hooks/use-data-grid.svelte.ts";
 
 	import DataGridCellWrapper from "../data-grid-cell-wrapper.svelte";
 	import type { DataGridCell } from "../types";
@@ -70,9 +70,9 @@
 				size="sm"
 				class="size-full border-none bg-transparent p-0 shadow-none focus-visible:ring-0"
 			>
-				{#if label}<Badge variant="secondary" class="px-1.5 py-px"
-						>{label}</Badge
-					>{/if}
+				{#if label}<Badge variant="secondary" class="px-1.5 py-px">
+						{label}
+					</Badge>{/if}
 			</Select.Trigger>
 			<Select.Content data-grid-cell-editor align="start" sideOffset={-8}>
 				{#each options as option (option.value)}
@@ -84,7 +84,9 @@
 		<Badge
 			data-slot="grid-cell-content"
 			variant="secondary"
-			class="px-1.5 py-px whitespace-pre-wrap">{label}</Badge
+			class="px-1.5 py-px whitespace-pre-wrap"
 		>
+			{label}
+		</Badge>
 	{/if}
 </DataGridCellWrapper>

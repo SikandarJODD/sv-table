@@ -12,7 +12,7 @@
 	} from "@tanstack/svelte-table";
 
 	import RowActionsMenu, { type RowAction } from "$table/row-actions-menu";
-	import * as Table from "$lib/components/ui/table";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	type Project = {
 		id: string;

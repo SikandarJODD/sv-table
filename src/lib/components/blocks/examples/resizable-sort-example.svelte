@@ -18,8 +18,8 @@
 	} from "@tanstack/svelte-table";
 	import { onMount } from "svelte";
 
-	import * as Table from "$lib/components/ui/table";
-	import { cn } from "$lib/utils";
+	import * as Table from "#lib/components/ui/table/index.ts";
+	import { cn } from "#lib/utils.ts";
 
 	type Item = {
 		id: number;

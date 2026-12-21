@@ -3,8 +3,8 @@
 	import ChevronLeftIcon from "@lucide/svelte/icons/chevron-left";
 	import ChevronRightIcon from "@lucide/svelte/icons/chevron-right";
 	import ChevronsRightIcon from "@lucide/svelte/icons/chevrons-right";
-	import { Button } from "$lib/components/ui/button";
-	import { cn } from "$lib/utils.js";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { cn } from "#lib/utils.js";
 
 	let {
 		currentPage,
@@ -54,9 +54,9 @@
 			aria-live="polite"
 			class="text-sm whitespace-nowrap text-muted-foreground"
 		>
-			<span class="text-foreground"
-				>{firstVisibleRow}-{lastVisibleRow}</span
-			>
+			<span class="text-foreground">
+				{firstVisibleRow}-{lastVisibleRow}
+			</span>
 			of <span class="text-foreground">{totalRows}</span>
 		</p>
 

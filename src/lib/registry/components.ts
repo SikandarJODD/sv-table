@@ -27,8 +27,8 @@ let components: Component[] = [
 		id: "filters",
 		name: "Data Table Filters",
 		href: "/components/filters",
-		desc: "Composable table filters with text, number, option, and date operators for Svelte apps.",
-		badge: "New"
+		badge: "New",
+		desc: "Composable table filters with text, number, option, and date operators for Svelte apps."
 	},
 	{
 		id: "debounce-input",
@@ -65,6 +65,13 @@ let components: Component[] = [
 		name: "Column Visibility",
 		href: "/components/data-table-view",
 		desc: "A checkbox dropdown for toggling table column visibility."
+	},
+	{
+		id: "frame-table",
+		name: "Frame Table",
+		href: "/components/frame-table",
+		badge: "New",
+		desc: "A native table with a rounded panel around the body rows."
 	},
 	{
 		id: "header-checkbox",

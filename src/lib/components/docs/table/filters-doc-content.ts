@@ -1,4 +1,4 @@
-import type { CodeBlock } from "$lib/types/code";
+import type { CodeBlock } from "#lib/types/code.ts";
 
 export const filterPackages = [
 	"date-fns",
@@ -133,7 +133,7 @@ export type Issue = {
 export const columnsHelperCode: CodeBlock = {
 	name: "columns.ts",
 	lang: "typescript",
-	code: `import { createColumnConfigHelper } from "$lib/components/data-table/core/filters";
+	code: `import { createColumnConfigHelper } from "#lib/components/data-table/core/filters.ts";
 import type { Issue } from "./types";
 
 const dtf = createColumnConfigHelper<Issue>();`
@@ -223,7 +223,7 @@ import HashIcon from "@lucide/svelte/icons/hash";
 import Heading1Icon from "@lucide/svelte/icons/heading-1";
 import TagsIcon from "@lucide/svelte/icons/tags";
 
-import { createColumnConfigHelper } from "$lib/components/data-table/core/filters";
+import { createColumnConfigHelper } from "#lib/components/data-table/core/filters.ts";
 import type { Issue } from "./types";
 
 const dtf = createColumnConfigHelper<Issue>();
@@ -290,7 +290,7 @@ export const controllerCode: CodeBlock = {
 	name: "filters.svelte.ts",
 	lang: "typescript",
 	highlight: [1, [24, 28]],
-	code: `import { createFilters } from "$lib/hooks";
+	code: `import { createFilters } from "#lib/hooks/index.ts";
 import { columnsConfig } from "./columns";
 import type { Issue } from "./types";
 
@@ -373,19 +373,19 @@ export const componentCode: CodeBlock = {
 	lang: "svelte",
 	code: `<script lang="ts">
   import { format } from "date-fns";
-  import { DataTableFilter } from "$lib/components/data-table/components";
-  import * as Table from "$lib/components/ui/table";
+  import { DataTableFilter } from "#lib/components/data-table/components/index.ts";
+  import * as Table from "#lib/components/ui/table/index.ts";
   import type {
     Column,
     FilterModel
-  } from "$lib/components/data-table/core/types";
+  } from "#lib/components/data-table/core/types.ts";
   import {
     dateFilterFn,
     multiOptionFilterFn,
     numberFilterFn,
     optionFilterFn,
     textFilterFn
-  } from "$lib/components/data-table/utils/filter-fns";
+  } from "#lib/components/data-table/utils/filter-fns.ts";
 
   import { filterController, issues } from "./filters.svelte";
   import type { Issue } from "./types";

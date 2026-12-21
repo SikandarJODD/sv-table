@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { ComponentProps } from "svelte";
-	import type RangeCalendar from "./range-calendar.svelte";
+	import type { CaptionLayout } from "./types.js";
 	import RangeCalendarMonthSelect from "./range-calendar-month-select.svelte";
 	import RangeCalendarYearSelect from "./range-calendar-year-select.svelte";
 	import {
@@ -20,7 +20,7 @@
 		placeholder = $bindable(),
 		monthIndex = 0
 	}: {
-		captionLayout: ComponentProps<typeof RangeCalendar>["captionLayout"];
+		captionLayout: CaptionLayout | undefined;
 		months: ComponentProps<typeof RangeCalendarMonthSelect>["months"];
 		monthFormat: ComponentProps<
 			typeof RangeCalendarMonthSelect

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import DataTableEmpty from "$table/data-table-empty";
-	import { Button } from "$lib/components/ui/button";
-	import { Input } from "$lib/components/ui/input";
-	import * as Table from "$lib/components/ui/table";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Input } from "#lib/components/ui/input/index.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	const people = [
 		{ name: "Maya Chen", email: "maya@example.com", role: "Designer" },
@@ -46,9 +46,9 @@
 			<Table.Body>
 				{#each filteredPeople as person (person.email)}
 					<Table.Row>
-						<Table.Cell class="font-medium"
-							>{person.name}</Table.Cell
-						>
+						<Table.Cell class="font-medium">
+							{person.name}
+						</Table.Cell>
 						<Table.Cell>{person.email}</Table.Cell>
 						<Table.Cell>{person.role}</Table.Cell>
 					</Table.Row>

@@ -9,13 +9,13 @@
 	import ListFilterIcon from "@lucide/svelte/icons/list-filter";
 	import XIcon from "@lucide/svelte/icons/x";
 
-	import { Button } from "$lib/components/ui/button";
-	import { Input } from "$lib/components/ui/input";
-	import { Label } from "$lib/components/ui/label";
-	import * as Popover from "$lib/components/ui/popover";
-	import { Separator } from "$lib/components/ui/separator";
-	import { Slider } from "$lib/components/ui/slider";
-	import { cn } from "$lib/utils.js";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Input } from "#lib/components/ui/input/index.ts";
+	import { Label } from "#lib/components/ui/label/index.ts";
+	import * as Popover from "#lib/components/ui/popover/index.ts";
+	import { Separator } from "#lib/components/ui/separator/index.ts";
+	import { Slider } from "#lib/components/ui/slider/index.ts";
+	import { cn } from "#lib/utils.js";
 
 	type Props = {
 		value?: NumberRangeFilterValue;

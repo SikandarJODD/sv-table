@@ -21,9 +21,9 @@
 	} from "@tanstack/svelte-table";
 	import { onMount } from "svelte";
 
-	import { Button } from "$lib/components/ui/button";
-	import * as DropdownMenu from "$lib/components/ui/dropdown-menu";
-	import * as Table from "$lib/components/ui/table";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	type Item = {
 		id: number;
@@ -185,9 +185,9 @@
 		<Table.Header>
 			<Table.Row class="bg-muted/50 hover:bg-muted/50">
 				{#each headers as header (header.id)}
-					{@const column = header.column}
-					{@const isPinned = column.getIsPinned()}
-					{@const title = getColumnTitle(column)}
+					{const column = $derived(header.column)}
+					{const isPinned = $derived(column.getIsPinned())}
+					{const title = $derived(getColumnTitle(column))}
 					<Table.Head
 						class="relative h-10 truncate data-pinned:bg-muted/90 data-pinned:backdrop-blur-xs data-[last-col]:border-border data-[last-col=end]:border-l data-[last-col=start]:border-r"
 						colspan={header.colSpan}
@@ -287,8 +287,8 @@
 			{#each table.getRowModel().rows as row (row.id)}
 				<Table.Row>
 					{#each [...row.getStartVisibleCells(), ...row.getCenterVisibleCells(), ...row.getEndVisibleCells()] as cell (cell.id)}
-						{@const column = cell.column}
-						{@const isPinned = column.getIsPinned()}
+						{const column = $derived(cell.column)}
+						{const isPinned = $derived(column.getIsPinned())}
 						<Table.Cell
 							class="truncate data-pinned:bg-background/90 data-pinned:backdrop-blur-xs data-[last-col]:border-border data-[last-col=end]:border-l data-[last-col=start]:border-r"
 							data-last-col={getPinnedBoundary(column)}

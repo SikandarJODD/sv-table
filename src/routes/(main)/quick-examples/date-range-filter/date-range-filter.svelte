@@ -10,9 +10,9 @@
 
 	import DateRangeFilter, {
 		type DateRangeFilterValue
-	} from "$lib/components/table/date-range-filter";
-	import { makePeople, type Person } from "$lib/seed/seed";
-	import * as Table from "$lib/components/ui/table";
+	} from "#lib/components/table/date-range-filter/index.ts";
+	import { makePeople, type Person } from "#lib/seed/seed.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	const people = makePeople(400, 93);
 

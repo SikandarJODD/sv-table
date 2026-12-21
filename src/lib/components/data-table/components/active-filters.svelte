@@ -1,8 +1,8 @@
 <script lang="ts">
 	import XIcon from "@lucide/svelte/icons/x";
 
-	import { Button } from "$lib/components/ui/button";
-	import { Separator } from "$lib/components/ui/separator";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Separator } from "#lib/components/ui/separator/index.ts";
 
 	import { getColumn } from "../utils/helphers";
 	import type {
@@ -34,7 +34,7 @@
 </script>
 
 {#each filters as filter (filter.columnId)}
-	{@const column = getColumn(columns, filter.columnId)}
+	{const column = $derived(getColumn(columns, filter.columnId))}
 
 	<div
 		class="flex h-7 items-center rounded-2xl border border-border bg-background text-xs shadow-xs"

@@ -1,10 +1,11 @@
 <script lang="ts" generics="TData extends Record<string, any>">
 	import { mergeProps } from "bits-ui";
 	import type { Snippet } from "svelte";
+	import { fromAction } from "svelte/attachments";
 	import type { HTMLAttributes } from "svelte/elements";
 
-	import { cn } from "$lib/utils";
-	import type { DataGridController } from "$lib/hooks/use-data-grid.svelte";
+	import { cn } from "#lib/utils.ts";
+	import type { DataGridController } from "#lib/hooks/use-data-grid.svelte.ts";
 
 	import type { DataGridCell } from "./types";
 
@@ -125,6 +126,6 @@
 	);
 </script>
 
-<div use:register {...mergedProps}>
+<div {@attach fromAction(register)} {...mergedProps}>
 	{@render children?.()}
 </div>

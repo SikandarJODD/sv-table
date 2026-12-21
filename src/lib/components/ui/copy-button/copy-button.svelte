@@ -1,6 +1,6 @@
 <script lang="ts" module>
 	import type { Snippet } from "svelte";
-	import type { ButtonProps } from "$lib/components/ui/button";
+	import type { ButtonProps } from "#lib/components/ui/button/index.ts";
 	import type { HTMLAttributes } from "svelte/elements";
 	import type { WithChildren, WithoutChildren } from "bits-ui";
 
@@ -19,14 +19,15 @@
 </script>
 
 <script lang="ts">
-	import Button from "$lib/components/ui/extra/button.svelte";
-	import { UseClipboard } from "$lib/hooks/use-clipboard.svelte";
-	import { cn, toKebabCaseWithPrefix } from "$lib/utils.js";
+	import Button from "#lib/components/ui/extra/button.svelte";
+	import { UseClipboard } from "#lib/hooks/use-clipboard.svelte.ts";
 	import { mergeProps } from "bits-ui";
 	import CheckIcon from "@lucide/svelte/icons/check";
 	import CopyIcon from "@lucide/svelte/icons/copy";
 	import XIcon from "@lucide/svelte/icons/x";
 	import { scale } from "svelte/transition";
+	import { toKebabCaseWithPrefix } from "#lib/utils/typecase-conversion.ts";
+	import { cn } from "#lib/utils.js";
 
 	let {
 		ref = $bindable(null),

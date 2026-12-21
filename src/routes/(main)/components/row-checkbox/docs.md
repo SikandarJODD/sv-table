@@ -20,7 +20,7 @@ import {
   tableFeatures,
   type ColumnDef
 } from "@tanstack/svelte-table";
-import RowCheckbox from "$lib/components/table/row-checkbox";
+import RowCheckbox from "#lib/components/table/row-checkbox/index.ts";
 
 type Project = { id: string; name: string };
 const features = tableFeatures({ rowSelectionFeature });
@@ -43,7 +43,12 @@ Render each cell with `<FlexRender {cell} />`.
 
 ## Props
 
-- `checked: boolean` — whether the row is selected.
-- `onCheckedChange: (checked: boolean) => void` — updates row selection.
-- `aria-label?: string` — defaults to `"Select row"`.
-- All remaining `ui/checkbox` props, including `class` and `disabled`, are forwarded.
+### `row-checkbox.svelte`
+
+| Name              | Type                         | Default        | Description                                                          |
+| ----------------- | ---------------------------- | -------------- | -------------------------------------------------------------------- |
+| `checked`         | `boolean`                    | required       | Whether the row is selected.                                         |
+| `onCheckedChange` | `(checked: boolean) => void` | required       | Called when the user changes the checkbox.                           |
+| `aria-label`      | `string`                     | `"Select row"` | Accessible label for the checkbox.                                   |
+| `class`           | `string`                     | `undefined`    | Classes forwarded to the underlying checkbox.                        |
+| `...restProps`    | `Checkbox props`             | `undefined`    | Forwards supported checkbox props such as disabled, name, and value. |

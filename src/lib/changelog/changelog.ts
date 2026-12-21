@@ -1,5 +1,5 @@
 import type { Component } from "svelte";
-import May14_26 from "./May14-26.svelte";
+import May14_26 from "./may-14-26.svelte";
 
 export type ChangelogEntry = {
 	id: string;

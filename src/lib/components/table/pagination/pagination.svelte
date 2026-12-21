@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as Pagination from "$lib/components/ui/pagination";
-	import { cn } from "$lib/utils";
+	import * as Pagination from "#lib/components/ui/pagination/index.ts";
+	import { cn } from "#lib/utils.ts";
 
 	let {
 		currentPage, // 1-based current page number

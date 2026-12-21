@@ -13,7 +13,7 @@ import {
 	createBlockCodeTree,
 	type BlockCodeFileInput,
 	type BlockShowcaseItem
-} from "$lib/components/docs/tree/types";
+} from "#lib/components/docs/tree/types.ts";
 
 const exampleSources = import.meta.glob<string>(
 	[

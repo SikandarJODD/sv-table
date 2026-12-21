@@ -1,15 +1,15 @@
 import type { Component } from "svelte";
-import type { CodeBlock } from "$lib/types/code";
-import type { PropsTable } from "$lib/types/structure";
-import type { SEO } from "$lib/types/seo";
+import type { CodeBlock } from "#lib/types/code.ts";
+import type { PropsTable } from "#lib/types/structure.ts";
+import type { SEO } from "#lib/types/seo.ts";
 import NumberPaginationPreview from "./examples/number-pagination-preview.svelte";
 import ArrowPaginationPreview from "./examples/arrow-pagination-preview.svelte";
 import NumberPaginationPreviewRaw from "./examples/number-pagination-preview.svelte?raw";
 import ArrowPaginationPreviewRaw from "./examples/arrow-pagination-preview.svelte?raw";
-import TablePaginationCode from "$lib/components/table/pagination/pagination.svelte?raw";
-import TablePaginationIndexCode from "$lib/components/table/pagination/index.ts?raw";
-import TablePaginationArrowCode from "$lib/components/table/pagination-arrow/pagination-arrow.svelte?raw";
-import TablePaginationArrowIndexCode from "$lib/components/table/pagination-arrow/index.ts?raw";
+import TablePaginationCode from "#lib/components/table/pagination/pagination.svelte?raw";
+import TablePaginationIndexCode from "#lib/components/table/pagination/index.ts?raw";
+import TablePaginationArrowCode from "#lib/components/table/pagination-arrow/pagination-arrow.svelte?raw";
+import TablePaginationArrowIndexCode from "#lib/components/table/pagination-arrow/index.ts?raw";
 
 export type PaginationVariant = {
 	id: string;
@@ -105,7 +105,7 @@ const sharedProps = [
 ] as const;
 
 const numberUsageCode = `<script lang="ts">
-  import Pagination from "$lib/components/table/pagination";
+  import Pagination from "#lib/components/table/pagination/index.ts";
 
   let currentPage = $state(3);
   const pageCount = 12;
@@ -139,7 +139,7 @@ const numberUsageCode = `<script lang="ts">
 />`;
 
 const arrowUsageCode = `<script lang="ts">
-  import PaginationArrow from "$lib/components/table/pagination-arrow";
+  import PaginationArrow from "#lib/components/table/pagination-arrow/index.ts";
 
   let currentPage = $state(2);
   const pageCount = 8;
@@ -222,7 +222,7 @@ export const variants: PaginationVariant[] = [
 			code: numberUsageCode
 		},
 		propsTable: {
-			name: "Number pagination props",
+			name: "pagination.svelte",
 			props: [...sharedProps]
 		}
 	},
@@ -265,7 +265,7 @@ export const variants: PaginationVariant[] = [
 			code: arrowUsageCode
 		},
 		propsTable: {
-			name: "Arrow pagination props",
+			name: "pagination-arrow.svelte",
 			props: [
 				...sharedProps,
 				{

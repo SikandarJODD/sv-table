@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import type { Component } from "svelte";
-	import type { CodeBlock } from "$lib/types/code";
-	import type { PropsTable } from "$lib/types/structure";
+	import type { CodeBlock } from "#lib/types/code.ts";
+	import type { PropsTable } from "#lib/types/structure.ts";
 
 	export type VariantSectionProps = {
 		title: string;
@@ -18,11 +18,11 @@
 </script>
 
 <script lang="ts">
-	import ApiTable from "$lib/components/docs/base/api-table/api-table.svelte";
-	import InstallComponent from "$lib/components/docs/base/main/install-component.svelte";
+	import ApiTable from "#lib/components/docs/base/api-table/api-table.svelte";
+	import InstallComponent from "#lib/components/docs/base/main/install-component.svelte";
 	import { H2, H3, Paragraph } from "$markdown";
-	import { SingleFile } from "$lib/components/ui/code";
-	import { PreviewComponent } from "$lib/components/ui/preview-component";
+	import FramedCodeFile from "#lib/components/ui/code/framed-code-file.svelte";
+	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
 
 	let {
 		title,
@@ -67,7 +67,7 @@
 
 	<div class="space-y-3">
 		<H3 id={`${title.toLowerCase().replace(/\s+/g, "-")}-usage`}>Usage</H3>
-		<SingleFile code={usageCode} />
+		<FramedCodeFile code={usageCode} />
 	</div>
 
 	<div class="space-y-3">

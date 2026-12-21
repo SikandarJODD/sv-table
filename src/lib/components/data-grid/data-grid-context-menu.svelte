@@ -4,7 +4,7 @@
 	import ScissorsIcon from "@lucide/svelte/icons/scissors";
 	import Trash2Icon from "@lucide/svelte/icons/trash-2";
 
-	import type { DataGridController } from "$lib/hooks/use-data-grid.svelte";
+	import type { DataGridController } from "#lib/hooks/use-data-grid.svelte.ts";
 
 	let { grid }: { grid: DataGridController<TData> } = $props();
 

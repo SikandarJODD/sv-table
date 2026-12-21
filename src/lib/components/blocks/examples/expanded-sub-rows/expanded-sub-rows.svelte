@@ -15,9 +15,12 @@
 
 	import HeaderCheckbox from "$table/header-checkbox";
 	import RowCheckbox from "$table/row-checkbox";
-	import { Badge, type BadgeVariant } from "$lib/components/ui/spell/badge";
-	import * as Table from "$lib/components/ui/table";
-	import { cn } from "$lib/utils";
+	import {
+		Badge,
+		type BadgeVariant
+	} from "#lib/components/ui/spell/badge/index.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
+	import { cn } from "#lib/utils.ts";
 
 	import RowExpander from "./row-expander.svelte";
 

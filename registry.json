@@ -4,6 +4,60 @@
 	"homepage": "https://sv-table.vercel.app",
 	"items": [
 		{
+			"name": "frame-table",
+			"type": "registry:component",
+			"title": "Frame Table",
+			"description": "A native table with a rounded outer frame and an inset panel for its rows.",
+			"registryDependencies": [],
+			"files": [
+				{
+					"path": "./src/lib/components/ui/frame-table/frame-table.svelte",
+					"type": "registry:component",
+					"target": "ui/frame-table/frame-table.svelte"
+				},
+				{
+					"path": "./src/lib/components/ui/frame-table/frame-table-header.svelte",
+					"type": "registry:component",
+					"target": "ui/frame-table/frame-table-header.svelte"
+				},
+				{
+					"path": "./src/lib/components/ui/frame-table/frame-table-body.svelte",
+					"type": "registry:component",
+					"target": "ui/frame-table/frame-table-body.svelte"
+				},
+				{
+					"path": "./src/lib/components/ui/frame-table/frame-table-footer.svelte",
+					"type": "registry:component",
+					"target": "ui/frame-table/frame-table-footer.svelte"
+				},
+				{
+					"path": "./src/lib/components/ui/frame-table/frame-table-row.svelte",
+					"type": "registry:component",
+					"target": "ui/frame-table/frame-table-row.svelte"
+				},
+				{
+					"path": "./src/lib/components/ui/frame-table/frame-table-head.svelte",
+					"type": "registry:component",
+					"target": "ui/frame-table/frame-table-head.svelte"
+				},
+				{
+					"path": "./src/lib/components/ui/frame-table/frame-table-cell.svelte",
+					"type": "registry:component",
+					"target": "ui/frame-table/frame-table-cell.svelte"
+				},
+				{
+					"path": "./src/lib/components/ui/frame-table/frame-table-caption.svelte",
+					"type": "registry:component",
+					"target": "ui/frame-table/frame-table-caption.svelte"
+				},
+				{
+					"path": "./src/lib/components/ui/frame-table/index.ts",
+					"type": "registry:file",
+					"target": "ui/frame-table/index.ts"
+				}
+			]
+		},
+		{
 			"name": "row-checkbox",
 			"type": "registry:component",
 			"title": "Row Checkbox",

@@ -22,23 +22,23 @@
 		type SortingState
 	} from "@tanstack/svelte-table";
 
-	import { DataTableFilter } from "$lib/components/data-table/components";
-	import { createColumnConfigHelper } from "$lib/components/data-table/core/filters";
+	import { DataTableFilter } from "#lib/components/data-table/components/index.ts";
+	import { createColumnConfigHelper } from "#lib/components/data-table/core/filters.ts";
 	import type {
 		Column,
 		FilterModel
-	} from "$lib/components/data-table/core/types";
+	} from "#lib/components/data-table/core/types.ts";
 	import {
 		dateFilterFn,
 		numberFilterFn,
 		optionFilterFn,
 		textFilterFn
-	} from "$lib/components/data-table/utils/filter-fns";
-	import { createFilters } from "$lib/hooks";
-	import { makePeople, type Person } from "$lib/seed/seed";
-	import { Badge } from "$lib/components/ui/spell/badge";
-	import { Button } from "$lib/components/ui/button";
-	import * as Table from "$lib/components/ui/table";
+	} from "#lib/components/data-table/utils/filter-fns.ts";
+	import { createFilters } from "#lib/hooks/index.ts";
+	import { makePeople, type Person } from "#lib/seed/seed.ts";
+	import { Badge } from "#lib/components/ui/spell/badge/index.ts";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	const people = makePeople(16, 9);
 
@@ -322,9 +322,9 @@
 		class="flex flex-col gap-2 rounded-lg border border-border/70 bg-muted/20 p-3 text-sm sm:flex-row sm:items-center sm:justify-between"
 	>
 		<p class="text-muted-foreground">
-			Showing <span class="font-medium text-foreground"
-				>{sortedRows.length}</span
-			>
+			Showing <span class="font-medium text-foreground">
+				{sortedRows.length}
+			</span>
 			of {people.length} seeded people
 		</p>
 
@@ -349,7 +349,9 @@
 				{#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
 					<Table.Row>
 						{#each headerGroup.headers as header (header.id)}
-							{@const sortDirection = header.column.getIsSorted()}
+							{const sortDirection = $derived(
+								header.column.getIsSorted()
+							)}
 
 							<Table.Head
 								aria-sort={sortDirection === "asc"

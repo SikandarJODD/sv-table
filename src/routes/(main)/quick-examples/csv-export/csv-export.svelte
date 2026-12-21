@@ -9,8 +9,8 @@
 	import DataTableExport, {
 		type CsvExportColumn
 	} from "$table/data-table-export";
-	import { Input } from "$lib/components/ui/input";
-	import * as Table from "$lib/components/ui/table";
+	import { Input } from "#lib/components/ui/input/index.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	type Customer = {
 		id: number;

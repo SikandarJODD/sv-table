@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import CopyPageDropdown from "$lib/components/docs/base/main/copy-page-dropdown.svelte";
-	import Seo from "$lib/components/docs/base/main/seo.svelte";
+	import CopyPageDropdown from "#lib/components/docs/base/main/copy-page-dropdown.svelte";
+	import Seo from "#lib/components/docs/base/main/seo.svelte";
 	import { blocks } from "$blocks/blocks";
-	import { components } from "$lib/registry/components";
+	import { components } from "#lib/registry/components.ts";
 	import {
 		Divider,
 		FaviconLink,
@@ -14,9 +14,9 @@
 		Step,
 		Steps
 	} from "$markdown";
-	import Highlight from "$lib/components/ui/highlight/highlight.svelte";
-	import { SingleFile } from "$lib/components/ui/code";
-	import { PMCommand } from "$lib/components/ui/pm-command";
+	import Highlight from "#lib/components/ui/highlight/highlight.svelte";
+	import { SingleFile } from "#lib/components/ui/code/index.ts";
+	import { PMCommand } from "#lib/components/ui/pm-command/index.ts";
 
 	const getURLPath = (url: string) => url.split("?")[0].split("#")[0];
 	const tableAliasCode = {
@@ -122,13 +122,15 @@
 
 			<Step title="Add the table alias">
 				<Paragraph class="mt-2 mb-4">
-					Add the <code class="rounded bg-muted px-1.5 py-0.5 text-sm"
-						>$table</code
+					Add the <code
+						class="rounded bg-muted px-1.5 py-0.5 text-sm"
 					>
+						$table
+					</code>
 					alias inside
-					<code class="rounded bg-muted px-1.5 py-0.5 text-sm"
-						>svelte.config.ts</code
-					> so table component imports stay short and consistent.
+					<code class="rounded bg-muted px-1.5 py-0.5 text-sm">
+						svelte.config.ts
+					</code> so table component imports stay short and consistent.
 				</Paragraph>
 				<SingleFile code={tableAliasCode} />
 			</Step>

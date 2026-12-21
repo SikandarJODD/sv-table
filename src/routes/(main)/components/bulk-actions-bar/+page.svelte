@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import ApiTable from "$lib/components/docs/base/api-table/api-table.svelte";
-	import CopyPageDropdown from "$lib/components/docs/base/main/copy-page-dropdown.svelte";
-	import InstallComponent from "$lib/components/docs/base/main/install-component.svelte";
-	import Seo from "$lib/components/docs/base/main/seo.svelte";
-	import { SingleFile } from "$lib/components/ui/code";
-	import { PreviewComponent } from "$lib/components/ui/preview-component";
-	import type { CodeBlock } from "$lib/types/code";
-	import type { PropsTable } from "$lib/types/structure";
+	import ApiTable from "#lib/components/docs/base/api-table/api-table.svelte";
+	import CopyPageDropdown from "#lib/components/docs/base/main/copy-page-dropdown.svelte";
+	import InstallComponent from "#lib/components/docs/base/main/install-component.svelte";
+	import Seo from "#lib/components/docs/base/main/seo.svelte";
+	import FramedCodeFile from "#lib/components/ui/code/framed-code-file.svelte";
+	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
+	import type { CodeBlock } from "#lib/types/code.ts";
+	import type { PropsTable } from "#lib/types/structure.ts";
 	import { CodeSpan, H1, H2, Paragraph, Step, Steps } from "$markdown";
 	import BulkActionsBarCode from "$table/bulk-actions-bar/bulk-actions-bar.svelte?raw";
 	import BulkActionsBarIndexCode from "$table/bulk-actions-bar/index.ts?raw";
@@ -29,8 +29,8 @@
 		name: "usage.svelte",
 		lang: "svelte",
 		code: `<script lang="ts">
-  import BulkActionsBar from "$lib/components/table/bulk-actions-bar";
-  import { Button } from "$lib/components/ui/button";
+  import BulkActionsBar from "#lib/components/table/bulk-actions-bar/index.ts";
+  import { Button } from "#lib/components/ui/button/index.ts";
 
   // Add this after creating your TanStack table instance.
   const selectedIds = $derived.by(() =>
@@ -131,7 +131,7 @@ const selectedCount = $derived(selectedIds.length);`,
                 └── index.ts`;
 
 	const propsTable: PropsTable = {
-		name: "Bulk actions bar props",
+		name: "bulk-actions-bar.svelte",
 		props: [
 			{
 				name: "selectedCount",
@@ -260,7 +260,7 @@ const selectedCount = $derived(selectedIds.length);`,
 			Derive stable selected row IDs from the table selection state, then
 			place your own controls inside <CodeSpan>BulkActionsBar</CodeSpan>.
 		</Paragraph>
-		<SingleFile code={usageCode} />
+		<FramedCodeFile code={usageCode} />
 	</section>
 
 	<section class="space-y-4">
@@ -273,24 +273,25 @@ const selectedCount = $derived(selectedIds.length);`,
 			<Step title="Enable row selection and stable row IDs">
 				<Paragraph>
 					Register <CodeSpan>rowSelectionFeature</CodeSpan> and use a database
-					ID or another stable value for <CodeSpan>getRowId</CodeSpan
-					>. Stable IDs are important when sorting, filtering, or
-					paginating rows.
+					ID or another stable value for <CodeSpan>
+						getRowId
+					</CodeSpan>. Stable IDs are important when sorting,
+					filtering, or paginating rows.
 				</Paragraph>
 				<div class="mt-3">
-					<SingleFile code={selectionSetupCode} />
+					<FramedCodeFile code={selectionSetupCode} />
 				</div>
 			</Step>
 
 			<Step title="Derive only the selected IDs">
 				<Paragraph>
 					Filter for truthy values before counting. A row-selection
-					record can retain keys whose value is <CodeSpan
-						>false</CodeSpan
-					>.
+					record can retain keys whose value is <CodeSpan>
+						false
+					</CodeSpan>.
 				</Paragraph>
 				<div class="mt-3">
-					<SingleFile code={selectedIdsCode} />
+					<FramedCodeFile code={selectedIdsCode} />
 				</div>
 			</Step>
 
@@ -301,7 +302,7 @@ const selectedCount = $derived(selectedIds.length);`,
 					states, permissions, and API calls in the parent.
 				</Paragraph>
 				<div class="mt-3">
-					<SingleFile code={renderActionsCode} />
+					<FramedCodeFile code={renderActionsCode} />
 				</div>
 			</Step>
 		</Steps>

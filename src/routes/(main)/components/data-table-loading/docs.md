@@ -25,6 +25,10 @@ pnpm: pnpm dlx shadcn-svelte@latest add https://sv-table.vercel.app/r/data-table
 
 ## Props
 
-- `columnCount` — required number of skeleton cells per row.
-- `rowCount` — number of skeleton rows; defaults to `5`.
-- `class` — classes applied to every skeleton bar.
+### `data-table-loading.svelte`
+
+| Name          | Type     | Default     | Description                                    |
+| ------------- | -------- | ----------- | ---------------------------------------------- |
+| `columnCount` | `number` | required    | Number of skeleton cells rendered in each row. |
+| `rowCount`    | `number` | `5`         | Number of skeleton rows rendered.              |
+| `class`       | `string` | `undefined` | Classes applied to every skeleton bar.         |

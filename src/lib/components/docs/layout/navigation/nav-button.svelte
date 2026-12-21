@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "$lib/utils";
+	import { cn } from "#lib/utils.ts";
 	import { ChevronLeftIcon, ChevronRightIcon } from "@lucide/svelte";
 
 	type ComponentProps = {
@@ -24,7 +24,7 @@
 	{href}
 	{...rest}
 	class={cn(
-		"group relative flex flex-col rounded-lg border border-border bg-background px-4 py-3 shadow-sm transition-[background-color] duration-150 ease-out hover:bg-muted/50",
+		"group relative flex flex-col rounded-lg border border-border bg-background px-4 py-3 transition-[background-color] duration-150 ease-out hover:bg-muted/50",
 		forceSecondColumn && "col-start-2"
 	)}
 >

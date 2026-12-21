@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { Button } from "$lib/components/ui/button/index.js";
-	import * as Card from "$lib/components/ui/card/index.js";
-	import { github_repo } from "$lib/config/repo";
+	import { Button } from "#lib/components/ui/button/index.js";
+	import * as Card from "#lib/components/ui/card/index.js";
+	import { github_repo } from "#lib/config/repo.ts";
 </script>
 
-<Card.Root class="gap-2 py-4">
+<Card.Root class="gap-2 pt-3 pb-2">
 	<Card.Header class="px-4">
 		<Card.Title class="text-sm">Support My Work</Card.Title>
 		<Card.Description class="text-xs">
@@ -12,9 +12,9 @@
 			Svelte community.
 		</Card.Description>
 	</Card.Header>
-	<Card.Content class="mt-2 border-none px-4!">
+	<Card.Content class="mt-2 border-none px-2! pb-0">
 		<Button
-			class="w-full"
+			class="w-full rounded-full"
 			size="sm"
 			variant="secondary"
 			target="_blank"

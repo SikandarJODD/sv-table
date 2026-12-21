@@ -3,7 +3,7 @@
 	import XIcon from "@lucide/svelte/icons/x";
 	import { Debounced, watch } from "runed";
 
-	import * as InputGroup from "$lib/components/ui/input-group/index.js";
+	import * as InputGroup from "#lib/components/ui/input-group/index.js";
 
 	type Props = {
 		value?: string;

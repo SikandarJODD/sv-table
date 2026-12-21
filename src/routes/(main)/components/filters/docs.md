@@ -58,7 +58,7 @@ import HashIcon from "@lucide/svelte/icons/hash";
 import Heading1Icon from "@lucide/svelte/icons/heading-1";
 import TagsIcon from "@lucide/svelte/icons/tags";
 
-import { createColumnConfigHelper } from "$lib/components/data-table/core/filters";
+import { createColumnConfigHelper } from "#lib/components/data-table/core/filters.ts";
 
 type Issue = {
   title: string;
@@ -153,7 +153,7 @@ main outputs:
 ### Client Instance
 
 ```ts
-import { createFilters } from "$lib/hooks";
+import { createFilters } from "#lib/hooks/index.ts";
 import { columnsConfig } from "./columns";
 
 export const issues = [
@@ -244,7 +244,7 @@ type RequiredProps = {
 
 ```svelte
 <script lang="ts">
-  import { DataTableFilter } from "$lib/components/data-table/components";
+  import { DataTableFilter } from "#lib/components/data-table/components/index.ts";
   import { filterController } from "./filters.svelte";
 
   let locale = $state("en");

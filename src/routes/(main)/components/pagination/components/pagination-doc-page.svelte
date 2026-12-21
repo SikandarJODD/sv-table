@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import CopyPageDropdown from "$lib/components/docs/base/main/copy-page-dropdown.svelte";
-	import Seo from "$lib/components/docs/base/main/seo.svelte";
+	import CopyPageDropdown from "#lib/components/docs/base/main/copy-page-dropdown.svelte";
+	import Seo from "#lib/components/docs/base/main/seo.svelte";
 	import { H1, Paragraph, CodeSpan } from "$markdown";
 	import { seo, variants } from "../data";
 	import ExamplesPlaceholder from "./examples-placeholder.svelte";
@@ -28,7 +28,7 @@
 		<div
 			class="flex flex-col justify-between gap-3 md:flex-row md:items-center md:gap-4"
 		>
-			<H1 id="pagination">Pagination</H1>
+			<H1 id="pagination" class="font-allo allo-round">Pagination</H1>
 			<CopyPageDropdown componentName="Pagination" {llmsTxtUrl} />
 		</div>
 

@@ -1,5 +1,5 @@
 <script lang="ts" generics="TData extends Record<string, any>">
-	import type { DataGridController } from "$lib/hooks/use-data-grid.svelte";
+	import type { DataGridController } from "#lib/hooks/use-data-grid.svelte.ts";
 
 	import CheckboxCell from "./cells/checkbox-cell.svelte";
 	import DateCell from "./cells/date-cell.svelte";

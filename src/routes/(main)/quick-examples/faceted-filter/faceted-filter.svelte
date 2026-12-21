@@ -17,11 +17,11 @@
 
 	import DataTableFacetedFilter, {
 		type DataTableFacetedFilterOption
-	} from "$lib/components/table/data-table-faceted-filter";
-	import { makePeople, type Person } from "$lib/seed/seed";
-	import { Button } from "$lib/components/ui/button";
-	import { Badge } from "$lib/components/ui/spell/badge";
-	import * as Table from "$lib/components/ui/table";
+	} from "#lib/components/table/data-table-faceted-filter/index.ts";
+	import { makePeople, type Person } from "#lib/seed/seed.ts";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Badge } from "#lib/components/ui/spell/badge/index.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	const people = makePeople(400, 84);
 

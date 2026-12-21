@@ -1,7 +1,7 @@
 <script lang="ts">
 	import FilterXIcon from "@lucide/svelte/icons/filter-x";
 
-	import { Button } from "$lib/components/ui/button";
+	import { Button } from "#lib/components/ui/button/index.ts";
 
 	import type { DataTableFilterActions } from "../core/types";
 	import { type Locale, t } from "../utils/i18n";

@@ -37,15 +37,15 @@
 	export {
 		type ButtonSize,
 		type ButtonVariant
-	} from "$lib/components/ui/button";
+	} from "#lib/components/ui/button/index.ts";
 </script>
 
 <script lang="ts">
 	import {
 		Button,
 		type ButtonProps as ButtonPrimitiveProps
-	} from "$lib/components/ui/button";
-	import { Spinner } from "$lib/components/ui/spinner";
+	} from "#lib/components/ui/button/index.ts";
+	import { Spinner } from "#lib/components/ui/spinner/index.ts";
 
 	let {
 		ref = $bindable(null),

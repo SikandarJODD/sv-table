@@ -1,5 +1,8 @@
 <script lang="ts" module>
-	import { Badge, type BadgeVariant } from "$lib/components/ui/spell/badge";
+	import {
+		Badge,
+		type BadgeVariant
+	} from "#lib/components/ui/spell/badge/index.ts";
 
 	import type { Person } from "./fetch-data";
 

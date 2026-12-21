@@ -9,7 +9,7 @@
 	import DataTableExport, {
 		type CsvExportColumn
 	} from "$table/data-table-export";
-	import * as Table from "$lib/components/ui/table";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	type Project = {
 		id: string;

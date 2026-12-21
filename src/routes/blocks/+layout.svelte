@@ -1,7 +1,7 @@
 <script lang="ts">
-	import BlocksSidebar from "$lib/components/docs/layout/all-sidebar/blocks-sidebar.svelte";
-	import Footer from "$lib/components/landing/footer.svelte";
-	import * as Sidebar from "$lib/components/ui/sidebar/index.js";
+	import BlocksSidebar from "#lib/components/docs/layout/all-sidebar/blocks-sidebar.svelte";
+	import Footer from "#lib/components/landing/footer.svelte";
+	import * as Sidebar from "#lib/components/ui/sidebar/index.js";
 	import type { Snippet } from "svelte";
 
 	let { children }: { children: Snippet } = $props();

@@ -13,8 +13,8 @@
 	import BulkActionsBar from "$table/bulk-actions-bar";
 	import HeaderCheckbox from "$table/header-checkbox";
 	import RowCheckbox from "$table/row-checkbox";
-	import { Button } from "$lib/components/ui/button";
-	import * as Table from "$lib/components/ui/table";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	type Project = {
 		id: string;

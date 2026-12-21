@@ -1,11 +1,13 @@
 <script lang="ts">
-	import { cn } from "$lib/utils";
+	import { cn } from "#lib/utils.ts";
 	import type { Snippet } from "svelte";
+	import type { ClassValue } from "svelte/elements";
 
-	let { class: className, children } = $props<{
-		class?: string;
+	type StepProps = {
+		class?: ClassValue;
 		children?: Snippet;
-	}>();
+	};
+	let { class: className, children }: StepProps = $props();
 </script>
 
 <div

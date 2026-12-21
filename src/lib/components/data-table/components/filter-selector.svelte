@@ -3,8 +3,8 @@
 	import ChevronRightIcon from "@lucide/svelte/icons/chevron-right";
 	import { watch } from "runed";
 
-	import { Button } from "$lib/components/ui/button";
-	import { Checkbox } from "$lib/components/ui/checkbox";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Checkbox } from "#lib/components/ui/checkbox/index.ts";
 	import {
 		Command,
 		CommandEmpty,
@@ -13,13 +13,13 @@
 		CommandItem,
 		CommandList,
 		CommandSeparator
-	} from "$lib/components/ui/command";
+	} from "#lib/components/ui/command/index.ts";
 	import {
 		Popover,
 		PopoverContent,
 		PopoverTrigger
-	} from "$lib/components/ui/popover";
-	import { cn } from "$lib/utils";
+	} from "#lib/components/ui/popover/index.ts";
+	import { cn } from "#lib/utils.ts";
 
 	import type {
 		Column,
@@ -184,7 +184,7 @@
 										class="inline-flex items-center gap-1.5"
 									>
 										{#if column.icon}
-											{@const Icon = column.icon}
+											{const Icon = $derived(column.icon)}
 											<Icon class="size-4" />
 										{/if}
 										<span>{column.displayName}</span>
@@ -203,30 +203,35 @@
 
 						<CommandGroup heading="Quick filters">
 							{#each searchableOptionColumns as column (column.id)}
-								{@const optionCounts =
-									column.getFacetedUniqueValues()}
-								{@const matchingOptions = column
-									.getOptions()
-									.filter((option) =>
-										`${option.label} ${option.value}`
-											.toLowerCase()
-											.includes(
-												search.trim().toLowerCase()
-											)
-									)}
-								{@const activeFilter = getFilter(
-									filters,
-									column.id
+								{const optionCounts = $derived(
+									column.getFacetedUniqueValues()
+								)}
+								{const matchingOptions = $derived(
+									column
+										.getOptions()
+										.filter((option) =>
+											`${option.label} ${option.value}`
+												.toLowerCase()
+												.includes(
+													search.trim().toLowerCase()
+												)
+										)
+								)}
+								{const activeFilter = $derived(
+									getFilter(filters, column.id)
 								)}
 
 								{#each matchingOptions as option (`${column.id}-${option.value}`)}
-									{@const checked = Boolean(
-										activeFilter?.values.includes(
-											option.value
+									{const checked = $derived(
+										Boolean(
+											activeFilter?.values.includes(
+												option.value
+											)
 										)
 									)}
-									{@const count =
-										optionCounts?.get(option.value) ?? 0}
+									{const count = $derived(
+										optionCounts?.get(option.value) ?? 0
+									)}
 
 									<CommandItem
 										value={`${column.id}:${option.value}`}
@@ -255,16 +260,16 @@
 										/>
 
 										{#if option.icon}
-											{@const Icon = option.icon}
+											{const Icon = $derived(option.icon)}
 											<Icon class="size-4 text-primary" />
 										{/if}
 
 										<span
 											class="inline-flex items-center gap-1 text-sm"
 										>
-											<span class="text-muted-foreground"
-												>{column.displayName}</span
-											>
+											<span class="text-muted-foreground">
+												{column.displayName}
+											</span>
 											<ChevronRightIcon
 												class="size-3.5 text-muted-foreground/75"
 											/>

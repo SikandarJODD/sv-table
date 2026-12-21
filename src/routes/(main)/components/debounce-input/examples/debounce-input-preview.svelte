@@ -11,11 +11,11 @@
 		tableFeatures
 	} from "@tanstack/svelte-table";
 
-	import DebounceInput from "$lib/components/table/debounce-input";
-	import Pagination from "$lib/components/table/pagination";
-	import { makePeople, type Person } from "$lib/seed/seed";
-	import { Badge } from "$lib/components/ui/spell/badge";
-	import * as Table from "$lib/components/ui/table";
+	import DebounceInput from "#lib/components/table/debounce-input/index.ts";
+	import Pagination from "#lib/components/table/pagination/index.ts";
+	import { makePeople, type Person } from "#lib/seed/seed.ts";
+	import { Badge } from "#lib/components/ui/spell/badge/index.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	const people = makePeople(1_000, 27);
 

@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import ApiTable from "$lib/components/docs/base/api-table/api-table.svelte";
-	import CopyPageDropdown from "$lib/components/docs/base/main/copy-page-dropdown.svelte";
-	import InstallComponent from "$lib/components/docs/base/main/install-component.svelte";
-	import Seo from "$lib/components/docs/base/main/seo.svelte";
-	import { SingleFile } from "$lib/components/ui/code";
-	import { PreviewComponent } from "$lib/components/ui/preview-component";
-	import type { CodeBlock } from "$lib/types/code";
-	import type { PropsTable } from "$lib/types/structure";
+	import ApiTable from "#lib/components/docs/base/api-table/api-table.svelte";
+	import CopyPageDropdown from "#lib/components/docs/base/main/copy-page-dropdown.svelte";
+	import InstallComponent from "#lib/components/docs/base/main/install-component.svelte";
+	import Seo from "#lib/components/docs/base/main/seo.svelte";
+	import FramedCodeFile from "#lib/components/ui/code/framed-code-file.svelte";
+	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
+	import type { CodeBlock } from "#lib/types/code.ts";
+	import type { PropsTable } from "#lib/types/structure.ts";
 	import { H1, H2, H3, Paragraph } from "$markdown";
 	import DataTableEmptyCode from "$table/data-table-empty/data-table-empty.svelte?raw";
 	import DataTableEmptyIndexCode from "$table/data-table-empty/index.ts?raw";
@@ -52,8 +52,8 @@
 		name: "data-table.svelte",
 		lang: "svelte",
 		code: `<script lang="ts">
-  import DataTableEmpty from "$lib/components/table/data-table-empty";
-  import * as Table from "$lib/components/ui/table";
+  import DataTableEmpty from "#lib/components/table/data-table-empty/index.ts";
+  import * as Table from "#lib/components/ui/table/index.ts";
 
   const rows = $derived(table.getRowModel().rows);
   const columnCount = $derived(table.getVisibleLeafColumns().length);
@@ -95,7 +95,7 @@ ${"</" + "script>"}
                 └── index.ts`;
 
 	const propsTable: PropsTable = {
-		name: "Data table empty props",
+		name: "data-table-empty.svelte",
 		props: [
 			{
 				name: "colspan",
@@ -203,7 +203,7 @@ ${"</" + "script>"}
 
 	<section class="space-y-3">
 		<H2 id="usage">Usage</H2>
-		<SingleFile code={usageCode} />
+		<FramedCodeFile code={usageCode} />
 	</section>
 
 	<section class="space-y-6">

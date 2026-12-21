@@ -1,7 +1,7 @@
 <script lang="ts">
 	import DataTableEmpty from "$table/data-table-empty";
-	import { Button } from "$lib/components/ui/button";
-	import * as Table from "$lib/components/ui/table";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	const rows = [
 		{ name: "Maya Chen", status: "Active", team: "Design" },

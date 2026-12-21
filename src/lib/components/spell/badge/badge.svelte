@@ -2,7 +2,7 @@
 	import { type VariantProps, tv } from "tailwind-variants";
 
 	export const badgeVariants = tv({
-		base: "inline-flex items-center justify-center rounded-sm text-xs leading-none font-medium",
+		base: "inline-flex items-center justify-center rounded-sm text-[10px] leading-none font-medium",
 		variants: {
 			variant: {
 				default:
@@ -25,7 +25,7 @@
 				amber: "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
 				lime: "bg-lime-100 text-lime-700 dark:bg-lime-900/30 dark:text-lime-400",
 				emerald:
-					"bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
+					"bg-emerald-100 text-emerald-700/80 dark:bg-emerald-900/30 dark:text-emerald-400/90",
 				sky: "bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-400",
 				slate: "bg-slate-100 text-slate-700 dark:bg-slate-900/30 dark:text-slate-400",
 				fuchsia:
@@ -48,7 +48,7 @@
 
 <script lang="ts">
 	import type { HTMLAnchorAttributes } from "svelte/elements";
-	import { cn, type WithElementRef } from "$lib/utils.js";
+	import { cn, type WithElementRef } from "#lib/utils.js";
 
 	let {
 		ref = $bindable(null),

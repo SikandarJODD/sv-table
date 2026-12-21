@@ -3,8 +3,8 @@
 	import ChevronUpIcon from "@lucide/svelte/icons/chevron-up";
 	import { FlexRender, type SvelteTable } from "@tanstack/svelte-table";
 
-	import * as Table from "$lib/components/ui/table";
-	import { cn } from "$lib/utils";
+	import * as Table from "#lib/components/ui/table/index.ts";
+	import { cn } from "#lib/utils.ts";
 
 	import type { Person } from "./fetch-data";
 	import { features } from "./table-config";
@@ -46,9 +46,9 @@
 										)}
 										onclick={header.column.getToggleSortingHandler()}
 									>
-										<span class="truncate"
-											><FlexRender {header} /></span
-										>
+										<span class="truncate">
+											<FlexRender {header} />
+										</span>
 										{#if header.column.getIsSorted() === "asc"}
 											<ChevronUpIcon
 												aria-hidden="true"

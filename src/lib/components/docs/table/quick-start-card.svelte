@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Badge } from "$lib/components/ui/spell/badge";
+	import { Badge } from "#lib/components/ui/spell/badge/index.ts";
 
 	interface Props {
 		title: string;

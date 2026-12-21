@@ -1,6 +1,6 @@
 <script lang="ts" generics="TData extends Record<string, any>">
-	import { Checkbox } from "$lib/components/ui/checkbox";
-	import type { DataGridController } from "$lib/hooks/use-data-grid.svelte";
+	import { Checkbox } from "#lib/components/ui/checkbox/index.ts";
+	import type { DataGridController } from "#lib/hooks/use-data-grid.svelte.ts";
 
 	import DataGridCellWrapper from "../data-grid-cell-wrapper.svelte";
 	import type { DataGridCell } from "../types";

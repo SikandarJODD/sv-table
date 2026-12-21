@@ -18,7 +18,7 @@ pnpm: pnpm dlx shadcn-svelte@latest add https://sv-table.vercel.app/r/pagination
 
 ```svelte
 <script lang="ts">
-  import Pagination from "$lib/components/table/pagination";
+  import Pagination from "#lib/components/table/pagination/index.ts";
 
   let currentPage = $state(3);
   const pageCount = 12;
@@ -54,7 +54,18 @@ pnpm: pnpm dlx shadcn-svelte@latest add https://sv-table.vercel.app/r/pagination
 
 ### Props
 
-`currentPage`, `pageCount`, `canPreviousPage`, `canNextPage`, `onPrevious`, `onNext`, `onGoToPage`, `siblingCount`
+#### `pagination.svelte`
+
+| Name              | Type                     | Default  | Description                                                       |
+| ----------------- | ------------------------ | -------- | ----------------------------------------------------------------- |
+| `currentPage`     | `number`                 | required | Current page number. Use a `1`-based value.                       |
+| `pageCount`       | `number`                 | required | Total number of pages.                                            |
+| `canPreviousPage` | `boolean`                | required | Disable previous actions when the current page is the first page. |
+| `canNextPage`     | `boolean`                | required | Disable next actions when the current page is the last page.      |
+| `onPrevious`      | `() => void`             | required | Runs when the previous control is pressed.                        |
+| `onNext`          | `() => void`             | required | Runs when the next control is pressed.                            |
+| `onGoToPage`      | `(page: number) => void` | required | Runs with a `1`-based page number.                                |
+| `siblingCount`    | `number`                 | `1`      | How many page links to show on each side of the active page.      |
 
 ## Arrow pagination
 
@@ -73,7 +84,7 @@ packages: @lucide/svelte
 
 ```svelte
 <script lang="ts">
-  import PaginationArrow from "$lib/components/table/pagination-arrow";
+  import PaginationArrow from "#lib/components/table/pagination-arrow/index.ts";
 
   let currentPage = $state(2);
   const pageCount = 8;
@@ -118,7 +129,22 @@ packages: @lucide/svelte
 
 ### Props
 
-`currentPage`, `pageCount`, `canPreviousPage`, `canNextPage`, `onPrevious`, `onNext`, `onGoToPage`, `siblingCount`, `firstVisibleRow`, `lastVisibleRow`, `totalRows`, `class`
+#### `pagination-arrow.svelte`
+
+| Name              | Type                     | Default  | Description                                                       |
+| ----------------- | ------------------------ | -------- | ----------------------------------------------------------------- |
+| `currentPage`     | `number`                 | required | Current page number. Use a `1`-based value.                       |
+| `pageCount`       | `number`                 | required | Total number of pages.                                            |
+| `canPreviousPage` | `boolean`                | required | Disable previous actions when the current page is the first page. |
+| `canNextPage`     | `boolean`                | required | Disable next actions when the current page is the last page.      |
+| `onPrevious`      | `() => void`             | required | Runs when the previous control is pressed.                        |
+| `onNext`          | `() => void`             | required | Runs when the next control is pressed.                            |
+| `onGoToPage`      | `(page: number) => void` | required | Runs with a `1`-based page number.                                |
+| `siblingCount`    | `number`                 | `1`      | How many page links to show on each side of the active page.      |
+| `firstVisibleRow` | `number`                 | required | One-based index of the first visible row.                         |
+| `lastVisibleRow`  | `number`                 | required | One-based index of the last visible row.                          |
+| `totalRows`       | `number`                 | required | Total rows across all pages.                                      |
+| `class`           | `string`                 | `""`     | Optional class for the root navigation wrapper.                   |
 
 ## Examples
 

@@ -17,9 +17,9 @@
 	import DataTableFacetedFilter, {
 		type DataTableFacetedFilterOption
 	} from "$table/data-table-faceted-filter";
-	import { makePeople, type Person } from "$lib/seed/seed";
-	import { Badge } from "$lib/components/ui/spell/badge";
-	import * as Table from "$lib/components/ui/table";
+	import { makePeople, type Person } from "#lib/seed/seed.ts";
+	import { Badge } from "#lib/components/ui/spell/badge/index.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	const people = makePeople(400, 84);
 

@@ -1,5 +1,5 @@
 import { definePageMetaTags } from "svelte-meta-tags";
-import { seo_config } from "$lib/config/seo";
+import { seo_config } from "#lib/config/seo.ts";
 
 const ogImage = {
 	url: `${seo_config.url}/og.png`,

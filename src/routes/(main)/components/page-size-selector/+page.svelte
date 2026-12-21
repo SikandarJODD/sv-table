@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import ApiTable from "$lib/components/docs/base/api-table/api-table.svelte";
-	import CopyPageDropdown from "$lib/components/docs/base/main/copy-page-dropdown.svelte";
-	import InstallComponent from "$lib/components/docs/base/main/install-component.svelte";
-	import Seo from "$lib/components/docs/base/main/seo.svelte";
-	import { SingleFile } from "$lib/components/ui/code";
-	import { PreviewComponent } from "$lib/components/ui/preview-component";
-	import type { CodeBlock } from "$lib/types/code";
-	import type { PropsTable } from "$lib/types/structure";
+	import ApiTable from "#lib/components/docs/base/api-table/api-table.svelte";
+	import CopyPageDropdown from "#lib/components/docs/base/main/copy-page-dropdown.svelte";
+	import InstallComponent from "#lib/components/docs/base/main/install-component.svelte";
+	import Seo from "#lib/components/docs/base/main/seo.svelte";
+	import FramedCodeFile from "#lib/components/ui/code/framed-code-file.svelte";
+	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
+	import type { CodeBlock } from "#lib/types/code.ts";
+	import type { PropsTable } from "#lib/types/structure.ts";
 	import { CodeSpan, H1, H2, Paragraph } from "$markdown";
 	import PageSizeSelectorCode from "$table/page-size-selector/page-size-selector.svelte?raw";
 	import PageSizeSelectorIndexCode from "$table/page-size-selector/index.ts?raw";
@@ -35,7 +35,7 @@
     tableFeatures
   } from "@tanstack/svelte-table";
   import type { ColumnDef } from "@tanstack/svelte-table";
-  import PageSizeSelector from "$lib/components/table/page-size-selector";
+  import PageSizeSelector from "#lib/components/table/page-size-selector/index.ts";
 
   type Row = { id: number };
   const data: Row[] = [{ id: 1 }];
@@ -87,7 +87,7 @@ ${"</" + "script>"}
 	].join("\n");
 
 	const propsTable: PropsTable = {
-		name: "Page size selector props",
+		name: "page-size-selector.svelte",
 		props: [
 			{
 				name: "pageSize",
@@ -189,7 +189,7 @@ ${"</" + "script>"}
 			Keep the TanStack-specific pagination logic in the parent and pass
 			only the current value and setter to the selector.
 		</Paragraph>
-		<SingleFile code={usageCode} />
+		<FramedCodeFile code={usageCode} />
 	</section>
 
 	<section>

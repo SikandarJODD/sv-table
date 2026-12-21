@@ -6,24 +6,24 @@
 	import TagsIcon from "@lucide/svelte/icons/tags";
 	import { format } from "date-fns";
 
-	import { DataTableFilter } from "$lib/components/data-table/components";
-	import { createColumnConfigHelper } from "$lib/components/data-table/core/filters";
+	import { DataTableFilter } from "#lib/components/data-table/components/index.ts";
+	import { createColumnConfigHelper } from "#lib/components/data-table/core/filters.ts";
 	import type {
 		Column,
 		FilterModel
-	} from "$lib/components/data-table/core/types";
+	} from "#lib/components/data-table/core/types.ts";
 	import {
 		dateFilterFn,
 		multiOptionFilterFn,
 		numberFilterFn,
 		optionFilterFn,
 		textFilterFn
-	} from "$lib/components/data-table/utils/filter-fns";
-	import type { Locale } from "$lib/components/data-table/utils/i18n";
-	import { createFilters } from "$lib/hooks";
-	import { Badge } from "$lib/components/ui/spell/badge";
-	import { Button } from "$lib/components/ui/button";
-	import * as Table from "$lib/components/ui/table";
+	} from "#lib/components/data-table/utils/filter-fns.ts";
+	import type { Locale } from "#lib/components/data-table/utils/i18n.ts";
+	import { createFilters } from "#lib/hooks/index.ts";
+	import { Badge } from "#lib/components/ui/spell/badge/index.ts";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	type IssueStatus = "backlog" | "todo" | "in-progress" | "done";
 	type IssueLabel = "api" | "billing" | "design" | "docs" | "ops";
@@ -251,9 +251,9 @@
 				{:else}
 					{#each filteredIssues as issue (issue.id)}
 						<Table.Row>
-							<Table.Cell class="font-medium"
-								>{issue.title}</Table.Cell
-							>
+							<Table.Cell class="font-medium">
+								{issue.title}
+							</Table.Cell>
 							<Table.Cell>
 								<Badge variant={getStatusVariant(issue.status)}>
 									{statusOptions.find(
@@ -262,15 +262,12 @@
 									)?.label}
 								</Badge>
 							</Table.Cell>
-							<Table.Cell class="tabular-nums"
-								>{issue.estimate}h</Table.Cell
-							>
-							<Table.Cell
-								>{format(
-									issue.dueDate,
-									"MMM d, yyyy"
-								)}</Table.Cell
-							>
+							<Table.Cell class="tabular-nums">
+								{issue.estimate}h
+							</Table.Cell>
+							<Table.Cell>
+								{format(issue.dueDate, "MMM d, yyyy")}
+							</Table.Cell>
 							<Table.Cell>
 								<div class="flex flex-wrap gap-1.5">
 									{#each issue.labels as label (label)}

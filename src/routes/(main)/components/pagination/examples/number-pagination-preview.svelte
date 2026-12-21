@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Pagination from "$lib/components/table/pagination";
+	import Pagination from "#lib/components/table/pagination/index.ts";
 
 	let currentPage = $state(4);
 	const pageCount = 12;

@@ -2,8 +2,8 @@
 	import type { ComponentProps } from "svelte";
 	import { watch } from "runed";
 
-	import { Input } from "$lib/components/ui/input";
-	import { debounce } from "$lib/components/data-table/utils/debounce";
+	import { Input } from "#lib/components/ui/input/index.ts";
+	import { debounce } from "#lib/components/data-table/utils/debounce.ts";
 
 	type InputProps = ComponentProps<typeof Input>;
 	type DebouncedValue = string | number | undefined;

@@ -7,9 +7,9 @@
 	import XIcon from "@lucide/svelte/icons/x";
 	import type { Header } from "@tanstack/svelte-table";
 
-	import * as DropdownMenu from "$lib/components/ui/dropdown-menu";
-	import { cn } from "$lib/utils";
-	import type { DataGridController } from "$lib/hooks/use-data-grid.svelte";
+	import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.ts";
+	import { cn } from "#lib/utils.ts";
+	import type { DataGridController } from "#lib/hooks/use-data-grid.svelte.ts";
 
 	import type { DataGridFeatures } from "./data-grid-features";
 	import { getColumnVariant } from "./utils";

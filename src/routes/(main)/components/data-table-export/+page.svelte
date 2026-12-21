@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import ApiTable from "$lib/components/docs/base/api-table/api-table.svelte";
-	import CopyPageDropdown from "$lib/components/docs/base/main/copy-page-dropdown.svelte";
-	import InstallComponent from "$lib/components/docs/base/main/install-component.svelte";
-	import Seo from "$lib/components/docs/base/main/seo.svelte";
-	import { SingleFile } from "$lib/components/ui/code";
-	import { PreviewComponent } from "$lib/components/ui/preview-component";
-	import type { CodeBlock } from "$lib/types/code";
-	import type { PropsTable } from "$lib/types/structure";
+	import ApiTable from "#lib/components/docs/base/api-table/api-table.svelte";
+	import CopyPageDropdown from "#lib/components/docs/base/main/copy-page-dropdown.svelte";
+	import InstallComponent from "#lib/components/docs/base/main/install-component.svelte";
+	import Seo from "#lib/components/docs/base/main/seo.svelte";
+	import FramedCodeFile from "#lib/components/ui/code/framed-code-file.svelte";
+	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
+	import type { CodeBlock } from "#lib/types/code.ts";
+	import type { PropsTable } from "#lib/types/structure.ts";
 	import { H1, H2, Paragraph } from "$markdown";
 	import DataTableExportCode from "$table/data-table-export/data-table-export.svelte?raw";
 	import DataTableExportIndexCode from "$table/data-table-export/index.ts?raw";
@@ -30,7 +30,7 @@
 		code: `<script lang="ts">
   import DataTableExport, {
     type CsvExportColumn
-  } from "$lib/components/table/data-table-export";
+  } from "#lib/components/table/data-table-export/index.ts";
 
   type Project = {
     name: string;
@@ -98,7 +98,7 @@ const exportColumns: CsvExportColumn<Project>[] = [
                 └── index.ts`;
 
 	const propsTable: PropsTable = {
-		name: "Data table export props",
+		name: "data-table-export.svelte",
 		props: [
 			{
 				name: "rows",
@@ -172,7 +172,8 @@ const exportColumns: CsvExportColumn<Project>[] = [
 	};
 
 	const columnTable: PropsTable = {
-		name: "CsvExportColumn<T>",
+		name: "data-table-export.svelte",
+		desc: "CsvExportColumn<T>",
 		props: [
 			{
 				name: "id",
@@ -276,7 +277,7 @@ const exportColumns: CsvExportColumn<Project>[] = [
 			a TanStack table, mapping the current row model preserves its
 			filtering, sorting, and pagination.
 		</Paragraph>
-		<SingleFile code={usageCode} />
+		<FramedCodeFile code={usageCode} />
 	</section>
 
 	<section class="space-y-3">
@@ -287,7 +288,7 @@ const exportColumns: CsvExportColumn<Project>[] = [
 			components such as badges, checkboxes, and action menus are
 			intentionally not serialized.
 		</Paragraph>
-		<SingleFile code={formatCode} />
+		<FramedCodeFile code={formatCode} />
 	</section>
 
 	<section class="space-y-3">
@@ -310,7 +311,7 @@ const exportColumns: CsvExportColumn<Project>[] = [
 	</section>
 
 	<section>
-		<H2 id="api-reference">API reference</H2>
+		<H2 id="api-reference">Props</H2>
 		<div class="mt-3 space-y-6">
 			<ApiTable data={propsTable} />
 			<ApiTable data={columnTable} />

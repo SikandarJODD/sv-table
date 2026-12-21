@@ -17,12 +17,12 @@
 
 	import DataTableFacetedFilter, {
 		type DataTableFacetedFilterOption
-	} from "$lib/components/table/data-table-faceted-filter";
-	import DebounceInput from "$lib/components/table/debounce-input";
+	} from "#lib/components/table/data-table-faceted-filter/index.ts";
+	import DebounceInput from "#lib/components/table/debounce-input/index.ts";
 	import NumberRangeFilter, {
 		type NumberRangeFilterValue
-	} from "$lib/components/table/number-range-filter";
-	import * as Table from "$lib/components/ui/table";
+	} from "#lib/components/table/number-range-filter/index.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
 
 	type Item = {
 		id: number;

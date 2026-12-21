@@ -1,5 +1,5 @@
 <script lang="ts">
-	import * as Table from "$lib/components/ui/table";
+	import * as Table from "#lib/components/ui/table/index.ts";
 	import HeaderCheckbox from "$table/header-checkbox";
 	import RowCheckbox from "$table/row-checkbox";
 	import {
