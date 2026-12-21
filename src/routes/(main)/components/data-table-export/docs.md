@@ -93,26 +93,26 @@ Rendered Svelte cells, badges, checkboxes, and action menus are not serialized. 
 
 ### `data-table-export.svelte`
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| `rows` | `T[]` | required | Rows included in the downloaded CSV file. |
-| `columns` | `CsvExportColumn<T>[]` | required | Ordered column definitions used to create headers and cell values. |
-| `filename` | `string` | `"table-export"` | Downloaded filename. The .csv extension is added when missing. |
-| `label` | `string` | `"Export CSV"` | Text displayed in the export button. |
-| `delimiter` | `string` | `","` | Separator placed between exported cells. |
-| `includeBom` | `boolean` | `true` | Adds a UTF-8 byte order mark for spreadsheet compatibility. |
-| `protectFormulas` | `boolean` | `true` | Prefixes formula-like strings to prevent spreadsheet execution. |
-| `disabled` | `boolean` | `false` | Disables export. Empty rows or columns also disable the button. |
-| `class` | `string` | `undefined` | Classes applied to the export button. |
-| `onExport` | `(result: CsvExportResult) => void` | `undefined` | Runs after the browser download starts with filename and row count. |
+| Name              | Type                                | Default          | Description                                                         |
+| ----------------- | ----------------------------------- | ---------------- | ------------------------------------------------------------------- |
+| `rows`            | `T[]`                               | required         | Rows included in the downloaded CSV file.                           |
+| `columns`         | `CsvExportColumn<T>[]`              | required         | Ordered column definitions used to create headers and cell values.  |
+| `filename`        | `string`                            | `"table-export"` | Downloaded filename. The .csv extension is added when missing.      |
+| `label`           | `string`                            | `"Export CSV"`   | Text displayed in the export button.                                |
+| `delimiter`       | `string`                            | `","`            | Separator placed between exported cells.                            |
+| `includeBom`      | `boolean`                           | `true`           | Adds a UTF-8 byte order mark for spreadsheet compatibility.         |
+| `protectFormulas` | `boolean`                           | `true`           | Prefixes formula-like strings to prevent spreadsheet execution.     |
+| `disabled`        | `boolean`                           | `false`          | Disables export. Empty rows or columns also disable the button.     |
+| `class`           | `string`                            | `undefined`      | Classes applied to the export button.                               |
+| `onExport`        | `(result: CsvExportResult) => void` | `undefined`      | Runs after the browser download starts with filename and row count. |
 
 ### `CsvExportColumn<T>`
 
 Defined in `data-table-export.svelte`.
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| `id` | `string` | required | Stable column identifier. |
-| `header` | `string` | required | Header written to the first CSV row. |
-| `accessor` | `keyof T \| ((row: T) => CsvValue)` | required | Row key or function that returns the exported value. |
-| `format` | `(value: CsvValue, row: T) => CsvValue` | `undefined` | Optional exported-value transformation. |
+| Name       | Type                                    | Default     | Description                                          |
+| ---------- | --------------------------------------- | ----------- | ---------------------------------------------------- |
+| `id`       | `string`                                | required    | Stable column identifier.                            |
+| `header`   | `string`                                | required    | Header written to the first CSV row.                 |
+| `accessor` | `keyof T \| ((row: T) => CsvValue)`     | required    | Row key or function that returns the exported value. |
+| `format`   | `(value: CsvValue, row: T) => CsvValue` | `undefined` | Optional exported-value transformation.              |

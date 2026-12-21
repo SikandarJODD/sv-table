@@ -95,7 +95,9 @@
 				lineNumbers={!selectedCode.hideLines}
 			/>
 		{:else}
-			<p class="p-4 text-sm text-muted-foreground">No code files available.</p>
+			<p class="p-4 text-sm text-muted-foreground">
+				No code files available.
+			</p>
 		{/if}
 	</CodeBlock.Root>
 </div>

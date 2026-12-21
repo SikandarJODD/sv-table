@@ -67,32 +67,32 @@ Either input may be left empty for an open-ended range.
 
 ### `number-range-filter.svelte`
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| `value` | `NumberRangeFilterValue \| undefined` | `undefined` | Bindable applied range. |
-| `onValueChange` | `(value) => void` | `undefined` | Called after Apply or Clear. |
-| `title` | `string` | `"Value"` | Trigger label. |
-| `placeholder` | `string` | `"Any value"` | Text shown without a range. |
-| `min` | `number` | `undefined` | Lowest allowed value. |
-| `max` | `number` | `undefined` | Highest allowed value. |
-| `step` | `number` | `1` | Input and slider increment. |
-| `showSlider` | `boolean` | `true` | Shows the slider when min and max exist. |
-| `formatValue` | `(value: number) => string` | `Intl.NumberFormat` | Formats displayed numbers. |
-| `locale` | `string` | `"en-US"` | Default number format locale. |
-| `minimumText` | `string` | `"Minimum"` | Label for the lower-bound input. |
-| `maximumText` | `string` | `"Maximum"` | Label for the upper-bound input. |
-| `clearText` | `string` | `"Clear"` | Label for the Clear button. |
-| `applyText` | `string` | `"Apply"` | Label for the Apply button. |
-| `disabled` | `boolean` | `false` | Disables the trigger. |
-| `open` | `boolean` | `false` | Bindable popover state. |
-| `class` | `string` | `undefined` | CSS classes for the trigger. |
-| `contentClass` | `string` | `undefined` | CSS classes for the popover content. |
+| Name            | Type                                  | Default             | Description                              |
+| --------------- | ------------------------------------- | ------------------- | ---------------------------------------- |
+| `value`         | `NumberRangeFilterValue \| undefined` | `undefined`         | Bindable applied range.                  |
+| `onValueChange` | `(value) => void`                     | `undefined`         | Called after Apply or Clear.             |
+| `title`         | `string`                              | `"Value"`           | Trigger label.                           |
+| `placeholder`   | `string`                              | `"Any value"`       | Text shown without a range.              |
+| `min`           | `number`                              | `undefined`         | Lowest allowed value.                    |
+| `max`           | `number`                              | `undefined`         | Highest allowed value.                   |
+| `step`          | `number`                              | `1`                 | Input and slider increment.              |
+| `showSlider`    | `boolean`                             | `true`              | Shows the slider when min and max exist. |
+| `formatValue`   | `(value: number) => string`           | `Intl.NumberFormat` | Formats displayed numbers.               |
+| `locale`        | `string`                              | `"en-US"`           | Default number format locale.            |
+| `minimumText`   | `string`                              | `"Minimum"`         | Label for the lower-bound input.         |
+| `maximumText`   | `string`                              | `"Maximum"`         | Label for the upper-bound input.         |
+| `clearText`     | `string`                              | `"Clear"`           | Label for the Clear button.              |
+| `applyText`     | `string`                              | `"Apply"`           | Label for the Apply button.              |
+| `disabled`      | `boolean`                             | `false`             | Disables the trigger.                    |
+| `open`          | `boolean`                             | `false`             | Bindable popover state.                  |
+| `class`         | `string`                              | `undefined`         | CSS classes for the trigger.             |
+| `contentClass`  | `string`                              | `undefined`         | CSS classes for the popover content.     |
 
 ### `NumberRangeFilterValue`
 
 Defined in `number-range-filter.svelte`.
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
+| Name  | Type                  | Default  | Description            |
+| ----- | --------------------- | -------- | ---------------------- |
 | `min` | `number \| undefined` | required | Inclusive lower value. |
 | `max` | `number \| undefined` | required | Inclusive upper value. |

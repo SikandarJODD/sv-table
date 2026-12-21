@@ -193,7 +193,7 @@
 					</nav>
 				</ScrollFadeEffect>
 
-					<div class="flex justify-end gap-1 pt-2 pb-14">
+				<div class="flex justify-end gap-1 pt-2 pb-14">
 					<Button
 						aria-label="GitHub"
 						href={github_repo.url}

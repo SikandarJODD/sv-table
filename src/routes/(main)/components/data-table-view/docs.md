@@ -41,8 +41,8 @@ Configure `columnVisibilityFeature`, then pass the table instance to the compone
 
 ### `data-table-view.svelte`
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| `table` | `TanStack table` | required | The table instance containing columns configured with the visibility feature. |
-| `label` | `string` | `"View"` | Text displayed in the dropdown trigger. |
-| `class` | `string` | `undefined` | Optional classes for the dropdown trigger. |
+| Name    | Type             | Default     | Description                                                                   |
+| ------- | ---------------- | ----------- | ----------------------------------------------------------------------------- |
+| `table` | `TanStack table` | required    | The table instance containing columns configured with the visibility feature. |
+| `label` | `string`         | `"View"`    | Text displayed in the dropdown trigger.                                       |
+| `class` | `string`         | `undefined` | Optional classes for the dropdown trigger.                                    |

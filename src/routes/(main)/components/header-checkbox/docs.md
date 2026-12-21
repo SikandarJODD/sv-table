@@ -48,11 +48,11 @@ Render each header with `<FlexRender {header} />`. For page-only selection, use 
 
 ### `header-checkbox.svelte`
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| `checked` | `boolean` | required | Whether all target rows are selected. |
-| `indeterminate` | `boolean` | `false` | Shows that some, but not all, target rows are selected. |
-| `onCheckedChange` | `(checked: boolean) => void` | required | Called when the user toggles select all. |
-| `aria-label` | `string` | `"Select all rows"` | Accessible label for the checkbox. |
-| `class` | `string` | `undefined` | Classes forwarded to the underlying checkbox. |
-| `...restProps` | `Checkbox props` | `undefined` | Forwards supported checkbox props such as disabled, name, and value. |
+| Name              | Type                         | Default             | Description                                                          |
+| ----------------- | ---------------------------- | ------------------- | -------------------------------------------------------------------- |
+| `checked`         | `boolean`                    | required            | Whether all target rows are selected.                                |
+| `indeterminate`   | `boolean`                    | `false`             | Shows that some, but not all, target rows are selected.              |
+| `onCheckedChange` | `(checked: boolean) => void` | required            | Called when the user toggles select all.                             |
+| `aria-label`      | `string`                     | `"Select all rows"` | Accessible label for the checkbox.                                   |
+| `class`           | `string`                     | `undefined`         | Classes forwarded to the underlying checkbox.                        |
+| `...restProps`    | `Checkbox props`             | `undefined`         | Forwards supported checkbox props such as disabled, name, and value. |

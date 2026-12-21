@@ -66,11 +66,11 @@ The table must be a TanStack Table v9 instance configured with `rowPaginationFea
 
 ### `page-size-selector.svelte`
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| `pageSize` | `number` | required | The currently selected number of rows per page. |
-| `options` | `number[]` | `[5, 10, 25, 50]` | Page sizes displayed in the select menu. |
-| `setPageSize` | `(pageSize: number) => void` | required | Called with the selected page size. Update your table or other pagination state here. |
-| `class` | `string` | `""` | Optional classes for the root wrapper. |
+| Name          | Type                         | Default           | Description                                                                           |
+| ------------- | ---------------------------- | ----------------- | ------------------------------------------------------------------------------------- |
+| `pageSize`    | `number`                     | required          | The currently selected number of rows per page.                                       |
+| `options`     | `number[]`                   | `[5, 10, 25, 50]` | Page sizes displayed in the select menu.                                              |
+| `setPageSize` | `(pageSize: number) => void` | required          | Called with the selected page size. Update your table or other pagination state here. |
+| `class`       | `string`                     | `""`              | Optional classes for the root wrapper.                                                |
 
 Call `table.setPageSize()` from `setPageSize` when using TanStack Table.

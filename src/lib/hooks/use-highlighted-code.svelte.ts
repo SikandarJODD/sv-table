@@ -1,7 +1,7 @@
 import {
 	loadHighlighter,
 	type Highlighter,
-	type HighlightedLine,
+	type HighlightedLine
 } from "#lib/highlighter.js";
 import type { GrammarState } from "shiki/core";
 
@@ -20,7 +20,10 @@ import type { GrammarState } from "shiki/core";
  * {/each}
  * ```
  */
-export function useHighlightedCode(value: () => string, language: () => string) {
+export function useHighlightedCode(
+	value: () => string,
+	language: () => string
+) {
 	let loaded = $state.raw<{
 		language: string;
 		highlighter: Highlighter | null;
@@ -57,7 +60,8 @@ export function useHighlightedCode(value: () => string, language: () => string) 
 		// A trailing newline would render as an extra empty line.
 		const code = raw.endsWith("\n") ? raw.slice(0, -1) : raw;
 		const lang = language();
-		const highlighter = loaded?.language === lang ? loaded.highlighter : null;
+		const highlighter =
+			loaded?.language === lang ? loaded.highlighter : null;
 
 		if (!highlighter) {
 			return code.split("\n");
@@ -66,19 +70,22 @@ export function useHighlightedCode(value: () => string, language: () => string) 
 		let next = done;
 
 		if (next.highlighter !== highlighter || !code.startsWith(next.text)) {
-			next = { highlighter, text:"", lines: [] };
+			next = { highlighter, text: "", lines: [] };
 		}
 
 		const end = code.lastIndexOf("\n") + 1;
 
 		if (end > next.text.length) {
-			const result = highlighter.highlight(code.slice(next.text.length, end - 1), next.state);
+			const result = highlighter.highlight(
+				code.slice(next.text.length, end - 1),
+				next.state
+			);
 
 			next = {
 				highlighter,
 				text: code.slice(0, end),
 				lines: [...next.lines, ...result.lines],
-				state: result.state,
+				state: result.state
 			};
 		}
 
@@ -87,12 +94,15 @@ export function useHighlightedCode(value: () => string, language: () => string) 
 		// The last line is still being written, so it is tokenized every time.
 		const tail = code.slice(end);
 
-		return [...next.lines, highlighter.highlight(tail, next.state).lines[0]];
+		return [
+			...next.lines,
+			highlighter.highlight(tail, next.state).lines[0]
+		];
 	});
 
 	return {
 		get current() {
 			return lines;
-		},
+		}
 	};
 }

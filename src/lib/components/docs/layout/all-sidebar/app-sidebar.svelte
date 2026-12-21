@@ -119,7 +119,7 @@
 								<Sidebar.MenuButton
 									isActive={page.url.pathname === item.url}
 									class={cn(
-									"flex w-full scroll-mt-10 scroll-mb-40 justify-between md:max-xl:h-auto md:max-xl:min-h-8",
+										"flex w-full scroll-mt-10 scroll-mb-40 justify-between md:max-xl:h-auto md:max-xl:min-h-8",
 										(item.url === "/components/filters" ||
 											item.url ===
 												"/components/debounce-input") &&

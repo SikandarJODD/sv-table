@@ -45,10 +45,10 @@ Render each cell with `<FlexRender {cell} />`.
 
 ### `row-checkbox.svelte`
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| `checked` | `boolean` | required | Whether the row is selected. |
-| `onCheckedChange` | `(checked: boolean) => void` | required | Called when the user changes the checkbox. |
-| `aria-label` | `string` | `"Select row"` | Accessible label for the checkbox. |
-| `class` | `string` | `undefined` | Classes forwarded to the underlying checkbox. |
-| `...restProps` | `Checkbox props` | `undefined` | Forwards supported checkbox props such as disabled, name, and value. |
+| Name              | Type                         | Default        | Description                                                          |
+| ----------------- | ---------------------------- | -------------- | -------------------------------------------------------------------- |
+| `checked`         | `boolean`                    | required       | Whether the row is selected.                                         |
+| `onCheckedChange` | `(checked: boolean) => void` | required       | Called when the user changes the checkbox.                           |
+| `aria-label`      | `string`                     | `"Select row"` | Accessible label for the checkbox.                                   |
+| `class`           | `string`                     | `undefined`    | Classes forwarded to the underlying checkbox.                        |
+| `...restProps`    | `Checkbox props`             | `undefined`    | Forwards supported checkbox props such as disabled, name, and value. |

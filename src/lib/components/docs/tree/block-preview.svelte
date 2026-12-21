@@ -27,7 +27,8 @@
 	let singleFileCode = $derived.by((): CodeBlock | undefined => {
 		const file = codeFiles[0];
 
-		if (codeFiles.length !== 1 || file?.code === undefined) return undefined;
+		if (codeFiles.length !== 1 || file?.code === undefined)
+			return undefined;
 
 		return {
 			name: file.name,

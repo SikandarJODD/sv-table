@@ -136,7 +136,9 @@
 		<div class="">
 			{#if activeFile?.code}
 				<ScrollAreaFadeEffect class="max-h-[600px]">
-					<CodeBlock.Root class="rounded-none border-none bg-background">
+					<CodeBlock.Root
+						class="rounded-none border-none bg-background"
+					>
 						<CodeBlock.Content
 							code={activeFile.code.trimEnd()}
 							language={activeFile.lang ?? "typescript"}

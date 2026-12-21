@@ -36,12 +36,16 @@
 		if (code === undefined) return null;
 		if (language) return highlighted.current;
 
-		return lineNumbers || highlight.length ? code.replace(/\n$/, "").split("\n") : null;
+		return lineNumbers || highlight.length
+			? code.replace(/\n$/, "").split("\n")
+			: null;
 	});
 
 	function isHighlighted(line: number) {
 		return highlight.some((range) =>
-			typeof range === "number" ? line === range : line >= range[0] && line <= range[1]
+			typeof range === "number"
+				? line === range
+				: line >= range[0] && line <= range[1]
 		);
 	}
 </script>
@@ -55,7 +59,9 @@
 			{#each lines as line, index (index)}
 				<CodeBlockLine
 					code={line}
-					variant={isHighlighted(startLine + index) ? "highlighted" : "default"}
+					variant={isHighlighted(startLine + index)
+						? "highlighted"
+						: "default"}
 				/>
 			{/each}
 		{:else if code !== undefined}
@@ -77,8 +83,7 @@
 	tabindex={0}
 	style="counter-reset: line {startLine - 1};{style ?? ''}"
 	class={cn(
-		"px-4 py-4 leading-relaxed group-has-data-[slot=code-block-header]/code-block:pt-2 group-has-data-[slot=code-block-footer]/code-block:pb-2 group-data-[size=sm]/code-block:px-3 group-data-[size=sm]/code-block:py-3 group-data-[size=sm]/code-block:group-has-data-[slot=code-block-header]/code-block:pt-1.5 min-h-0 min-w-0 scroll-fade-x scrollbar-thin overflow-auto text-start font-mono outline-none data-wrap:scroll-fade-y data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap",
+		"min-h-0 min-w-0 scroll-fade-x scrollbar-thin overflow-auto px-4 py-4 text-start font-mono leading-relaxed outline-none group-has-data-[slot=code-block-footer]/code-block:pb-2 group-has-data-[slot=code-block-header]/code-block:pt-2 group-data-[size=sm]/code-block:px-3 group-data-[size=sm]/code-block:py-3 group-data-[size=sm]/code-block:group-has-data-[slot=code-block-header]/code-block:pt-1.5 data-wrap:scroll-fade-y data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap",
 		className
 	)}
-	{...restProps}
->{@render content()}</pre>
+	{...restProps}>{@render content()}</pre>

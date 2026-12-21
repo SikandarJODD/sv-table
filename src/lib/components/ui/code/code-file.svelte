@@ -45,7 +45,7 @@
 					variant="ghost"
 					size="sm"
 					aria-expanded={!collapsed}
-						onclick={() => (collapsed = !collapsed)}
+					onclick={() => (collapsed = !collapsed)}
 				>
 					{#if collapsed}
 						Expand

@@ -88,12 +88,12 @@ For manual/server pagination, use selected IDs from row-selection state for bulk
 
 ### `bulk-actions-bar.svelte`
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| `selectedCount` | `number` | required | Number of selected items. The bar is rendered only when this is greater than zero. |
-| `onClear` | `() => void` | required | Called when the built-in clear-selection button is pressed. |
-| `children` | `Snippet` | required | Custom action buttons, menus, dialogs, or other controls. |
-| `summary` | `Snippet<[number]>` | `"{count} items selected"` | Optional custom selected-count content for localization or richer markup. |
-| `clearLabel` | `string` | `"Clear selection"` | Accessible label and tooltip for the clear button. |
-| `class` | `string` | `""` | Optional classes for the visible action bar surface. |
-| `...restProps` | `HTMLAttributes<HTMLDivElement>` | `—` | Additional HTML attributes forwarded to the action bar region. |
+| Name            | Type                             | Default                    | Description                                                                        |
+| --------------- | -------------------------------- | -------------------------- | ---------------------------------------------------------------------------------- |
+| `selectedCount` | `number`                         | required                   | Number of selected items. The bar is rendered only when this is greater than zero. |
+| `onClear`       | `() => void`                     | required                   | Called when the built-in clear-selection button is pressed.                        |
+| `children`      | `Snippet`                        | required                   | Custom action buttons, menus, dialogs, or other controls.                          |
+| `summary`       | `Snippet<[number]>`              | `"{count} items selected"` | Optional custom selected-count content for localization or richer markup.          |
+| `clearLabel`    | `string`                         | `"Clear selection"`        | Accessible label and tooltip for the clear button.                                 |
+| `class`         | `string`                         | `""`                       | Optional classes for the visible action bar surface.                               |
+| `...restProps`  | `HTMLAttributes<HTMLDivElement>` | `—`                        | Additional HTML attributes forwarded to the action bar region.                     |

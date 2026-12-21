@@ -89,11 +89,11 @@ Render the component in the `{:else}` branch of the table rows.
 
 ### `data-table-empty.svelte`
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| `colspan` | `number` | required | Number of visible table columns the empty row spans. |
-| `title` | `string` | `"No results found"` | Empty-state heading. |
-| `description` | `string` | `"There are no rows to display."` | Supporting empty-state text. |
-| `icon` | `Snippet` | `SearchXIcon` | Optional icon snippet rendered above the title. |
-| `actions` | `Snippet` | `undefined` | Optional action content such as a clear-filters button. |
-| `class` | `string` | `undefined` | Classes applied to the empty-state container. |
+| Name          | Type      | Default                           | Description                                             |
+| ------------- | --------- | --------------------------------- | ------------------------------------------------------- |
+| `colspan`     | `number`  | required                          | Number of visible table columns the empty row spans.    |
+| `title`       | `string`  | `"No results found"`              | Empty-state heading.                                    |
+| `description` | `string`  | `"There are no rows to display."` | Supporting empty-state text.                            |
+| `icon`        | `Snippet` | `SearchXIcon`                     | Optional icon snippet rendered above the title.         |
+| `actions`     | `Snippet` | `undefined`                       | Optional action content such as a clear-filters button. |
+| `class`       | `string`  | `undefined`                       | Classes applied to the empty-state container.           |

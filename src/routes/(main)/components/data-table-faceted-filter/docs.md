@@ -80,27 +80,27 @@ Pass `facets={new Map([...])}` to override counts with backend-provided values.
 
 ### `data-table-faceted-filter.svelte`
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| `column` | `DataTableFacetedFilterColumn` | required | A TanStack-compatible column exposing filter values and optional faceted counts. |
-| `title` | `string` | required | Filter label displayed in the trigger. |
-| `options` | `DataTableFacetedFilterOption[]` | required | Selectable labels and values, with optional icons. |
-| `facets` | `Map<string, number>` | `column counts` | Optional count override, useful when counts come from a server. |
-| `searchPlaceholder` | `string` | `"Search {title}..."` | Placeholder for the option search input. |
-| `emptyText` | `string` | `"No results found."` | Message displayed when option search has no matches. |
-| `clearText` | `string` | `"Clear filters"` | Label for the clear action. |
-| `showCounts` | `boolean` | `true` | Shows option counts and the selected result total when facet data exists. |
-| `disabled` | `boolean` | `false` | Disables the filter trigger. |
-| `open` | `boolean` | `false` | Bindable popover open state. |
-| `class` | `string` | `undefined` | Classes applied to the trigger button. |
-| `contentClass` | `string` | `undefined` | Classes applied to the popover content. |
+| Name                | Type                             | Default               | Description                                                                      |
+| ------------------- | -------------------------------- | --------------------- | -------------------------------------------------------------------------------- |
+| `column`            | `DataTableFacetedFilterColumn`   | required              | A TanStack-compatible column exposing filter values and optional faceted counts. |
+| `title`             | `string`                         | required              | Filter label displayed in the trigger.                                           |
+| `options`           | `DataTableFacetedFilterOption[]` | required              | Selectable labels and values, with optional icons.                               |
+| `facets`            | `Map<string, number>`            | `column counts`       | Optional count override, useful when counts come from a server.                  |
+| `searchPlaceholder` | `string`                         | `"Search {title}..."` | Placeholder for the option search input.                                         |
+| `emptyText`         | `string`                         | `"No results found."` | Message displayed when option search has no matches.                             |
+| `clearText`         | `string`                         | `"Clear filters"`     | Label for the clear action.                                                      |
+| `showCounts`        | `boolean`                        | `true`                | Shows option counts and the selected result total when facet data exists.        |
+| `disabled`          | `boolean`                        | `false`               | Disables the filter trigger.                                                     |
+| `open`              | `boolean`                        | `false`               | Bindable popover open state.                                                     |
+| `class`             | `string`                         | `undefined`           | Classes applied to the trigger button.                                           |
+| `contentClass`      | `string`                         | `undefined`           | Classes applied to the popover content.                                          |
 
 ### `DataTableFacetedFilterOption`
 
 Defined in `data-table-faceted-filter.svelte`.
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| `label` | `string` | required | Human-readable option text. |
-| `value` | `string` | required | Value stored in the column filter array. |
-| `icon` | `Component` | `undefined` | Optional Svelte icon component. |
+| Name    | Type        | Default     | Description                              |
+| ------- | ----------- | ----------- | ---------------------------------------- |
+| `label` | `string`    | required    | Human-readable option text.              |
+| `value` | `string`    | required    | Value stored in the column filter array. |
+| `icon`  | `Component` | `undefined` | Optional Svelte icon component.          |

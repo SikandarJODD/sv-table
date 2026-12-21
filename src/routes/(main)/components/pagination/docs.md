@@ -56,16 +56,16 @@ pnpm: pnpm dlx shadcn-svelte@latest add https://sv-table.vercel.app/r/pagination
 
 #### `pagination.svelte`
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| `currentPage` | `number` | required | Current page number. Use a `1`-based value. |
-| `pageCount` | `number` | required | Total number of pages. |
-| `canPreviousPage` | `boolean` | required | Disable previous actions when the current page is the first page. |
-| `canNextPage` | `boolean` | required | Disable next actions when the current page is the last page. |
-| `onPrevious` | `() => void` | required | Runs when the previous control is pressed. |
-| `onNext` | `() => void` | required | Runs when the next control is pressed. |
-| `onGoToPage` | `(page: number) => void` | required | Runs with a `1`-based page number. |
-| `siblingCount` | `number` | `1` | How many page links to show on each side of the active page. |
+| Name              | Type                     | Default  | Description                                                       |
+| ----------------- | ------------------------ | -------- | ----------------------------------------------------------------- |
+| `currentPage`     | `number`                 | required | Current page number. Use a `1`-based value.                       |
+| `pageCount`       | `number`                 | required | Total number of pages.                                            |
+| `canPreviousPage` | `boolean`                | required | Disable previous actions when the current page is the first page. |
+| `canNextPage`     | `boolean`                | required | Disable next actions when the current page is the last page.      |
+| `onPrevious`      | `() => void`             | required | Runs when the previous control is pressed.                        |
+| `onNext`          | `() => void`             | required | Runs when the next control is pressed.                            |
+| `onGoToPage`      | `(page: number) => void` | required | Runs with a `1`-based page number.                                |
+| `siblingCount`    | `number`                 | `1`      | How many page links to show on each side of the active page.      |
 
 ## Arrow pagination
 
@@ -131,20 +131,20 @@ packages: @lucide/svelte
 
 #### `pagination-arrow.svelte`
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| `currentPage` | `number` | required | Current page number. Use a `1`-based value. |
-| `pageCount` | `number` | required | Total number of pages. |
-| `canPreviousPage` | `boolean` | required | Disable previous actions when the current page is the first page. |
-| `canNextPage` | `boolean` | required | Disable next actions when the current page is the last page. |
-| `onPrevious` | `() => void` | required | Runs when the previous control is pressed. |
-| `onNext` | `() => void` | required | Runs when the next control is pressed. |
-| `onGoToPage` | `(page: number) => void` | required | Runs with a `1`-based page number. |
-| `siblingCount` | `number` | `1` | How many page links to show on each side of the active page. |
-| `firstVisibleRow` | `number` | required | One-based index of the first visible row. |
-| `lastVisibleRow` | `number` | required | One-based index of the last visible row. |
-| `totalRows` | `number` | required | Total rows across all pages. |
-| `class` | `string` | `""` | Optional class for the root navigation wrapper. |
+| Name              | Type                     | Default  | Description                                                       |
+| ----------------- | ------------------------ | -------- | ----------------------------------------------------------------- |
+| `currentPage`     | `number`                 | required | Current page number. Use a `1`-based value.                       |
+| `pageCount`       | `number`                 | required | Total number of pages.                                            |
+| `canPreviousPage` | `boolean`                | required | Disable previous actions when the current page is the first page. |
+| `canNextPage`     | `boolean`                | required | Disable next actions when the current page is the last page.      |
+| `onPrevious`      | `() => void`             | required | Runs when the previous control is pressed.                        |
+| `onNext`          | `() => void`             | required | Runs when the next control is pressed.                            |
+| `onGoToPage`      | `(page: number) => void` | required | Runs with a `1`-based page number.                                |
+| `siblingCount`    | `number`                 | `1`      | How many page links to show on each side of the active page.      |
+| `firstVisibleRow` | `number`                 | required | One-based index of the first visible row.                         |
+| `lastVisibleRow`  | `number`                 | required | One-based index of the last visible row.                          |
+| `totalRows`       | `number`                 | required | Total rows across all pages.                                      |
+| `class`           | `string`                 | `""`     | Optional class for the root navigation wrapper.                   |
 
 ## Examples
 

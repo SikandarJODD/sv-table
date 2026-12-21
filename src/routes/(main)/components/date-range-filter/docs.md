@@ -103,24 +103,24 @@ This creates a single-month calendar without presets, limits selection to 2026, 
 
 ### `date-range-filter.svelte`
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| `value` | `DateRangeFilterValue \| undefined` | `undefined` | Bindable applied range. Draft calendar changes do not update it until Apply. |
-| `onValueChange` | `(value) => void` | `undefined` | Called when a range is applied or cleared. |
-| `title` | `string` | `"Date"` | Filter name displayed in the trigger. |
-| `placeholder` | `string` | `"Select date range"` | Trigger text shown before a range is applied. |
-| `presets` | `DateRangeFilterPreset[] \| false` | `default presets` | Preset choices, or false to render the calendar without presets. |
-| `min` | `Date` | `undefined` | Earliest selectable date. |
-| `max` | `Date` | `undefined` | Latest selectable date. |
-| `numberOfMonths` | `number` | `2` | Months displayed on desktop. Mobile always displays one. |
-| `weekStartsOn` | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | `0` | First day of the calendar week. |
-| `locale` | `string` | `"en-US"` | Locale for calendar labels and date formatting. |
-| `clearText` | `string` | `"Clear"` | Clear action label. |
-| `applyText` | `string` | `"Apply"` | Apply action label. |
-| `disabled` | `boolean` | `false` | Disables the filter trigger. |
-| `open` | `boolean` | `false` | Bindable popover open state. |
-| `class` | `string` | `undefined` | Classes applied to the trigger button. |
-| `contentClass` | `string` | `undefined` | Classes applied to the popover content. |
+| Name             | Type                                | Default               | Description                                                                  |
+| ---------------- | ----------------------------------- | --------------------- | ---------------------------------------------------------------------------- |
+| `value`          | `DateRangeFilterValue \| undefined` | `undefined`           | Bindable applied range. Draft calendar changes do not update it until Apply. |
+| `onValueChange`  | `(value) => void`                   | `undefined`           | Called when a range is applied or cleared.                                   |
+| `title`          | `string`                            | `"Date"`              | Filter name displayed in the trigger.                                        |
+| `placeholder`    | `string`                            | `"Select date range"` | Trigger text shown before a range is applied.                                |
+| `presets`        | `DateRangeFilterPreset[] \| false`  | `default presets`     | Preset choices, or false to render the calendar without presets.             |
+| `min`            | `Date`                              | `undefined`           | Earliest selectable date.                                                    |
+| `max`            | `Date`                              | `undefined`           | Latest selectable date.                                                      |
+| `numberOfMonths` | `number`                            | `2`                   | Months displayed on desktop. Mobile always displays one.                     |
+| `weekStartsOn`   | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6`   | `0`                   | First day of the calendar week.                                              |
+| `locale`         | `string`                            | `"en-US"`             | Locale for calendar labels and date formatting.                              |
+| `clearText`      | `string`                            | `"Clear"`             | Clear action label.                                                          |
+| `applyText`      | `string`                            | `"Apply"`             | Apply action label.                                                          |
+| `disabled`       | `boolean`                           | `false`               | Disables the filter trigger.                                                 |
+| `open`           | `boolean`                           | `false`               | Bindable popover open state.                                                 |
+| `class`          | `string`                            | `undefined`           | Classes applied to the trigger button.                                       |
+| `contentClass`   | `string`                            | `undefined`           | Classes applied to the popover content.                                      |
 
 `weekStartsOn` uses `0` for Sunday through `6` for Saturday.
 
@@ -128,16 +128,16 @@ This creates a single-month calendar without presets, limits selection to 2026, 
 
 Defined in `date-range-filter.svelte`.
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
+| Name    | Type                | Default  | Description                             |
+| ------- | ------------------- | -------- | --------------------------------------- |
 | `start` | `Date \| undefined` | required | Inclusive start date at local midnight. |
-| `end` | `Date \| undefined` | required | Inclusive end date at local midnight. |
+| `end`   | `Date \| undefined` | required | Inclusive end date at local midnight.   |
 
 ### `DateRangeFilterPreset`
 
 Defined in `date-range-filter.svelte`.
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| `label` | `string` | required | Preset button label. |
+| Name       | Type                                            | Default  | Description                                          |
+| ---------- | ----------------------------------------------- | -------- | ---------------------------------------------------- |
+| `label`    | `string`                                        | required | Preset button label.                                 |
 | `getValue` | `(referenceDate: Date) => DateRangeFilterValue` | required | Builds the preset range from the current local date. |

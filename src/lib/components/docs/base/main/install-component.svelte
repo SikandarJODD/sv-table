@@ -121,7 +121,7 @@
 						<div class="space-y-4">
 							{#if Array.isArray(codeBlocks)}
 								{#each codeBlocks as codeBlock (codeBlock.name)}
-								<FramedCodeFile code={codeBlock} />
+									<FramedCodeFile code={codeBlock} />
 								{/each}
 							{:else}
 								<FramedCodeFile code={codeBlocks} />
