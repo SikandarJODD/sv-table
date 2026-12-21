@@ -9,8 +9,13 @@
 	} from "@tanstack/svelte-table";
 	import { onMount } from "svelte";
 	import { flip } from "svelte/animate";
+	import { fromAction } from "svelte/attachments";
 	import { cubicOut } from "svelte/easing";
-	import { dragHandleZone, type DndEvent } from "svelte-dnd-action";
+	import {
+		dragHandleZone,
+		type DndEvent,
+		type DndZoneAttributes
+	} from "svelte-dnd-action";
 
 	import * as Table from "#lib/components/ui/table/index.ts";
 
@@ -105,6 +110,11 @@
 		draggedColumnId = null;
 	}
 
+	const dragEvents = {
+		onconsider: updateColumnOrder,
+		onfinalize: finishColumnOrder
+	} satisfies DndZoneAttributes<DraggableColumn>;
+
 	onMount(async () => {
 		const response = await fetch("/dummy-data/data.json");
 		const items = (await response.json()) as Item[];
@@ -131,22 +141,24 @@
 		>
 			<Table.Header>
 				<tr
-					use:dragHandleZone={{
+					{@attach fromAction(dragHandleZone, () => ({
 						items: columnItems,
 						flipDurationMs,
 						dropTargetStyle: { outline: "none" }
-					}}
+					}))}
 					aria-label="Draggable table columns"
 					class="border-b bg-muted/50 transition-colors hover:bg-muted/50"
-					onconsider={updateColumnOrder}
-					onfinalize={finishColumnOrder}
+					{...dragEvents}
 				>
 					{#each columnItems as columnItem (columnItem.id)}
-						{@const header = table
-							.getLeafHeaders()
-							.find(
-								(item) => item.column.id === columnItem.columnId
-							)}
+						{const header = $derived(
+							table
+								.getLeafHeaders()
+								.find(
+									(item) =>
+										item.column.id === columnItem.columnId
+								)
+						)}
 						{#if header}
 							<DraggableTableHeader
 								{header}

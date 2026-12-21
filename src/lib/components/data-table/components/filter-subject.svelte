@@ -12,7 +12,7 @@
 	class="flex items-center gap-1 px-2 font-medium whitespace-nowrap select-none"
 >
 	{#if column.icon}
-		{@const Icon = column.icon}
+		{const Icon = $derived(column.icon)}
 		<Icon class="size-4 stroke-[2.25px]" />
 	{/if}
 	<span>{column.displayName}</span>

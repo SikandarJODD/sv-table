@@ -349,7 +349,9 @@
 				{#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
 					<Table.Row>
 						{#each headerGroup.headers as header (header.id)}
-							{@const sortDirection = header.column.getIsSorted()}
+							{const sortDirection = $derived(
+								header.column.getIsSorted()
+							)}
 
 							<Table.Head
 								aria-sort={sortDirection === "asc"

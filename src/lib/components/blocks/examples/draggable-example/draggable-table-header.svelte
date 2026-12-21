@@ -3,6 +3,7 @@
 	import ChevronUpIcon from "@lucide/svelte/icons/chevron-up";
 	import GripVerticalIcon from "@lucide/svelte/icons/grip-vertical";
 	import { FlexRender, type Header } from "@tanstack/svelte-table";
+	import { fromAction } from "svelte/attachments";
 	import { dragHandle } from "svelte-dnd-action";
 
 	import * as Table from "#lib/components/ui/table/index.ts";
@@ -37,7 +38,7 @@
 	<div class="flex items-center justify-start gap-0.5">
 		<button
 			type="button"
-			use:dragHandle
+			{@attach fromAction(dragHandle)}
 			aria-label={`Drag ${title} column`}
 			class="-ml-2 inline-flex size-7 cursor-grab touch-none items-center justify-center rounded-md text-sm hover:bg-muted active:cursor-grabbing"
 		>

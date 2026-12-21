@@ -1,6 +1,7 @@
 <script lang="ts" generics="TData extends Record<string, any>">
 	import { mergeProps } from "bits-ui";
 	import type { Snippet } from "svelte";
+	import { fromAction } from "svelte/attachments";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	import { cn } from "#lib/utils.ts";
@@ -125,6 +126,6 @@
 	);
 </script>
 
-<div use:register {...mergedProps}>
+<div {@attach fromAction(register)} {...mergedProps}>
 	{@render children?.()}
 </div>

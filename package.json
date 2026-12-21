@@ -34,6 +34,7 @@
 		"@tailwindcss/vite": "^4.3.5",
 		"@tanstack/svelte-table": "9.1.2",
 		"@tanstack/svelte-virtual": "^3.14.4",
+		"@types/node": "^22.20.8",
 		"bits-ui": "^2.24.3",
 		"cn": "^0.5.2",
 		"date-fns": "^4.4.0",

@@ -71,11 +71,14 @@
 					class="flex w-full"
 				>
 					{#each headerGroup.headers as header, columnIndex (header.id)}
-						{@const nextHeader =
-							headerGroup.headers[columnIndex + 1]}
-						{@const borders = getColumnBorderVisibility(
-							header.column,
-							nextHeader?.column
+						{const nextHeader = $derived(
+							headerGroup.headers[columnIndex + 1]
+						)}
+						{const borders = $derived(
+							getColumnBorderVisibility(
+								header.column,
+								nextHeader?.column
+							)
 						)}
 						<div
 							role="columnheader"
@@ -123,7 +126,7 @@
 			style={`height:${$rowVirtualizer.getTotalSize()}px;contain:strict;`}
 		>
 			{#each $rowVirtualizer.getVirtualItems() as virtualItem (virtualItem.key)}
-				{@const row = rows[virtualItem.index]}
+				{const row = $derived(rows[virtualItem.index])}
 				{#if row}
 					<DataGridRow {row} {virtualItem} {grid} {stretchColumns} />
 				{/if}

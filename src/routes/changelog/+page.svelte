@@ -17,7 +17,7 @@
 
 		<div class="space-y-12">
 			{#each changelog as entry}
-				{@const Entry = entry.component}
+				{const Entry = $derived(entry.component)}
 				<Entry />
 			{/each}
 		</div>

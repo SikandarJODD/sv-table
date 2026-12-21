@@ -359,23 +359,25 @@
 		{#if selectedOptions.length === 0}
 			<EllipsisIcon class="size-4 text-muted-foreground" />
 		{:else if selectedOptions.length === 1}
-			{@const option = selectedOptions[0]}
+			{const option = $derived(selectedOptions[0])}
 
 			<span class="inline-flex items-center gap-1.5">
 				{#if option.icon}
-					{@const Icon = option.icon}
+					{const Icon = $derived(option.icon)}
 					<Icon class="size-4 text-primary" />
 				{/if}
 				<span>{option.label}</span>
 			</span>
 		{:else}
-			{@const hasIcons = selectedOptions.every((option) => option.icon)}
+			{const hasIcons = $derived(
+				selectedOptions.every((option) => option.icon)
+			)}
 
 			<span class="inline-flex items-center gap-1.5">
 				{#if hasIcons}
 					<span class="inline-flex items-center gap-0.5">
 						{#each selectedOptions.slice(0, 3) as option (option.value)}
-							{@const Icon = option.icon!}
+							{const Icon = $derived(option.icon!)}
 							<Icon class="size-4 text-primary" />
 						{/each}
 					</span>
@@ -431,10 +433,12 @@
 			<CommandList class="max-h-64">
 				<CommandGroup>
 					{#each filteredOptions as option (option.value)}
-						{@const checked = (filter?.values ?? []).includes(
-							option.value
+						{const checked = $derived(
+							(filter?.values ?? []).includes(option.value)
 						)}
-						{@const count = optionCounts?.get(option.value) ?? 0}
+						{const count = $derived(
+							optionCounts?.get(option.value) ?? 0
+						)}
 
 						<CommandItem
 							value={option.value}
@@ -451,7 +455,7 @@
 							/>
 
 							{#if option.icon}
-								{@const Icon = option.icon}
+								{const Icon = $derived(option.icon)}
 								<Icon class="size-4 text-primary" />
 							{/if}
 

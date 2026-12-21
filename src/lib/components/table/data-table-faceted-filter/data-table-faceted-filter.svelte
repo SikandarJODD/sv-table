@@ -196,7 +196,9 @@
 			<Command.List class="max-h-72">
 				<Command.Group>
 					{#each options as option (option.value)}
-						{@const checked = selectedValues.has(option.value)}
+						{const checked = $derived(
+							selectedValues.has(option.value)
+						)}
 						<Command.Item
 							value={option.value}
 							keywords={[option.label, option.value]}
@@ -211,7 +213,7 @@
 							/>
 
 							{#if option.icon}
-								{@const Icon = option.icon}
+								{const Icon = $derived(option.icon)}
 								<Icon class="size-4 text-muted-foreground" />
 							{/if}
 

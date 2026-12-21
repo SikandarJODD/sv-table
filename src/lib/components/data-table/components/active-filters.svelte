@@ -34,7 +34,7 @@
 </script>
 
 {#each filters as filter (filter.columnId)}
-	{@const column = getColumn(columns, filter.columnId)}
+	{const column = $derived(getColumn(columns, filter.columnId))}
 
 	<div
 		class="flex h-7 items-center rounded-2xl border border-border bg-background text-xs shadow-xs"

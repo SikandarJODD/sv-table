@@ -207,7 +207,7 @@
 							variant="secondary"
 							class="max-w-36 gap-1 px-1.5 py-px"
 						>
-							{@const Icon = iconFor(file.type)}<Icon
+							{const Icon = $derived(iconFor(file.type))}<Icon
 								class="size-3 shrink-0"
 							/><span class="truncate">{file.name}</span>
 						</Badge>
@@ -225,9 +225,13 @@
 	{#if editing}
 		<Popover.Content data-grid-cell-editor align="start" class="w-96 p-3">
 			<div
-				class="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed p-5 text-center hover:bg-accent/30"
-				class:border-primary={dragging}
-				class:border-destructive={Boolean(error)}
+				class={[
+					"flex cursor-pointer flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed p-5 text-center hover:bg-accent/30",
+					{
+						"border-primary": dragging,
+						"border-destructive": Boolean(error)
+					}
+				]}
 				role="button"
 				tabindex="0"
 				ondragenter={(event) => {
@@ -268,7 +272,7 @@
 						{#if pending.has(file.id)}
 							<Skeleton class="size-8 rounded" />
 						{:else}
-							{@const Icon = iconFor(file.type)}<Icon
+							{const Icon = $derived(iconFor(file.type))}<Icon
 								class="size-5 text-muted-foreground"
 							/>
 						{/if}

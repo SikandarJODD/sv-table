@@ -64,9 +64,11 @@
 	<DropdownMenu.Root bind:open>
 		<DropdownMenu.Trigger>
 			{#snippet child({ props })}
-				{@const triggerProps = mergeProps(props, {
-					onclick: (event: MouseEvent) => event.stopPropagation()
-				})}
+				{const triggerProps = $derived(
+					mergeProps(props, {
+						onclick: (event: MouseEvent) => event.stopPropagation()
+					})
+				)}
 				<Button
 					{...triggerProps}
 					variant="ghost"
@@ -103,7 +105,7 @@
 					class="cursor-pointer"
 				>
 					{#if action.icon}
-						{@const Icon = action.icon}
+						{const Icon = $derived(action.icon)}
 						<Icon />
 					{/if}
 					<span>{action.label}</span>

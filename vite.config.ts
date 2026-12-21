@@ -4,6 +4,22 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({
+	resolve: {
+		alias: {
+			$markdown: fileURLToPath(
+				new URL("./src/lib/components/docs/markdown", import.meta.url)
+			),
+			$table: fileURLToPath(
+				new URL("./src/lib/components/table", import.meta.url)
+			),
+			$blocks: fileURLToPath(
+				new URL("./src/lib/components/blocks", import.meta.url)
+			),
+			$ui: fileURLToPath(
+				new URL("./src/lib/components/ui", import.meta.url)
+			)
+		}
+	},
 	plugins: [
 		tailwindcss(),
 		sveltekit({
@@ -14,13 +30,6 @@ export default defineConfig({
 						? undefined
 						: true
 			},
-			alias: {
-				$markdown: "src/lib/components/docs/markdown",
-				$table: "src/lib/components/table",
-				$blocks: "src/lib/components/blocks",
-				$ui: "src/lib/components/ui"
-			},
-
 			// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
 			// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
 			// See https://svelte.dev/docs/kit/adapters for more information about adapters.
@@ -28,3 +37,4 @@ export default defineConfig({
 		})
 	]
 });
+import { fileURLToPath } from "node:url";

@@ -1,6 +1,7 @@
 <script lang="ts" generics="TData extends Record<string, any>">
 	import { FlexRender, type Row } from "@tanstack/svelte-table";
 	import type { VirtualItem } from "@tanstack/svelte-virtual";
+	import { fromAction } from "svelte/attachments";
 
 	import { cn } from "#lib/utils.ts";
 	import type { DataGridController } from "#lib/hooks/use-data-grid.svelte.ts";
@@ -39,13 +40,12 @@
 	data-slot="grid-row"
 	class="absolute flex w-full border-b will-change-transform [content-visibility:auto]"
 	style={`height:${getRowHeightValue(grid.rowHeight)}px;transform:translateY(${virtualItem.start}px);`}
-	use:register
+	{@attach fromAction(register)}
 >
 	{#each row.getVisibleCells() as cell, columnIndex (cell.id)}
-		{@const nextCell = row.getVisibleCells()[columnIndex + 1]}
-		{@const borders = getColumnBorderVisibility(
-			cell.column,
-			nextCell?.column
+		{const nextCell = $derived(row.getVisibleCells()[columnIndex + 1])}
+		{const borders = $derived(
+			getColumnBorderVisibility(cell.column, nextCell?.column)
 		)}
 		<div
 			role="gridcell"
