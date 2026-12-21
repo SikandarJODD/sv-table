@@ -12,39 +12,11 @@ pnpm: pnpm dlx shadcn-svelte@latest add https://sv-table.vercel.app/r/data-table
 
 ## Usage
 
+Create a TanStack Table v9 instance with your columns and data. Each `header` comes from the table’s start, center, or end leaf headers. Pass `header.column` to the component and render the visible cells in the same order.
+
 The menu detects the features configured on the table. Add only the actions your table needs.
 
-```svelte
-<script lang="ts">
-  import {
-    columnOrderingFeature,
-    columnPinningFeature,
-    columnVisibilityFeature,
-    createSortedRowModel,
-    rowSortingFeature,
-    tableFeatures
-  } from "@tanstack/svelte-table";
-  import DataTableColumnHeader from "#lib/components/table/data-table-column-header/index.ts";
-
-  const features = tableFeatures({
-    columnOrderingFeature,
-    columnPinningFeature,
-    columnVisibilityFeature,
-    rowSortingFeature,
-    sortedRowModel: createSortedRowModel()
-  });
-</script>
-
-<Table.Head
-  aria-sort={header.column.getIsSorted() === "asc"
-    ? "ascending"
-    : header.column.getIsSorted() === "desc"
-      ? "descending"
-      : "none"}
->
-  <DataTableColumnHeader column={header.column} title="Project" />
-</Table.Head>
-```
+<!-- usage-example -->
 
 Click the title to cycle from ascending to descending to unsorted. The action menu provides:
 

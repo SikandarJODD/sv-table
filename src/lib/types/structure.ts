@@ -35,11 +35,28 @@ export type InstallComponentDocs = {
 	packages?: string[];
 };
 
+export type ComponentPreview = {
+	component: Component;
+	code?: CodeBlock | CodeBlock[];
+	class?: string;
+	frame?: boolean;
+	is_centered?: boolean;
+	show_retry?: boolean;
+};
+
 export type ComponentDoc = ComponentMeta & {
+	/** @deprecated Use `preview_config.component` instead. */
 	preview?: Component;
+	/** @deprecated Use `preview_config.code` instead. */
 	preview_code?: CodeBlock | CodeBlock[];
+	/** @deprecated Use `preview_config.class` instead. */
 	preview_class?: string;
+	preview_config?: ComponentPreview;
 	install_block?: InstallComponentDocs;
+	usage?: {
+		description?: string;
+		code: CodeBlock[];
+	};
 	examples?: Example[];
 	seo: SEO;
 	props?: PropsTable[];

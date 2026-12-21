@@ -441,20 +441,7 @@ function renderPageSvelte() {
 \timport { data } from "./data";
 </script>
 
-<ComponentDocPage
-\tid={data.id}
-\ttitle={data.title}
-\tdescription={data.description}
-\tseo={data.seo}
-\tpreview={data.preview}
-\tpreviewCode={data.preview_code}
-\tinstallCodeBlocks={data.install_block?.install_code}
-\tinstallPackages={data.install_block?.packages}
-\tinstallFolderStructure={data.install_block?.folder_structure}
-\tinstallTailwindCode={data.install_block?.tailwind}
-\texamples={data.examples}
-\tpropsTables={data.props}
-/>
+<ComponentDocPage {data} />
 `;
 }
 
@@ -635,12 +622,14 @@ const install_block: InstallComponentDocs = {
 
 export const data: ComponentDoc = {
 \t...meta,
-\tpreview: Preview,
-\tpreview_code: {
-\t\tname: "preview.svelte",
-\t\tcode: PreviewCode,
-\t\tlang: "svelte",
-\t\thideLines: true,
+\tpreview_config: {
+\t\tcomponent: Preview,
+\t\tcode: {
+\t\t\tname: "preview.svelte",
+\t\t\tcode: PreviewCode,
+\t\t\tlang: "svelte",
+\t\t\thideLines: true,
+\t\t},
 \t},
 \tinstall_block,
 \texamples,
