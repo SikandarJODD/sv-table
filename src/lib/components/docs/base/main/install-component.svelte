@@ -19,7 +19,7 @@
 	import * as Tabs from "#lib/components/ui/tabs/index.ts";
 	import type { CodeBlock } from "#lib/types/code.ts";
 	import { Steps, Step } from "$markdown";
-	import { SingleFile } from "#lib/components/ui/code/index.ts";
+	import FramedCodeFile from "#lib/components/ui/code/framed-code-file.svelte";
 	import { PMCommand } from "#lib/components/ui/pm-command/index.ts";
 	import { PersistedState } from "runed";
 	import type { Agent } from "package-manager-detector";
@@ -121,10 +121,10 @@
 						<div class="space-y-4">
 							{#if Array.isArray(codeBlocks)}
 								{#each codeBlocks as codeBlock (codeBlock.name)}
-									<SingleFile code={codeBlock} />
+								<FramedCodeFile code={codeBlock} />
 								{/each}
 							{:else}
-								<SingleFile code={codeBlocks} />
+								<FramedCodeFile code={codeBlocks} />
 							{/if}
 						</div>
 					</Step>
@@ -140,7 +140,7 @@
 								routes/layout.css
 							</code> file:
 						</p>
-						<SingleFile code={tailwindConfig.code} />
+						<FramedCodeFile code={tailwindConfig.code} />
 					</Step>
 				{/if}
 
@@ -150,7 +150,7 @@
 					<!-- <H3 id="folder-structure">Folder Structure</H3> -->
 					<Step title="Folder Structure">
 						<div class="mt-2">
-							<SingleFile
+							<FramedCodeFile
 								code={{
 									name: "Folder Structure",
 									code: folderStructure,

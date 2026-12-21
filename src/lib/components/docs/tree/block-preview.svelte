@@ -3,7 +3,7 @@
 	import type { CodeBlock } from "#lib/types/code.ts";
 	import CodeEditor from "./code-editor.svelte";
 	import { Button } from "#lib/components/ui/button/index.js";
-	import { SingleFile } from "#lib/components/ui/code/index.ts";
+	import FramedCodeFile from "#lib/components/ui/code/framed-code-file.svelte";
 	import {
 		CodeIcon,
 		PreviewIcon
@@ -27,7 +27,7 @@
 	let singleFileCode = $derived.by((): CodeBlock | undefined => {
 		const file = codeFiles[0];
 
-		if (codeFiles.length !== 1 || !file?.code) return undefined;
+		if (codeFiles.length !== 1 || file?.code === undefined) return undefined;
 
 		return {
 			name: file.name,
@@ -78,7 +78,7 @@
 				{/if}
 			</div>
 			<div class="flex gap-2">
-				{#each components.slice(0, 5) as component}
+				{#each components.slice(0, 5) as component (component.url)}
 					<a href={component.url}>
 						<Badge variant="cyan" class="rounded-full">
 							{component.name}
@@ -102,7 +102,7 @@
 		{:else}
 			<div class="mt-0 bg-white pt-5 sm:pt-4 dark:bg-transparent">
 				{#if singleFileCode}
-					<SingleFile code={singleFileCode} />
+					<FramedCodeFile code={singleFileCode} />
 				{:else}
 					<CodeEditor {codeTree} />
 				{/if}

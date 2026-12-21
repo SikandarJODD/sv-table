@@ -21,8 +21,7 @@
 	const previewCode: CodeBlock = {
 		name: "data-table-column-header-preview.svelte",
 		lang: "svelte",
-		code: DataTableColumnHeaderPreviewCode,
-		highlight: [3, 4, 86, 87]
+		code: DataTableColumnHeaderPreviewCode
 	};
 
 	const usageCode: CodeBlock = {
@@ -48,7 +47,6 @@
     sortedRowModel: createSortedRowModel()
   });
 
-  // Create the table with these features, then render each header:
 ${"</" + "script>"}
 
 <Table.Head
@@ -62,8 +60,7 @@ ${"</" + "script>"}
     column={header.column}
     title="Project"
   />
-</Table.Head>`,
-		highlight: [3, 4, 14, 15]
+</Table.Head>`
 	};
 
 	// const folderStructure = [

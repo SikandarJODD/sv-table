@@ -35,7 +35,7 @@
 		</a>
 
 		<h1
-			class="max-w-4xl animate-in text-4xl leading-tight font-medium text-balance text-foreground delay-100 duration-500 ease-out fill-mode-backwards slide-in-from-bottom-10 fade-in md:text-5xl lg:text-6xl"
+			class="max-w-4xl animate-in font-allo text-4xl leading-tight font-medium text-balance text-foreground delay-100 duration-500 ease-out fill-mode-backwards slide-in-from-bottom-10 fade-in md:text-5xl lg:text-6xl"
 		>
 			Svelte Datatables Components & Examples
 		</h1>
