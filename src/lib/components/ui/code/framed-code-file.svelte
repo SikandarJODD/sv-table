@@ -6,23 +6,18 @@
 		CSS,
 		Markdown
 	} from "#lib/components/icons/index.ts";
-	import CodeRoot from "./code.svelte";
-	import CodeOverflow from "./code-overflow.svelte";
+	import * as CodeBlock from "#lib/components/ui/code-block/index.js";
+	import CollapsibleCode from "./collapsible-code.svelte";
 	import * as Frame from "#lib/components/ui/frame/index.ts";
-	import type { CodeBlock } from "#lib/types/code.ts";
-	import CopyButton from "../copy-button/copy-button.svelte";
+	import type { CodeBlock as CodeFile } from "#lib/types/code.ts";
 	import Button from "../button/button.svelte";
-	import ScrollFadeEffect from "../scroll-area/scroll-fade-effect.svelte";
 	import { untrack } from "svelte";
 
 	type Props = {
-		code: CodeBlock;
+		code: CodeFile;
 	};
 	let { code }: Props = $props();
-	let isExpanded = $state(untrack(() => code.isExpand));
-	let updateIsExpanded = () => {
-		isExpanded = !isExpanded;
-	};
+	let collapsed = $state(untrack(() => code.isExpand ?? false));
 </script>
 
 <Frame.Root class="w-full rounded-xl p-0.5">
@@ -51,41 +46,33 @@
 		</div>
 		<div class="flex items-center gap-1">
 			{#if code.isExpand}
-				<Button variant="ghost" size="sm" onclick={updateIsExpanded}>
-					{#if isExpanded}
+				<Button
+					variant="ghost"
+					size="sm"
+					aria-expanded={!collapsed}
+					onclick={() => (collapsed = !collapsed)}
+				>
+					{#if collapsed}
 						Expand
 					{:else}
 						Collapse
 					{/if}
 				</Button>
 			{/if}
-			<CopyButton size="icon-sm" text={code.code} />
+			<CodeBlock.CopyButton size="icon-sm" value={code.code} />
 		</div>
 	</Frame.Header>
 	<Frame.Panel class="overflow-hidden p-0">
-		{#if isExpanded}
-			<CodeOverflow
-				bind:collapsed={isExpanded}
-				class="max-h-[500px] overflow-auto data-[collapsed=true]:overflow-y-hidden"
-			>
-				<CodeRoot
-					lang={code.lang || "svelte"}
-					class="w-full rounded-none border-none bg-secondary"
-					code={code.code}
+		<CollapsibleCode bind:collapsed>
+			<CodeBlock.Root class="rounded-none border-none bg-background">
+				<CodeBlock.Content
+					class="max-h-[600px] no-scrollbar scroll-fade-effect-y"
+					code={code.code.trimEnd()}
+					language={code.lang ?? "svelte"}
 					highlight={code.highlight}
-					hideLines={code.hideLines ?? false}
-				></CodeRoot>
-			</CodeOverflow>
-		{:else}
-			<ScrollFadeEffect class="max-h-[600px]">
-				<CodeRoot
-					lang={code.lang || "svelte"}
-					class="h-auto w-full overflow-visible rounded-none border-none bg-background"
-					code={code.code}
-					highlight={code.highlight}
-					hideLines={code.hideLines ?? false}
-				></CodeRoot>
-			</ScrollFadeEffect>
-		{/if}
+					lineNumbers={!code.hideLines}
+				/>
+			</CodeBlock.Root>
+		</CollapsibleCode>
 	</Frame.Panel>
 </Frame.Root>

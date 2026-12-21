@@ -12,14 +12,12 @@
 	import { scale } from "svelte/transition";
 	import CodeTreeNode from "./CodeTreeNode.svelte";
 	import { Button } from "#lib/components/ui/button/index.ts";
-	import * as Code from "#lib/components/ui/code/index.ts";
-	import ScrollFadeEffect from "#lib/components/ui/scroll-area/scroll-fade-effect.svelte";
+	import * as CodeBlock from "#lib/components/ui/code-block/index.js";
 
 	import {
 		ReiconFileIcon,
 		ReiconFolderIcon
 	} from "#lib/components/icons/block-preview/index.ts";
-	import ScrollArea from "#lib/components/ui/scroll-area/scroll-area.svelte";
 	import { ScrollAreaFadeEffect } from "#lib/components/ui/scroll-area/index.ts";
 
 	let { codeTree }: { codeTree: BlockCodeTree } = $props();
@@ -138,12 +136,14 @@
 		<div class="">
 			{#if activeFile?.code}
 				<ScrollAreaFadeEffect class="max-h-[600px]">
-					<Code.Root
-						code={activeFile.code}
-						lang={activeFile.lang}
-						highlight={activeFile.highlight}
-						class="h-auto w-full overflow-visible rounded-none border-none"
-					/>
+					<CodeBlock.Root class="rounded-none border-none bg-background">
+						<CodeBlock.Content
+							code={activeFile.code.trimEnd()}
+							language={activeFile.lang ?? "typescript"}
+							highlight={activeFile.highlight}
+							lineNumbers
+						/>
+					</CodeBlock.Root>
 				</ScrollAreaFadeEffect>
 			{:else if activeFile?.externalUrl}
 				<div

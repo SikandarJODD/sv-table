@@ -1,6 +1,5 @@
 <script lang="ts">
-	import CodeRoot from "./code.svelte";
-	import CodeCopyButton from "./code-copy-button.svelte";
+	import * as CodeBlock from "#lib/components/ui/code-block/index.js";
 	import Button from "#lib/components/ui/button/button.svelte";
 	import { cn } from "#lib/utils.ts";
 	import {
@@ -8,13 +7,14 @@
 		TypeScript,
 		Terminal
 	} from "#lib/components/icons/index.ts";
-	import type { CodeBlock } from "#lib/types/code.ts";
+	import type { CodeBlock as CodeFile } from "#lib/types/code.ts";
 	type Props = {
-		code: CodeBlock[];
+		code: CodeFile[];
 	};
 	let { code }: Props = $props();
 	let selectedIndex = $state(0);
-	let selectedCode = $derived(code[selectedIndex]);
+	let activeIndex = $derived(selectedIndex < code.length ? selectedIndex : 0);
+	let selectedCode = $derived(code[activeIndex]);
 </script>
 
 <div class="flex overflow-auto rounded-md border">
@@ -51,11 +51,11 @@
 				<span>components</span>
 			</div>
 
-			{#each code as item, index}
+			{#each code as item, index (index)}
 				<Button
 					class={cn(
 						`flex w-full items-center justify-start gap-1.5 rounded-none border-l-2 border-transparent pl-6! text-xs hover:bg-neutral-200/70 hover:dark:bg-zinc-900 [&_svg:not([class*='size-'])]:size-3`,
-						selectedIndex === index &&
+						activeIndex === index &&
 							" bg-neutral-200/40 dark:bg-zinc-800/50"
 					)}
 					variant="ghost"
@@ -71,7 +71,7 @@
 					<span
 						class={[
 							"transition-all duration-200",
-							selectedIndex === index
+							activeIndex === index
 								? "text-black! dark:text-white!"
 								: "text-muted-foreground"
 						]}
@@ -82,17 +82,20 @@
 			{/each}
 		</div>
 	</div>
-	<div
-		class="relative max-h-[550px] min-h-128 w-full overflow-auto border-none sm:w-full"
-	>
-		<CodeRoot
-			lang={selectedCode.lang}
-			class="w-full rounded-none border-none "
-			code={selectedCode.code}
-			highlight={selectedCode.highlight}
-			hideLines={false}
-		>
-			<CodeCopyButton />
-		</CodeRoot>
-	</div>
+	<CodeBlock.Root class="min-h-128 rounded-none border-none bg-background">
+		{#if selectedCode}
+			<CodeBlock.Actions>
+				<CodeBlock.CopyButton value={selectedCode.code} />
+			</CodeBlock.Actions>
+			<CodeBlock.Content
+				class="max-h-[550px]"
+				code={selectedCode.code.trimEnd()}
+				language={selectedCode.lang ?? "typescript"}
+				highlight={selectedCode.highlight}
+				lineNumbers={!selectedCode.hideLines}
+			/>
+		{:else}
+			<p class="p-4 text-sm text-muted-foreground">No code files available.</p>
+		{/if}
+	</CodeBlock.Root>
 </div>
