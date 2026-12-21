@@ -1,0 +1,54 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "frame-table",
+	"title": "Frame Table",
+	"type": "registry:component",
+	"description": "A native table with a rounded outer frame and an inset panel for its rows.",
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n\timport type { HTMLTableAttributes } from \"svelte/elements\";\n\timport { cn, type WithElementRef } from \"#lib/utils.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tcontainerClass,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<HTMLTableAttributes, HTMLTableElement> & {\n\t\tcontainerClass?: HTMLTableAttributes[\"class\"];\n\t} = $props();\n</script>\n\n<div\n\tdata-slot=\"frame-table-container\"\n\tclass={cn(\n\t\t\"relative w-full overflow-x-auto rounded-2xl bg-muted/72 p-1\",\n\t\tcontainerClass\n\t)}\n>\n\t<table\n\t\t{@attach (element: HTMLTableElement) => {\n\t\t\tref = element;\n\t\t\treturn () => {\n\t\t\t\tref = null;\n\t\t\t};\n\t\t}}\n\t\tdata-slot=\"frame-table\"\n\t\tclass={cn(\n\t\t\t\"isolate w-full caption-bottom border-separate border-spacing-0 text-sm tabular-nums\",\n\t\t\tclassName\n\t\t)}\n\t\t{...restProps}\n\t>\n\t\t{@render children?.()}\n\t</table>\n</div>\n",
+			"type": "registry:component",
+			"target": "ui/frame-table/frame-table.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\timport { cn, type WithElementRef } from \"#lib/utils.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<\n\t\tHTMLAttributes<HTMLTableSectionElement>,\n\t\tHTMLTableSectionElement\n\t> = $props();\n</script>\n\n<thead\n\t{@attach (element: HTMLTableSectionElement) => {\n\t\tref = element;\n\t\treturn () => {\n\t\t\tref = null;\n\t\t};\n\t}}\n\tdata-slot=\"frame-table-header\"\n\tclass={cn(\"text-xs text-muted-foreground\", className)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</thead>\n",
+			"type": "registry:component",
+			"target": "ui/frame-table/frame-table-header.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\timport { cn, type WithElementRef } from \"#lib/utils.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<\n\t\tHTMLAttributes<HTMLTableSectionElement>,\n\t\tHTMLTableSectionElement\n\t> = $props();\n</script>\n\n<tbody\n\t{@attach (element: HTMLTableSectionElement) => {\n\t\tref = element;\n\t\treturn () => {\n\t\t\tref = null;\n\t\t};\n\t}}\n\tdata-slot=\"frame-table-body\"\n\tclass={cn(\n\t\t\"relative text-card-foreground before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-xl before:bg-card before:shadow-xs before:ring-1 before:ring-border [&:not(:has(>tr))]:before:hidden\",\n\t\t\"[&>tr:not(:last-child)>*]:border-b [&>tr:not(:last-child)>*]:border-border\",\n\t\t\"[&>tr:first-child>:first-child]:rounded-ss-xl [&>tr:first-child>:last-child]:rounded-se-xl [&>tr:last-child>:first-child]:rounded-es-xl [&>tr:last-child>:last-child]:rounded-ee-xl\",\n\t\t\"[&>tr:is([data-selected],[data-state=selected])>*]:bg-muted [@media(hover:hover)]:[&>tr:where(:hover)>*]:bg-muted/60\",\n\t\tclassName\n\t)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</tbody>\n",
+			"type": "registry:component",
+			"target": "ui/frame-table/frame-table-body.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\timport { cn, type WithElementRef } from \"#lib/utils.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<\n\t\tHTMLAttributes<HTMLTableSectionElement>,\n\t\tHTMLTableSectionElement\n\t> = $props();\n</script>\n\n<tfoot\n\t{@attach (element: HTMLTableSectionElement) => {\n\t\tref = element;\n\t\treturn () => {\n\t\t\tref = null;\n\t\t};\n\t}}\n\tdata-slot=\"frame-table-footer\"\n\tclass={cn(\"font-medium\", className)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</tfoot>\n",
+			"type": "registry:component",
+			"target": "ui/frame-table/frame-table-footer.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\timport type { WithElementRef } from \"#lib/utils.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tselected,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<\n\t\tHTMLAttributes<HTMLTableRowElement>,\n\t\tHTMLTableRowElement\n\t> & {\n\t\tselected?: boolean;\n\t} = $props();\n</script>\n\n<tr\n\t{@attach (element: HTMLTableRowElement) => {\n\t\tref = element;\n\t\treturn () => {\n\t\t\tref = null;\n\t\t};\n\t}}\n\tdata-slot=\"frame-table-row\"\n\tdata-selected={selected || undefined}\n\t{...restProps}\n>\n\t{@render children?.()}\n</tr>\n",
+			"type": "registry:component",
+			"target": "ui/frame-table/frame-table-row.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport type { HTMLThAttributes } from \"svelte/elements\";\n\timport { cn, type WithElementRef } from \"#lib/utils.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\talign = \"start\",\n\t\tscope = \"col\",\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<Omit<HTMLThAttributes, \"align\">, HTMLTableCellElement> & {\n\t\talign?: \"start\" | \"center\" | \"end\";\n\t} = $props();\n\n\tconst alignment = {\n\t\tstart: \"text-start\",\n\t\tcenter: \"text-center\",\n\t\tend: \"text-end\"\n\t};\n</script>\n\n<th\n\t{@attach (element: HTMLTableCellElement) => {\n\t\tref = element;\n\t\treturn () => {\n\t\t\tref = null;\n\t\t};\n\t}}\n\tdata-slot=\"frame-table-head\"\n\t{scope}\n\tclass={cn(\n\t\t\"px-3 py-2.5 align-middle font-medium whitespace-nowrap\",\n\t\talignment[align],\n\t\tclassName\n\t)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</th>\n",
+			"type": "registry:component",
+			"target": "ui/frame-table/frame-table-head.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport type { HTMLTdAttributes } from \"svelte/elements\";\n\timport { cn, type WithElementRef } from \"#lib/utils.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\talign = \"start\",\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<Omit<HTMLTdAttributes, \"align\">, HTMLTableCellElement> & {\n\t\talign?: \"start\" | \"center\" | \"end\";\n\t} = $props();\n\n\tconst alignment = {\n\t\tstart: \"text-start\",\n\t\tcenter: \"text-center\",\n\t\tend: \"text-end\"\n\t};\n</script>\n\n<td\n\t{@attach (element: HTMLTableCellElement) => {\n\t\tref = element;\n\t\treturn () => {\n\t\t\tref = null;\n\t\t};\n\t}}\n\tdata-slot=\"frame-table-cell\"\n\tclass={cn(\n\t\t\"px-3 py-2.5 align-middle whitespace-nowrap\",\n\t\talignment[align],\n\t\tclassName\n\t)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</td>\n",
+			"type": "registry:component",
+			"target": "ui/frame-table/frame-table-cell.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\timport { cn, type WithElementRef } from \"#lib/utils.js\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<\n\t\tHTMLAttributes<HTMLTableCaptionElement>,\n\t\tHTMLTableCaptionElement\n\t> = $props();\n</script>\n\n<caption\n\t{@attach (element: HTMLTableCaptionElement) => {\n\t\tref = element;\n\t\treturn () => {\n\t\t\tref = null;\n\t\t};\n\t}}\n\tdata-slot=\"frame-table-caption\"\n\tclass={cn(\n\t\t\"px-3 pt-4 pb-2 text-start text-xs text-muted-foreground\",\n\t\tclassName\n\t)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</caption>\n",
+			"type": "registry:component",
+			"target": "ui/frame-table/frame-table-caption.svelte"
+		},
+		{
+			"content": "import Body from \"./frame-table-body.svelte\";\nimport Caption from \"./frame-table-caption.svelte\";\nimport Cell from \"./frame-table-cell.svelte\";\nimport Footer from \"./frame-table-footer.svelte\";\nimport Head from \"./frame-table-head.svelte\";\nimport Header from \"./frame-table-header.svelte\";\nimport Row from \"./frame-table-row.svelte\";\nimport Root from \"./frame-table.svelte\";\n\nexport {\n\tRoot,\n\tBody,\n\tCaption,\n\tCell,\n\tFooter,\n\tHead,\n\tHeader,\n\tRow,\n\tRoot as FrameTable,\n\tBody as FrameTableBody,\n\tCaption as FrameTableCaption,\n\tCell as FrameTableCell,\n\tFooter as FrameTableFooter,\n\tHead as FrameTableHead,\n\tHeader as FrameTableHeader,\n\tRow as FrameTableRow\n};\n",
+			"type": "registry:file",
+			"target": "ui/frame-table/index.ts"
+		}
+	]
+}

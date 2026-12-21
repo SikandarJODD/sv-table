@@ -1,5 +1,13 @@
 [
 	{
+		"name": "frame-table",
+		"title": "Frame Table",
+		"type": "registry:component",
+		"description": "A native table with a rounded outer frame and an inset panel for its rows.",
+		"registryDependencies": [],
+		"relativeUrl": "frame-table.json"
+	},
+	{
 		"name": "row-checkbox",
 		"title": "Row Checkbox",
 		"type": "registry:component",

@@ -16,7 +16,7 @@
 <div
 	data-slot="frame-table-container"
 	class={cn(
-		"relative w-full overflow-x-auto rounded-2xl bg-muted/72 p-1",
+		"relative w-full overflow-x-auto rounded-lg bg-muted/72 p-1",
 		containerClass
 	)}
 >

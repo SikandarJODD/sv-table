@@ -22,9 +22,9 @@
 	}}
 	data-slot="frame-table-body"
 	class={cn(
-		"relative text-card-foreground before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-xl before:bg-card before:shadow-xs before:ring-1 before:ring-border [&:not(:has(>tr))]:before:hidden",
+		"relative text-card-foreground before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-md before:bg-card before:shadow-xs before:ring-1 before:ring-border [&:not(:has(>tr))]:before:hidden",
 		"[&>tr:not(:last-child)>*]:border-b [&>tr:not(:last-child)>*]:border-border",
-		"[&>tr:first-child>:first-child]:rounded-ss-xl [&>tr:first-child>:last-child]:rounded-se-xl [&>tr:last-child>:first-child]:rounded-es-xl [&>tr:last-child>:last-child]:rounded-ee-xl",
+		"[&>tr:first-child>:first-child]:rounded-ss-md [&>tr:first-child>:last-child]:rounded-se-md [&>tr:last-child>:first-child]:rounded-es-md [&>tr:last-child>:last-child]:rounded-ee-md",
 		"[&>tr:is([data-selected],[data-state=selected])>*]:bg-muted [@media(hover:hover)]:[&>tr:where(:hover)>*]:bg-muted/60",
 		className
 	)}
