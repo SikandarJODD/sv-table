@@ -47,7 +47,7 @@
 
 <Collapsible.Root
 	bind:open
-	class="sticky top-[calc(3.5rem+1px)] z-30 mb-4 bg-background lg:hidden"
+	class="sticky top-[calc(3.5rem)] z-50 mb-4 bg-background lg:hidden"
 >
 	<Collapsible.Trigger
 		aria-label={title === "On this page" ? title : `On this page: ${title}`}
@@ -78,14 +78,58 @@
 				: ''}"
 		/>
 	</Collapsible.Trigger>
-	<Collapsible.Content
-		class="absolute inset-x-0 top-full overflow-hidden bg-background motion-safe:data-[state=closed]:animate-collapsible-up motion-safe:data-[state=open]:animate-collapsible-down"
-	>
-		<nav
-			aria-label="On this page"
-			class="max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain py-1"
-		>
-			<Toc {toc} mobile onNavigate={closeOnNavigate} />
-		</nav>
+	<Collapsible.Content forceMount>
+		{#snippet child({ props, open })}
+			<div
+				{...props}
+				class="panel absolute inset-x-0 top-full overflow-clip"
+				inert={!open}
+			>
+				<nav
+					aria-label="On this page"
+					class="max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain rounded-b-md bg-background py-1"
+				>
+					<Toc {toc} mobile onNavigate={closeOnNavigate} />
+				</nav>
+			</div>
+		{/snippet}
 	</Collapsible.Content>
 </Collapsible.Root>
+
+<style>
+	.panel {
+		visibility: hidden;
+	}
+
+	.panel[data-state="open"] {
+		visibility: visible;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.panel {
+			transition: visibility 0s 150ms;
+		}
+
+		.panel[data-state="open"] {
+			transition-delay: 0s;
+		}
+
+		.panel nav {
+			transform: translateY(-100%);
+			transition: transform 150ms cubic-bezier(0.25, 1, 0.5, 1);
+		}
+
+		.panel[data-state="open"] nav {
+			transform: translateY(0);
+			transition: transform 250ms cubic-bezier(0.32, 0.72, 0, 1);
+			transition-timing-function: linear(
+				0,
+				0.65 24%,
+				0.94 47%,
+				1.008 70%,
+				0.998 86%,
+				1
+			);
+		}
+	}
+</style>

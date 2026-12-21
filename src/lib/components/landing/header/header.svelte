@@ -32,9 +32,9 @@
 
 <header
 	class={cn(
-		"sticky top-0 z-50 w-full border-b border-transparent",
+		"sticky top-0 z-50 w-full",
 		isComponentorDocsPage &&
-			"border-border bg-background/60 backdrop-blur-sm supports-backdrop-filter:bg-background/50"
+			"bg-background backdrop-blur-sm lg:bg-background/60 lg:supports-backdrop-filter:bg-background/50"
 	)}
 >
 	<nav
