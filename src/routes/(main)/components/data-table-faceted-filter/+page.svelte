@@ -4,7 +4,7 @@
 	import CopyPageDropdown from "#lib/components/docs/base/main/copy-page-dropdown.svelte";
 	import InstallComponent from "#lib/components/docs/base/main/install-component.svelte";
 	import Seo from "#lib/components/docs/base/main/seo.svelte";
-	import { SingleFile } from "#lib/components/ui/code/index.ts";
+	import FramedCodeFile from "#lib/components/ui/code/framed-code-file.svelte";
 	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
 	import type { CodeBlock } from "#lib/types/code.ts";
 	import type { PropsTable } from "#lib/types/structure.ts";
@@ -335,7 +335,7 @@ ${"</" + "script>"}
 			use <CodeSpan>filterFn_arrHas</CodeSpan> so a scalar column matches any
 			selected option.
 		</Paragraph>
-		<SingleFile code={setupCode} />
+		<FramedCodeFile code={setupCode} />
 	</section>
 
 	<section class="space-y-3">
@@ -345,7 +345,7 @@ ${"</" + "script>"}
 			reads live counts from <CodeSpan>getFacetedUniqueValues()</CodeSpan> and
 			stores selected values as a string array.
 		</Paragraph>
-		<SingleFile code={usageCode} />
+		<FramedCodeFile code={usageCode} />
 	</section>
 
 	<section class="space-y-3">
@@ -371,7 +371,7 @@ ${"</" + "script>"}
 			<CodeSpan>facets</CodeSpan>. It overrides counts from the column
 			while the selection API remains unchanged.
 		</Paragraph>
-		<SingleFile code={serverCountsCode} />
+		<FramedCodeFile code={serverCountsCode} />
 	</section>
 
 	<section class="space-y-3">

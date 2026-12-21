@@ -4,7 +4,7 @@
 	import CopyPageDropdown from "#lib/components/docs/base/main/copy-page-dropdown.svelte";
 	import InstallComponent from "#lib/components/docs/base/main/install-component.svelte";
 	import Seo from "#lib/components/docs/base/main/seo.svelte";
-	import { SingleFile } from "#lib/components/ui/code/index.ts";
+	import FramedCodeFile from "#lib/components/ui/code/framed-code-file.svelte";
 	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
 	import type { CodeBlock } from "#lib/types/code.ts";
 	import type { PropsTable } from "#lib/types/structure.ts";
@@ -420,7 +420,7 @@ ${"</" + "script>"}
 					range.
 				</Paragraph>
 				<div class="mt-3">
-					<SingleFile code={stateCode} />
+					<FramedCodeFile code={stateCode} />
 				</div>
 			</Step>
 
@@ -430,7 +430,7 @@ ${"</" + "script>"}
 					Apply or Clear.
 				</Paragraph>
 				<div class="mt-3">
-					<SingleFile code={renderCode} />
+					<FramedCodeFile code={renderCode} />
 				</div>
 			</Step>
 
@@ -441,7 +441,7 @@ ${"</" + "script>"}
 					are inclusive.
 				</Paragraph>
 				<div class="mt-3">
-					<SingleFile code={tableSetupCode} />
+					<FramedCodeFile code={tableSetupCode} />
 				</div>
 			</Step>
 
@@ -452,7 +452,7 @@ ${"</" + "script>"}
 					filter.
 				</Paragraph>
 				<div class="mt-3">
-					<SingleFile code={connectCode} />
+					<FramedCodeFile code={connectCode} />
 				</div>
 			</Step>
 		</Steps>

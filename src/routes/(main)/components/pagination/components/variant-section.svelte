@@ -21,7 +21,7 @@
 	import ApiTable from "#lib/components/docs/base/api-table/api-table.svelte";
 	import InstallComponent from "#lib/components/docs/base/main/install-component.svelte";
 	import { H2, H3, Paragraph } from "$markdown";
-	import { SingleFile } from "#lib/components/ui/code/index.ts";
+	import FramedCodeFile from "#lib/components/ui/code/framed-code-file.svelte";
 	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
 
 	let {
@@ -67,7 +67,7 @@
 
 	<div class="space-y-3">
 		<H3 id={`${title.toLowerCase().replace(/\s+/g, "-")}-usage`}>Usage</H3>
-		<SingleFile code={usageCode} />
+		<FramedCodeFile code={usageCode} />
 	</div>
 
 	<div class="space-y-3">

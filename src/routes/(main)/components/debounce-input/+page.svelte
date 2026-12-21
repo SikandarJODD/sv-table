@@ -4,7 +4,7 @@
 	import CopyPageDropdown from "#lib/components/docs/base/main/copy-page-dropdown.svelte";
 	import InstallComponent from "#lib/components/docs/base/main/install-component.svelte";
 	import Seo from "#lib/components/docs/base/main/seo.svelte";
-	import { SingleFile } from "#lib/components/ui/code/index.ts";
+	import FramedCodeFile from "#lib/components/ui/code/framed-code-file.svelte";
 	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
 	import DebounceInputCode from "#lib/components/table/debounce-input/debounce-input.svelte?raw";
 	import DebounceInputIndexCode from "#lib/components/table/debounce-input/index.ts?raw";
@@ -160,7 +160,7 @@ ${"</" + "script>"}
 			Use <CodeSpan>bind:value</CodeSpan> for controlled state or handle the
 			debounced value with <CodeSpan>onChange</CodeSpan>.
 		</Paragraph>
-		<SingleFile code={usageCode} />
+		<FramedCodeFile code={usageCode} />
 	</section>
 
 	<section class="space-y-3">

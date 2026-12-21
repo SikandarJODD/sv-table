@@ -1,4 +1,5 @@
 <script lang="ts">
+	import FramedCodeFile from "#lib/components/ui/code/framed-code-file.svelte";
 	import { SingleFile } from "#lib/components/ui/code/index.ts";
 	import { CodeSpan, H2, H3 } from "$markdown";
 	import {
@@ -65,7 +66,7 @@
 				Use <CodeSpan>createColumnConfigHelper&lt;TData&gt;()</CodeSpan> to
 				keep columns typed.
 			</p>
-			<SingleFile code={configHelperCode} />
+			<FramedCodeFile code={configHelperCode} />
 		</div>
 
 		<div class="space-y-2">

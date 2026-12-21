@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { SingleFile } from "#lib/components/ui/code/index.ts";
+	import FramedCodeFile from "#lib/components/ui/code/framed-code-file.svelte";
 	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
 	import { CodeSpan, H2, H3, Paragraph } from "$markdown";
 	import FiltersPreview from "./filters-preview.svelte";
@@ -36,7 +36,7 @@
 
 	<div class="space-y-4">
 		<H3 id="guide-structure" class="mt-0">Suggested structure</H3>
-		<SingleFile code={guideFileStructureCode} />
+		<FramedCodeFile code={guideFileStructureCode} />
 	</div>
 
 	<div class="space-y-4">
@@ -49,7 +49,7 @@
 			</Paragraph>
 		</div>
 
-		<SingleFile code={issueTypesCode} />
+		<FramedCodeFile code={issueTypesCode} />
 	</div>
 
 	<div class="space-y-5">
@@ -73,7 +73,7 @@
 				<CodeSpan>createColumnConfigHelper&lt;TData&gt;()</CodeSpan> once,
 				then build every column from that helper.
 			</p>
-			<SingleFile code={columnsHelperCode} />
+			<FramedCodeFile code={columnsHelperCode} />
 		</div>
 
 		<div class="space-y-3" data-toc-ignore="false">
@@ -87,7 +87,7 @@
 					-&gt; build()
 				</CodeSpan>.
 			</p>
-			<SingleFile code={textColumnCode} />
+			<FramedCodeFile code={textColumnCode} />
 		</div>
 
 		<div class="space-y-3" data-toc-ignore="false">
@@ -99,7 +99,7 @@
 				<CodeSpan>multiOption</CodeSpan> columns with a fixed set of values,
 				pass <CodeSpan>options()</CodeSpan> directly on the builder.
 			</p>
-			<SingleFile code={declaredOptionsCode} />
+			<FramedCodeFile code={declaredOptionsCode} />
 		</div>
 
 		<div class="space-y-3" data-toc-ignore="false">
@@ -113,7 +113,7 @@
 					ColumnOption
 				</CodeSpan>.
 			</p>
-			<SingleFile code={inferredOptionsCode} />
+			<FramedCodeFile code={inferredOptionsCode} />
 		</div>
 
 		<div class="space-y-3" data-toc-ignore="false">
@@ -125,7 +125,7 @@
 				the visual range for number filters. They are especially important
 				when you use the <CodeSpan>server</CodeSpan> strategy.
 			</p>
-			<SingleFile code={numberBoundariesCode} />
+			<FramedCodeFile code={numberBoundariesCode} />
 		</div>
 
 		<div class="space-y-3" data-toc-ignore="false">
@@ -136,7 +136,7 @@
 				This preserves literal column IDs and keeps the rest of the API
 				fully typed.
 			</p>
-			<SingleFile code={columnsConfigCode} />
+			<FramedCodeFile code={columnsConfigCode} />
 		</div>
 	</div>
 
@@ -159,7 +159,7 @@
 				For local filtering, pass the current rows and your column
 				config.
 			</p>
-			<SingleFile code={controllerCode} />
+			<FramedCodeFile code={controllerCode} />
 		</div>
 
 		<div class="space-y-3" data-toc-ignore="false">
@@ -170,7 +170,7 @@
 				Use this when the table should open with a predefined filter
 				applied.
 			</p>
-			<SingleFile code={defaultFiltersCode} />
+			<FramedCodeFile code={defaultFiltersCode} />
 		</div>
 
 		<div class="space-y-3" data-toc-ignore="false">
@@ -181,7 +181,7 @@
 				When the server owns filtering, send declared options and counts
 				into the controller so the menus still know what to render.
 			</p>
-			<SingleFile code={remoteOptionsCode} />
+			<FramedCodeFile code={remoteOptionsCode} />
 		</div>
 
 		<SectionCallout title="State ownership" badge="Current API" tone="blue">
@@ -205,7 +205,7 @@
 			</Paragraph>
 		</div>
 
-		<SingleFile code={componentCode} />
+		<FramedCodeFile code={componentCode} />
 
 		<PreviewComponent
 			code={fullExampleCode}
@@ -227,6 +227,6 @@
 			</Paragraph>
 		</div>
 
-		<SingleFile code={localeUsageCode} />
+		<FramedCodeFile code={localeUsageCode} />
 	</div>
 </section>

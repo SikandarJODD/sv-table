@@ -4,7 +4,7 @@
 	import CopyPageDropdown from "#lib/components/docs/base/main/copy-page-dropdown.svelte";
 	import InstallComponent from "#lib/components/docs/base/main/install-component.svelte";
 	import Seo from "#lib/components/docs/base/main/seo.svelte";
-	import { SingleFile } from "#lib/components/ui/code/index.ts";
+	import FramedCodeFile from "#lib/components/ui/code/framed-code-file.svelte";
 	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
 	import type { CodeBlock } from "#lib/types/code.ts";
 	import type { PropsTable } from "#lib/types/structure.ts";
@@ -305,7 +305,7 @@ ${"</" + "script>"}
 				<Paragraph>
 					Import the value type and create optional state.
 				</Paragraph>
-				<div class="mt-3"><SingleFile code={stateCode} /></div>
+				<div class="mt-3"><FramedCodeFile code={stateCode} /></div>
 			</Step>
 
 			<Step title="Render the filter">
@@ -313,7 +313,7 @@ ${"</" + "script>"}
 					Set boundaries to enable the slider. The value changes after
 					Apply.
 				</Paragraph>
-				<div class="mt-3"><SingleFile code={renderCode} /></div>
+				<div class="mt-3"><FramedCodeFile code={renderCode} /></div>
 			</Step>
 
 			<Step title="Register the table filter">
@@ -321,14 +321,14 @@ ${"</" + "script>"}
 					Use TanStack's inclusive
 					<CodeSpan>filterFn_inNumberRange</CodeSpan> filter.
 				</Paragraph>
-				<div class="mt-3"><SingleFile code={tableSetupCode} /></div>
+				<div class="mt-3"><FramedCodeFile code={tableSetupCode} /></div>
 			</Step>
 
 			<Step title="Connect the column" class="pb-0">
 				<Paragraph>
 					Send the applied range to the column as a tuple.
 				</Paragraph>
-				<div class="mt-3"><SingleFile code={connectCode} /></div>
+				<div class="mt-3"><FramedCodeFile code={connectCode} /></div>
 			</Step>
 		</Steps>
 	</section>

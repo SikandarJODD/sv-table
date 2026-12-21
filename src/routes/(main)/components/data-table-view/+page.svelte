@@ -4,7 +4,7 @@
 	import CopyPageDropdown from "#lib/components/docs/base/main/copy-page-dropdown.svelte";
 	import InstallComponent from "#lib/components/docs/base/main/install-component.svelte";
 	import Seo from "#lib/components/docs/base/main/seo.svelte";
-	import { SingleFile } from "#lib/components/ui/code/index.ts";
+	import FramedCodeFile from "#lib/components/ui/code/framed-code-file.svelte";
 	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
 	import type { CodeBlock } from "#lib/types/code.ts";
 	import type { PropsTable } from "#lib/types/structure.ts";
@@ -164,7 +164,7 @@ ${"</" + "script>"}
 			Enable column visibility on the table, then pass the table instance
 			to the component. The important setup is highlighted below.
 		</Paragraph>
-		<SingleFile code={usageCode} />
+		<FramedCodeFile code={usageCode} />
 	</section>
 
 	<section>

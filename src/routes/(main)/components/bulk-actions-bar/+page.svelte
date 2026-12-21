@@ -4,7 +4,7 @@
 	import CopyPageDropdown from "#lib/components/docs/base/main/copy-page-dropdown.svelte";
 	import InstallComponent from "#lib/components/docs/base/main/install-component.svelte";
 	import Seo from "#lib/components/docs/base/main/seo.svelte";
-	import { SingleFile } from "#lib/components/ui/code/index.ts";
+	import FramedCodeFile from "#lib/components/ui/code/framed-code-file.svelte";
 	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
 	import type { CodeBlock } from "#lib/types/code.ts";
 	import type { PropsTable } from "#lib/types/structure.ts";
@@ -260,7 +260,7 @@ const selectedCount = $derived(selectedIds.length);`,
 			Derive stable selected row IDs from the table selection state, then
 			place your own controls inside <CodeSpan>BulkActionsBar</CodeSpan>.
 		</Paragraph>
-		<SingleFile code={usageCode} />
+		<FramedCodeFile code={usageCode} />
 	</section>
 
 	<section class="space-y-4">
@@ -279,7 +279,7 @@ const selectedCount = $derived(selectedIds.length);`,
 					filtering, or paginating rows.
 				</Paragraph>
 				<div class="mt-3">
-					<SingleFile code={selectionSetupCode} />
+					<FramedCodeFile code={selectionSetupCode} />
 				</div>
 			</Step>
 
@@ -291,7 +291,7 @@ const selectedCount = $derived(selectedIds.length);`,
 					</CodeSpan>.
 				</Paragraph>
 				<div class="mt-3">
-					<SingleFile code={selectedIdsCode} />
+					<FramedCodeFile code={selectedIdsCode} />
 				</div>
 			</Step>
 
@@ -302,7 +302,7 @@ const selectedCount = $derived(selectedIds.length);`,
 					states, permissions, and API calls in the parent.
 				</Paragraph>
 				<div class="mt-3">
-					<SingleFile code={renderActionsCode} />
+					<FramedCodeFile code={renderActionsCode} />
 				</div>
 			</Step>
 		</Steps>

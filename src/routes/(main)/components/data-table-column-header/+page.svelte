@@ -6,7 +6,7 @@
 	import Seo from "#lib/components/docs/base/main/seo.svelte";
 	import DataTableColumnHeaderCode from "$table/data-table-column-header/data-table-column-header.svelte?raw";
 	import DataTableColumnHeaderIndexCode from "$table/data-table-column-header/index.ts?raw";
-	import { SingleFile } from "#lib/components/ui/code/index.ts";
+	import FramedCodeFile from "#lib/components/ui/code/framed-code-file.svelte";
 	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
 	import type { CodeBlock } from "#lib/types/code.ts";
 	import type { PropsTable } from "#lib/types/structure.ts";
@@ -183,7 +183,7 @@ ${"</" + "script>"}
 			features enable pinning and ordering; sorting and visibility remain
 			independently optional.
 		</Paragraph>
-		<SingleFile code={usageCode} />
+		<FramedCodeFile code={usageCode} />
 	</section>
 
 	<section>

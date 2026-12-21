@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { CopyButton } from "#lib/components/chan/copy-button/index.js";
 	import { TypeScript } from "#lib/components/icons/index.ts";
 	import {
 		Svelte,
@@ -22,7 +23,7 @@
 
 <Frame.Root class="w-full rounded-xl p-0.5">
 	<Frame.Header
-		class="flex-row items-center justify-between gap-2 py-0 pr-1 pl-4"
+		class="flex-row items-center justify-between gap-2 py-0 pr-1 pl-2"
 	>
 		<div class="flex min-w-0 items-center gap-1.5">
 			{#if code.lang === "svelte"}
@@ -39,7 +40,7 @@
 				<Svelte />
 			{/if}
 			<Frame.Title
-				class="truncate font-mono text-xs font-medium text-primary"
+				class="truncate font-mono text-xs font-medium text-muted-foreground"
 			>
 				{code.name}
 			</Frame.Title>
@@ -59,14 +60,14 @@
 					{/if}
 				</Button>
 			{/if}
-			<CodeBlock.CopyButton size="icon-sm" value={code.code} />
+			<CopyButton variant="ghost" size="icon-sm" text={code.code} />
 		</div>
 	</Frame.Header>
 	<Frame.Panel class="overflow-hidden p-0">
 		<CollapsibleCode bind:collapsed>
 			<CodeBlock.Root class="rounded-none border-none bg-background">
 				<CodeBlock.Content
-					class="max-h-[600px] no-scrollbar scroll-fade-effect-y"
+					class="no-scrollbar max-h-[600px] scroll-fade-effect-y"
 					code={code.code.trimEnd()}
 					language={code.lang ?? "svelte"}
 					highlight={code.highlight}

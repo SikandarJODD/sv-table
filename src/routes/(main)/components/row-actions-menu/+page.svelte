@@ -4,7 +4,7 @@
 	import CopyPageDropdown from "#lib/components/docs/base/main/copy-page-dropdown.svelte";
 	import InstallComponent from "#lib/components/docs/base/main/install-component.svelte";
 	import Seo from "#lib/components/docs/base/main/seo.svelte";
-	import { SingleFile } from "#lib/components/ui/code/index.ts";
+	import FramedCodeFile from "#lib/components/ui/code/framed-code-file.svelte";
 	import { PreviewComponent } from "#lib/components/ui/preview-component/index.ts";
 	import type { CodeBlock } from "#lib/types/code.ts";
 	import type { PropsTable } from "#lib/types/structure.ts";
@@ -326,7 +326,7 @@ ${"</" + "script>"}
 			<CodeSpan>renderComponent</CodeSpan> in the actions column. The current
 			row is passed into every callback and state function.
 		</Paragraph>
-		<SingleFile code={usageCode} />
+		<FramedCodeFile code={usageCode} />
 	</section>
 
 	<section class="space-y-3">
@@ -335,7 +335,7 @@ ${"</" + "script>"}
 			The component can also be rendered in any list or custom table. Use
 			a row-specific label when the page contains multiple menus.
 		</Paragraph>
-		<SingleFile code={directUsageCode} />
+		<FramedCodeFile code={directUsageCode} />
 	</section>
 
 	<section class="space-y-3">
