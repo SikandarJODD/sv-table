@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { motion } from "motion-sv";
-	import type { Props } from ".";
+	import type { Props } from "./types.js";
 	import { cn } from "#lib/utils.ts";
 
 	let { class: className, ...rest }: Props = $props();

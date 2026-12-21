@@ -1,6 +1,20 @@
 <script lang="ts">
 	import { RangeCalendar as RangeCalendarPrimitive } from "bits-ui";
-	import * as RangeCalendar from "./index.js";
+	import RangeCalendarMonths from "./range-calendar-months.svelte";
+	import RangeCalendarNav from "./range-calendar-nav.svelte";
+	import RangeCalendarPrevButton from "./range-calendar-prev-button.svelte";
+	import RangeCalendarNextButton from "./range-calendar-next-button.svelte";
+	import RangeCalendarMonth from "./range-calendar-month.svelte";
+	import RangeCalendarHeader from "./range-calendar-header.svelte";
+	import RangeCalendarCaption from "./range-calendar-caption.svelte";
+	import RangeCalendarGrid from "./range-calendar-grid.svelte";
+	import RangeCalendarGridHead from "./range-calendar-grid-head.svelte";
+	import RangeCalendarGridRow from "./range-calendar-grid-row.svelte";
+	import RangeCalendarHeadCell from "./range-calendar-head-cell.svelte";
+	import RangeCalendarGridBody from "./range-calendar-grid-body.svelte";
+	import RangeCalendarCell from "./range-calendar-cell.svelte";
+	import RangeCalendarDay from "./range-calendar-day.svelte";
+	import type { CaptionLayout } from "./types.js";
 	import { cn, type WithoutChildrenOrChild } from "#lib/utils.js";
 	import type { ButtonVariant } from "#lib/components/ui/button/index.js";
 	import type { Snippet } from "svelte";
@@ -24,8 +38,7 @@
 		...restProps
 	}: WithoutChildrenOrChild<RangeCalendarPrimitive.RootProps> & {
 		buttonVariant?: ButtonVariant;
-		captionLayout?:
-			"dropdown" | "dropdown-months" | "dropdown-years" | "label";
+		captionLayout?: CaptionLayout;
 		months?: RangeCalendarPrimitive.MonthSelectProps["months"];
 		years?: RangeCalendarPrimitive.YearSelectProps["years"];
 		monthFormat?: RangeCalendarPrimitive.MonthSelectProps["monthFormat"];
@@ -56,15 +69,15 @@
 	{...restProps}
 >
 	{#snippet children({ months, weekdays })}
-		<RangeCalendar.Months>
-			<RangeCalendar.Nav>
-				<RangeCalendar.PrevButton variant={buttonVariant} />
-				<RangeCalendar.NextButton variant={buttonVariant} />
-			</RangeCalendar.Nav>
+		<RangeCalendarMonths>
+			<RangeCalendarNav>
+				<RangeCalendarPrevButton variant={buttonVariant} />
+				<RangeCalendarNextButton variant={buttonVariant} />
+			</RangeCalendarNav>
 			{#each months as month, monthIndex (month)}
-				<RangeCalendar.Month>
-					<RangeCalendar.Header>
-						<RangeCalendar.Caption
+				<RangeCalendarMonth>
+					<RangeCalendarHeader>
+						<RangeCalendarCaption
 							{captionLayout}
 							months={monthsProp}
 							{monthFormat}
@@ -75,23 +88,23 @@
 							{locale}
 							{monthIndex}
 						/>
-					</RangeCalendar.Header>
+					</RangeCalendarHeader>
 
-					<RangeCalendar.Grid>
-						<RangeCalendar.GridHead>
-							<RangeCalendar.GridRow class="select-none">
+					<RangeCalendarGrid>
+						<RangeCalendarGridHead>
+							<RangeCalendarGridRow class="select-none">
 								{#each weekdays as weekday, i (i)}
-									<RangeCalendar.HeadCell>
+									<RangeCalendarHeadCell>
 										{weekday.slice(0, 2)}
-									</RangeCalendar.HeadCell>
+									</RangeCalendarHeadCell>
 								{/each}
-							</RangeCalendar.GridRow>
-						</RangeCalendar.GridHead>
-						<RangeCalendar.GridBody>
+							</RangeCalendarGridRow>
+						</RangeCalendarGridHead>
+						<RangeCalendarGridBody>
 							{#each month.weeks as weekDates (weekDates)}
-								<RangeCalendar.GridRow class="mt-2 w-full">
+								<RangeCalendarGridRow class="mt-2 w-full">
 									{#each weekDates as date (date)}
-										<RangeCalendar.Cell
+										<RangeCalendarCell
 											{date}
 											month={month.value}
 										>
@@ -104,16 +117,16 @@
 													)
 												})}
 											{:else}
-												<RangeCalendar.Day />
+												<RangeCalendarDay />
 											{/if}
-										</RangeCalendar.Cell>
+										</RangeCalendarCell>
 									{/each}
-								</RangeCalendar.GridRow>
+								</RangeCalendarGridRow>
 							{/each}
-						</RangeCalendar.GridBody>
-					</RangeCalendar.Grid>
-				</RangeCalendar.Month>
+						</RangeCalendarGridBody>
+					</RangeCalendarGrid>
+				</RangeCalendarMonth>
 			{/each}
-		</RangeCalendar.Months>
+		</RangeCalendarMonths>
 	{/snippet}
 </RangeCalendarPrimitive.Root>

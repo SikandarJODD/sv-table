@@ -1,5 +1,6 @@
 <script lang="ts">
-	import * as Code from "./index";
+	import CodeRoot from "./code.svelte";
+	import CodeCopyButton from "./code-copy-button.svelte";
 	import Button from "#lib/components/ui/button/button.svelte";
 	import { cn } from "#lib/utils.ts";
 	import {
@@ -84,16 +85,14 @@
 	<div
 		class="relative max-h-[550px] min-h-128 w-full overflow-auto border-none sm:w-full"
 	>
-		<!-- <Code.Overflow> -->
-		<Code.Root
+		<CodeRoot
 			lang={selectedCode.lang}
 			class="w-full rounded-none border-none "
 			code={selectedCode.code}
 			highlight={selectedCode.highlight}
 			hideLines={false}
 		>
-			<Code.CopyButton />
-		</Code.Root>
-		<!-- </Code.Overflow> -->
+			<CodeCopyButton />
+		</CodeRoot>
 	</div>
 </div>

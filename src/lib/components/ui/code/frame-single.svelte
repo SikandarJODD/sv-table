@@ -6,7 +6,8 @@
 		CSS,
 		Markdown
 	} from "#lib/components/icons/index.ts";
-	import * as Code from "#lib/components/ui/code/index.ts";
+	import CodeRoot from "./code.svelte";
+	import CodeOverflow from "./code-overflow.svelte";
 	import * as Frame from "#lib/components/ui/frame/index.ts";
 	import type { CodeBlock } from "#lib/types/code.ts";
 	import CopyButton from "../copy-button/copy-button.svelte";
@@ -63,29 +64,28 @@
 	</Frame.Header>
 	<Frame.Panel class="overflow-hidden p-0">
 		{#if isExpanded}
-			<Code.Overflow
+			<CodeOverflow
 				bind:collapsed={isExpanded}
 				class="max-h-[500px] overflow-auto data-[collapsed=true]:overflow-y-hidden"
 			>
-				<Code.Root
+				<CodeRoot
 					lang={code.lang || "svelte"}
 					class="w-full rounded-none border-none bg-secondary"
 					code={code.code}
 					highlight={code.highlight}
 					hideLines={code.hideLines ?? false}
 				>
-					<!-- <Code.CopyButton /> -->
-				</Code.Root>
-			</Code.Overflow>
+				</CodeRoot>
+			</CodeOverflow>
 		{:else}
 			<ScrollFadeEffect class="max-h-[600px]">
-				<Code.Root
+				<CodeRoot
 					lang={code.lang || "svelte"}
 					class="h-auto w-full overflow-visible rounded-none border-none bg-background"
 					code={code.code}
 					highlight={code.highlight}
 					hideLines={code.hideLines ?? false}
-				></Code.Root>
+				></CodeRoot>
 			</ScrollFadeEffect>
 		{/if}
 	</Frame.Panel>

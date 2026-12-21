@@ -6,7 +6,8 @@
 		CSS,
 		Markdown
 	} from "#lib/components/icons/index.ts";
-	import * as Code from "#lib/components/ui/code/index.ts";
+	import CodeRoot from "./code.svelte";
+	import CodeOverflow from "./code-overflow.svelte";
 	import type { CodeBlock } from "#lib/types/code.ts";
 	import CopyButton from "../copy-button/copy-button.svelte";
 	import Button from "../button/button.svelte";
@@ -61,28 +62,27 @@
 			</div>
 		</div>
 		{#if isExpanded}
-			<Code.Overflow
+			<CodeOverflow
 				bind:collapsed={isExpanded}
 				class="max-h-[500px] overflow-auto data-[collapsed=true]:overflow-y-hidden"
 			>
-				<Code.Root
+				<CodeRoot
 					lang={code.lang || "svelte"}
 					class="w-full rounded-none border-none "
 					code={code.code}
 					highlight={code.highlight}
 					hideLines={code.hideLines ?? false}
 				>
-					<!-- <Code.CopyButton /> -->
-				</Code.Root>
-			</Code.Overflow>
+				</CodeRoot>
+			</CodeOverflow>
 		{:else}
-			<Code.Root
+			<CodeRoot
 				lang={code.lang || "svelte"}
 				class="max-h-[500px] w-full overflow-auto rounded-none border-none"
 				code={code.code}
 				highlight={code.highlight}
 				hideLines={code.hideLines ?? false}
-			></Code.Root>
+			></CodeRoot>
 		{/if}
 	</div>
 </div>

@@ -1,10 +1,9 @@
 <script lang="ts">
 	import { cn } from "#lib/utils.js";
-	import { codeVariants } from ".";
+	import { codeVariants } from "./code-variants.js";
 	import type { CodeRootProps } from "./types";
 	import { useCode } from "./code.svelte.js";
 	import { box } from "svelte-toolbelt";
-	// import '../../../../routes/layout.css'
 
 	let {
 		ref = $bindable(null),
@@ -32,9 +31,7 @@
 	{@render children?.()}
 </div>
 
-<style lang="postcss">
-	@reference '../../../../routes/layout.css';
-
+<style>
 	:global(.dark) {
 		:global(.shiki, .shiki span) {
 			color: var(--shiki-dark) !important;
@@ -53,9 +50,17 @@
 	}
 
 	:global(pre.shiki) {
-		@apply overflow-x-auto rounded-lg bg-inherit py-2 text-[13px] dark:bg-inherit;
+		overflow-x: auto;
+		border-radius: var(--radius);
+		background-color: inherit;
+		padding-block: calc(var(--spacing, 0.25rem) * 2);
+		font-size: 13px;
 		--code-selection-bg: rgb(253 230 138);
 		--code-selection-color: rgb(146 64 14);
+	}
+
+	:global(pre.shiki:is(.dark *)) {
+		background-color: inherit;
 	}
 
 	:global(html.dark pre.shiki) {
@@ -71,12 +76,18 @@
 	}
 
 	:global(pre.shiki:not([data-code-overflow] *):not([data-code-overflow])) {
-		@apply overflow-y-auto;
+		overflow-y: auto;
 		max-height: min(100%, 650px);
 	}
 
 	:global(pre.shiki code) {
-		@apply grid min-w-full rounded-none border-0 bg-transparent p-0 wrap-break-word;
+		display: grid;
+		min-width: 100%;
+		border: 0;
+		border-radius: 0;
+		background-color: transparent;
+		padding: 0;
+		overflow-wrap: break-word;
 		counter-reset: line;
 		box-decoration-break: clone;
 	}
@@ -92,25 +103,36 @@
 		width: 1.6rem;
 		margin-right: 1.4rem;
 		text-align: right;
-	}
-
-	:global(pre.line-numbers .line::before) {
-		@apply text-muted-foreground;
+		color: var(--muted-foreground);
 	}
 
 	:global(pre .line.line--highlighted) {
-		@apply border-l border-amber-400 bg-amber-100/60 dark:border-l-neutral-500/50 dark:bg-neutral-800/50;
+		border-left: 1px var(--tw-border-style, solid);
+		border-color: var(--color-amber-400, oklch(82.8% 0.189 84.429));
+		background-color: color-mix(in srgb, oklch(96.2% 0.059 95.617) 60%, transparent);
+		background-color: color-mix(in oklab, var(--color-amber-100, oklch(96.2% 0.059 95.617)) 60%, transparent);
+	}
+
+	:global(pre .line.line--highlighted:is(.dark *)) {
+		border-left-color: color-mix(in srgb, oklch(55.6% 0 none) 50%, transparent);
+		border-left-color: color-mix(in oklab, var(--color-neutral-500, oklch(55.6% 0 none)) 50%, transparent);
+		background-color: color-mix(in srgb, oklch(26.9% 0 none) 50%, transparent);
+		background-color: color-mix(in oklab, var(--color-neutral-800, oklch(26.9% 0 none)) 50%, transparent);
 	}
 
 	:global(pre .line.line--highlighted span) {
-		@apply relative;
+		position: relative;
 	}
 
 	:global(pre .line) {
-		@apply inline-block min-h-4 w-full px-4 py-0.5;
+		display: inline-block;
+		min-height: calc(var(--spacing, 0.25rem) * 4);
+		width: 100%;
+		padding-inline: calc(var(--spacing, 0.25rem) * 4);
+		padding-block: calc(var(--spacing, 0.25rem) * 0.5);
 	}
 
 	:global(pre.line-numbers .line) {
-		@apply px-2;
+		padding-inline: calc(var(--spacing, 0.25rem) * 2);
 	}
 </style>

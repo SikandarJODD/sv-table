@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Props } from "./index.js";
+	import type { Props } from "./types.js";
 	import { cn } from "#lib/utils.ts";
 
 	let { class: className, ...rest }: Props = $props();
